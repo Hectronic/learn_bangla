@@ -1,0 +1,197 @@
+{
+  "main": {
+    "id": "79ff72bbe8756067",
+    "type": "split",
+    "children": [
+      {
+        "id": "dc78b006c16d464e",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "f40fee911bb456de",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Amar Bangla - Libreta Web.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Amar Bangla - Libreta Web"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "10202ab657384fcf",
+    "type": "split",
+    "children": [
+      {
+        "id": "ef672ccb4e5d0f82",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "59b9478561a94393",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "2b5b2f588f6df49a",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "348ea4855929fe8a",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "8a01b54f30f92d31",
+    "type": "split",
+    "children": [
+      {
+        "id": "ffe457d2f4865190",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "35c55afb6ddeb75e",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "Amar Bangla - Libreta Web.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks for Amar Bangla - Libreta Web"
+            }
+          },
+          {
+            "id": "c88f56bd8a2b8da7",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "Amar Bangla - Libreta Web.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links from Amar Bangla - Libreta Web"
+            }
+          },
+          {
+            "id": "7bbedd972d7fdc5a",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "d57d67fb706fe098",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "e3c37348b182959e",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "Amar Bangla - Libreta Web.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline of Amar Bangla - Libreta Web"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "f40fee911bb456de",
+  "lastOpenFiles": [
+    "3. Vocabulario - Zonas de la Vida Real.md",
+    "2. Alfabeto - Swarabarna y Byanjanbarna.md",
+    "1. Inicio - Aprendizaje de Supervivencia.md",
+    "Amar Bangla - Libreta Web.md",
+    "6. Cultura - Poetas y Monumentos.md",
+    "5. Conversaciones - Simulador de Chats.md",
+    "4. Gramatica - Estructura SOV y Reglas.md",
+    "12. Contexto_Pais/12. Contexto_Pais.md"
+  ]
+}

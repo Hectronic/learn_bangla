@@ -1,0 +1,16 @@
+{
+  "name": "learn-bangla-e2e",
+  "version": "1.0.0",
+  "description": "Playwright End-to-End Test Suite for Amar Bangla SPA",
+  "main": "index.html",
+  "type": "module",
+  "scripts": {
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:headed": "playwright test --headed"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "http-server": "^14.1.1"
+  }
+}

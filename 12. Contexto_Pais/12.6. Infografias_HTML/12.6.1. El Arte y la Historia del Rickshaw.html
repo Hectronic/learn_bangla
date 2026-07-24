@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Arte y la Historia del Rickshaw en Bangladesh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fafafa;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 0.05em;
+        }
+        /* Animaciones para el scroll */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .pattern-bg {
+            background-color: #fde047;
+            background-image: radial-gradient(#ca8a04 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .pattern-bg-green {
+            background-color: #dcfce7;
+            background-image: radial-gradient(#22c55e 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased overflow-x-hidden">
+
+    <!-- HERO SECTION -->
+    <header class="relative w-full min-h-[85vh] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="images/image.png" 
+                 alt="Rickshaws en Dhaka, Bangladesh" 
+                 class="w-full h-full object-cover opacity-90" 
+                 onerror="this.src='https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=1920&q=80';">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/75 via-black/55 to-[#fafafa] z-10"></div>
+        </div>
+        
+        <div class="relative z-20 text-center px-6 max-w-4xl mx-auto fade-in-up">
+            <span class="inline-block py-1 px-4 rounded-full bg-yellow-400 text-yellow-950 font-bold text-xs md:text-sm mb-4 tracking-wider uppercase shadow-md">
+                Patrimonio Inmaterial de la Humanidad
+            </span>
+            <h1 class="text-5xl md:text-8xl font-bold text-white mb-6 drop-shadow-xl">
+                El Arte y la Historia del <span class="text-yellow-400">Rickshaw</span>
+            </h1>
+            <p class="text-lg md:text-2xl text-gray-200 font-light mb-8 max-w-2xl mx-auto leading-relaxed">
+                El alma visual, el latido económico y la expresión artística urbana más vibrante de Bangladesh.
+            </p>
+            <a href="https://ich.unesco.org/en/RL/rickshaws-and-rickshaw-painting-in-dhaka-01589" target="_blank" rel="noopener noreferrer" class="bg-white/10 backdrop-blur-md border border-white/20 p-5 md:p-6 rounded-2xl text-white inline-block text-left shadow-2xl max-w-lg w-full transition-transform hover:scale-102 hover:bg-white/15 duration-300">
+                <div class="flex items-center gap-4">
+                    <div class="bg-blue-600 p-3 rounded-full flex-shrink-0 shadow-lg">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-yellow-300 tracking-wider flex items-center gap-2">
+                            UNESCO 2023
+                            <svg class="w-4 h-4 text-yellow-300 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                            </svg>
+                        </h3>
+                        <p class="text-xs md:text-sm text-gray-100 font-light leading-snug">Declarado oficialmente como un tesoro y símbolo supremo de la identidad nacional bengalí. Ver registro oficial.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </header>
+
+    <!-- 1. HISTORIA -->
+    <section class="py-16 md:py-24 px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-16 fade-in-up">
+            <h2 class="text-4xl md:text-6xl text-gray-900 mb-4 font-bold">De Japón al Delta de Bengala</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto text-sm md:text-base">
+                El origen histórico del rickshaw es fruto de un fascinante intercambio asiático hasta convertirse en el símbolo de Dhaka. 
+                Puedes verificar el registro histórico oficial y detallado en la enciclopedia nacional <a href="https://en.banglapedia.org/index.php/Rickshaw" target="_blank" rel="noopener noreferrer" class="text-red-500 font-semibold hover:underline inline-flex items-center gap-1">Banglapedia <svg class="w-3.5 h-3.5 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg></a>.
+            </p>
+            <div class="w-24 h-1 bg-red-500 mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Card 1 -->
+            <div class="bg-white rounded-3xl shadow-xl p-8 hover:-translate-y-2 transition-all duration-300 border-t-8 border-red-500 flex flex-col justify-between fade-in-up delay-100">
+                <div>
+                    <div class="text-sm font-semibold uppercase tracking-widest text-red-500 mb-4 font-display">Origen: Japón</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3 font-display tracking-wider">1860s: El Origen</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Inventado en Japón durante la era Meiji como <strong>Jinrikisha (人力車)</strong>: "vehículo impulsado por fuerza humana". Inicialmente era un carro jalado a pie por un corredor.</p>
+                </div>
+                <div class="mt-6 text-xs text-red-500 font-semibold uppercase tracking-wider">Etapa Inicial</div>
+            </div>
+            <!-- Card 2 -->
+            <div class="bg-white rounded-3xl shadow-xl p-8 hover:-translate-y-2 transition-all duration-300 border-t-8 border-orange-500 flex flex-col justify-between fade-in-up delay-200">
+                <div>
+                    <div class="text-sm font-semibold uppercase tracking-widest text-orange-500 mb-4 font-display">Ruta: India y Myanmar</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3 font-display tracking-wider">1930s: La Introducción</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Tras llegar a Calcuta a pie, el formato <strong>cycle-rickshaw</strong> (triciclo a pedal) llegó a Chittagong a través de Myanmar, expandiéndose rápidamente por la región costera.</p>
+                </div>
+                <div class="mt-6 text-xs text-orange-500 font-semibold uppercase tracking-wider">Evolución Mecánica</div>
+            </div>
+            <!-- Card 3 -->
+            <div class="bg-white rounded-3xl shadow-xl p-8 hover:-translate-y-2 transition-all duration-300 border-t-8 border-green-600 flex flex-col justify-between fade-in-up delay-300">
+                <div>
+                    <div class="text-sm font-semibold uppercase tracking-widest text-green-600 mb-4 font-display">Destino: Bangladesh</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3 font-display tracking-wider">1938: La Colonización</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Llegan los primeros 6 rickshaws a Dhaka. En los años 40 sustituyen a los caballos por su tremenda agilidad en los estrechos callejones de <em>Puran Dhaka</em>.</p>
+                </div>
+                <div class="mt-6 text-xs text-green-600 font-semibold uppercase tracking-wider">Identidad Nacional</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. ARTE -->
+    <section class="py-16 md:py-24 bg-gradient-to-br from-pink-600 via-red-500 to-yellow-400 overflow-hidden text-white relative">
+        <!-- Borlas y flecos decorativos típicos en la parte superior -->
+        <div class="absolute top-0 left-0 right-0 h-4 bg-repeat-x flex justify-around select-none overflow-hidden z-20">
+            <div class="flex gap-2">
+                <span class="w-3 h-3 rounded-full bg-yellow-400"></span><span class="w-3 h-3 rounded-full bg-red-600"></span><span class="w-3 h-3 rounded-full bg-green-500"></span>
+                <span class="w-3 h-3 rounded-full bg-yellow-400"></span><span class="w-3 h-3 rounded-full bg-red-600"></span><span class="w-3 h-3 rounded-full bg-green-500"></span>
+                <span class="w-3 h-3 rounded-full bg-yellow-400"></span><span class="w-3 h-3 rounded-full bg-red-600"></span><span class="w-3 h-3 rounded-full bg-green-500"></span>
+            </div>
+            <div class="flex gap-2 hidden sm:flex">
+                <span class="w-3 h-3 rounded-full bg-yellow-400"></span><span class="w-3 h-3 rounded-full bg-red-600"></span><span class="w-3 h-3 rounded-full bg-green-500"></span>
+                <span class="w-3 h-3 rounded-full bg-yellow-400"></span><span class="w-3 h-3 rounded-full bg-red-600"></span><span class="w-3 h-3 rounded-full bg-green-500"></span>
+                <span class="w-3 h-3 rounded-full bg-yellow-400"></span><span class="w-3 h-3 rounded-full bg-red-600"></span><span class="w-3 h-3 rounded-full bg-green-500"></span>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-12 fade-in-up">
+                
+                <!-- Galería de 4 imágenes reales proporcionadas por el usuario -->
+                <div class="w-full lg:w-1/2 order-2 lg:order-1">
+                    <div class="relative p-4 bg-yellow-400 rounded-3xl shadow-2xl border-4 border-double border-red-600 max-w-lg mx-auto">
+                        <!-- Sello flotante de la UNESCO -->
+                        <div class="absolute -top-4 -left-4 bg-red-600 text-yellow-300 font-bold px-3 py-1.5 text-xs uppercase tracking-wider rounded-lg transform -rotate-6 border border-yellow-400 shadow-md z-10 animate-pulse">
+                            ¡Patrimonio UNESCO!
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-3 relative">
+                            <!-- Image 1: El Rickshaw Completo -->
+                            <div class="group overflow-hidden rounded-2xl border-2 border-red-500 shadow-md bg-blue-900 relative h-36 md:h-48">
+                                <img src="images/clipboard-1783290321812.png" 
+                                     alt="Bicitaxi en Dhaka" 
+                                     class="object-cover w-full h-full transition-transform duration-300 group-hover:scale-110"
+                                     onerror="this.src='https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=600&q=80';">
+                                <div class="absolute bottom-0 inset-x-0 bg-black/60 text-[10px] text-yellow-300 text-center py-1 font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
+                                    El Vehículo Completo
+                                </div>
+                            </div>
+                            <!-- Image 2: El Arte en Chapa -->
+                            <div class="group overflow-hidden rounded-2xl border-2 border-red-500 shadow-md bg-blue-900 relative h-36 md:h-48">
+                                <img src="images/clipboard-1783290387618.png" 
+                                     alt="Detalle de Arte de Rickshaw" 
+                                     class="object-cover w-full h-full transition-transform duration-300 group-hover:scale-110"
+                                     onerror="this.src='https://images.unsplash.com/photo-1621847468516-1ed5d0df4561?auto=format&fit=crop&w=600&q=80';">
+                                <div class="absolute bottom-0 inset-x-0 bg-black/60 text-[10px] text-yellow-300 text-center py-1 font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
+                                    Chitra (Pintura en Zinc)
+                                </div>
+                            </div>
+                            <!-- Image 3: Tráfico y Calle -->
+                            <div class="group overflow-hidden rounded-2xl border-2 border-red-500 shadow-md bg-blue-900 relative h-36 md:h-48">
+                                <img src="images/clipboard-1783290401621.png" 
+                                     alt="Calle típica de Dhaka" 
+                                     class="object-cover w-full h-full transition-transform duration-300 group-hover:scale-110"
+                                     onerror="this.src='https://images.unsplash.com/photo-1546548970-71785318a17b?auto=format&fit=crop&w=600&q=80';">
+                                <div class="absolute bottom-0 inset-x-0 bg-black/60 text-[10px] text-yellow-300 text-center py-1 font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
+                                    Estilo Callejero
+                                </div>
+                            </div>
+                            <!-- Image 4: Detalles de Color -->
+                            <div class="group overflow-hidden rounded-2xl border-2 border-red-500 shadow-md bg-blue-900 relative h-36 md:h-48">
+                                <img src="images/clipboard-1783290453798.png" 
+                                     alt="Detalles de capota y borlas" 
+                                     class="object-cover w-full h-full transition-transform duration-300 group-hover:scale-110"
+                                     onerror="this.src='https://images.unsplash.com/photo-1587324438673-56c88849b294?auto=format&fit=crop&w=600&q=80';">
+                                <div class="absolute bottom-0 inset-x-0 bg-black/60 text-[10px] text-yellow-300 text-center py-1 font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
+                                    Artesanía de la Capota
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-black/85 backdrop-blur-sm p-3 rounded-xl mt-3 border border-yellow-500 text-center text-[11px] text-yellow-300">
+                            <strong>Galería Fotográfica Real</strong>: Compilación de cuatro tomas auténticas de bicitaxis, pinturas de esmalte e interacciones callejeras en Dhaka.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta de Texto con Estilo de Placa de Rickshaw -->
+                <div class="w-full lg:w-1/2 order-1 lg:order-2">
+                    <div class="p-6 md:p-8 bg-blue-950 border-8 border-double border-yellow-400 rounded-3xl shadow-2xl relative">
+                        <!-- Esquinas decoradas estilo vintage -->
+                        <div class="absolute top-2 left-2 text-yellow-400 text-xs">◆</div>
+                        <div class="absolute top-2 right-2 text-yellow-400 text-xs">◆</div>
+                        <div class="absolute bottom-2 left-2 text-yellow-400 text-xs">◆</div>
+                        <div class="absolute bottom-2 right-2 text-yellow-400 text-xs">◆</div>
+
+                        <h2 class="text-4xl md:text-6xl font-bold text-yellow-400 mb-6 drop-shadow-sm font-display tracking-wider text-center">
+                            El Arte del Rickshaw
+                        </h2>
+                        
+                        <p class="text-sm md:text-base text-gray-100 mb-8 bg-black/40 p-4 rounded-xl border border-yellow-400/30 leading-relaxed text-center">
+                            No existe una sola pulgada del chasis que quede sin decorar. Es un vibrante lienzo andante de pop-art bengalí que deslumbra con colores puros e intensos.
+                        </p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4 hover:translate-x-2 transition-transform duration-300">
+                                <div class="bg-yellow-400 text-blue-950 px-4 py-2 rounded-xl flex-shrink-0 text-xl font-bold font-display shadow-md">01</div>
+                                <div>
+                                    <h4 class="font-bold text-lg font-display tracking-wider text-yellow-300">Paisajes (Ruposhi Bangla)</h4>
+                                    <p class="text-sm text-gray-200 mt-1">Expresa la nostalgia de la aldea de origen de los conductores: barcos de vela (*Nouka*), ríos curvos y cocoteros.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 hover:translate-x-2 transition-transform duration-300">
+                                <div class="bg-red-500 text-white px-4 py-2 rounded-xl flex-shrink-0 text-xl font-bold font-display shadow-md">02</div>
+                                <div>
+                                    <h4 class="font-bold text-lg font-display tracking-wider text-yellow-300">Fantasía y Fauna</h4>
+                                    <p class="text-sm text-gray-200 mt-1">Tigres de Bengala, pavos reales y divertidas fábulas tradicionales de animales comportándose como humanos.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 hover:translate-x-2 transition-transform duration-300">
+                                <div class="bg-green-600 text-white px-4 py-2 rounded-xl flex-shrink-0 text-xl font-bold font-display shadow-md">03</div>
+                                <div>
+                                    <h4 class="font-bold text-lg font-display tracking-wider text-yellow-300">Dhallywood y Religión</h4>
+                                    <p class="text-sm text-gray-200 mt-1">Retratos de actores del cine local, monumentos (Taj Mahal), mezquitas y visiones utópicas de ciudades del futuro.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        
+        <!-- Borlas decorativas inferiores -->
+        <div class="absolute bottom-0 left-0 right-0 h-4 bg-repeat-x flex justify-around select-none overflow-hidden z-20">
+            <div class="flex gap-2">
+                <span class="w-3 h-3 rounded-full bg-green-500"></span><span class="w-3 h-3 rounded-full bg-red-600"></span><span class="w-3 h-3 rounded-full bg-yellow-400"></span>
+                <span class="w-3 h-3 rounded-full bg-green-500"></span><span class="w-3 h-3 rounded-full bg-red-600"></span><span class="w-3 h-3 rounded-full bg-yellow-400"></span>
+                <span class="w-3 h-3 rounded-full bg-green-500"></span><span class="w-3 h-3 rounded-full bg-red-600"></span><span class="w-3 h-3 rounded-full bg-yellow-400"></span>
+            </div>
+            <div class="flex gap-2 hidden sm:flex">
+                <span class="w-3 h-3 rounded-full bg-green-500"></span><span class="w-3 h-3 rounded-full bg-red-600"></span><span class="w-3 h-3 rounded-full bg-yellow-400"></span>
+                <span class="w-3 h-3 rounded-full bg-green-500"></span><span class="w-3 h-3 rounded-full bg-red-600"></span><span class="w-3 h-3 rounded-full bg-yellow-400"></span>
+                <span class="w-3 h-3 rounded-full bg-green-500"></span><span class="w-3 h-3 rounded-full bg-red-600"></span><span class="w-3 h-3 rounded-full bg-yellow-400"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. ANATOMÍA Y MECÁNICA -->
+    <section class="py-16 md:py-24 bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-4xl md:text-6xl text-yellow-400 mb-4 font-bold">Ingeniería de Supervivencia</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-sm md:text-base">Un milagro de bajo coste y altísima resistencia adaptado al monzón y los baches de Dhaka.</p>
+                <div class="w-24 h-1 bg-yellow-400 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-12 items-center fade-in-up">
+                <div class="w-full lg:w-1/2 space-y-8">
+                    <div class="border-l-4 border-yellow-400 pl-6 hover:bg-gray-800/30 py-2 rounded-r-xl transition-colors">
+                        <h3 class="text-2xl text-yellow-400 mb-2 font-display tracking-wider">Chasis y Suspensión</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed">Asiento de madera y bambú local ensamblados a mano. Usa robustos muelles de ballesta (leaf springs) de acero templado de camión para resistir enormes baches.</p>
+                    </div>
+                    <div class="border-l-4 border-red-500 pl-6 hover:bg-gray-800/30 py-2 rounded-r-xl transition-colors">
+                        <h3 class="text-2xl text-red-500 mb-2 font-display tracking-wider">Transmisión de Alto Torque</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed">Piñón de pedalier enorme y plato pequeño. Una marcha extremadamente "corta" y lenta diseñada para maximizar la tracción y subir puentes empinados cargados.</p>
+                    </div>
+                    <div class="border-l-4 border-blue-400 pl-6 hover:bg-gray-800/30 py-2 rounded-r-xl transition-colors">
+                        <h3 class="text-2xl text-blue-400 mb-2 font-display tracking-wider">Frenos de Varilla y Capota</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed">Frenos de varilla de metal rígido que muerden directamente la rueda, evitando roturas de cables. Capota (Hood) de cuero artificial decorada, impermeable y plegable para el monzón.</p>
+                    </div>
+                </div>
+                <div class="w-full lg:w-1/2 relative flex justify-center">
+                    <img src="images/clipboard-1783290321812.png" 
+                         alt="Mecánica y Anatomía de un Rickshaw de Dhaka" 
+                         class="rounded-2xl shadow-2xl h-72 md:h-96 w-full object-cover max-w-lg border-4 border-yellow-400" 
+                         onerror="this.src='https://images.unsplash.com/photo-1587324438673-56c88849b294?auto=format&fit=crop&w=800&q=80';">
+                    <!-- Puntos de anatomía -->
+                    <div class="absolute top-[12%] left-[20%] bg-yellow-400 text-black text-xs font-bold px-3 py-1.5 rounded-full shadow-lg animate-bounce border border-black z-20">
+                        Capota Decorada (Hood)
+                    </div>
+                    <div class="absolute bottom-[35%] left-[45%] bg-red-500 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg animate-pulse border border-white z-20">
+                        Transmisión de Alto Torque
+                    </div>
+                    <div class="absolute bottom-[10%] left-[8%] bg-blue-600 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg border border-white z-20">
+                        Amortiguación de Ballesta
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SOCIOECONOMÍA Y 5. PROTOCOLO -->
+    <section class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                
+                <!-- Socioeconomía -->
+                <div class="fade-in-up flex flex-col justify-between">
+                    <div>
+                        <h2 class="text-4xl text-gray-900 mb-8 border-b-2 border-gray-200 pb-4 font-bold font-display tracking-wider">Motor Socioeconómico</h2>
+                        <div class="bg-blue-50 rounded-3xl p-6 md:p-8 relative overflow-hidden shadow-md">
+                            <div class="absolute -right-6 -top-6 text-9xl opacity-10 select-none font-display">1.5M</div>
+                            <h3 class="text-6xl md:text-7xl text-blue-600 mb-4 font-display leading-none">1.5 MILLONES</h3>
+                            <p class="text-lg md:text-xl text-blue-900 font-bold mb-4 leading-snug">De empleos directos e indirectos en Dhaka</p>
+                            <ul class="space-y-4 text-gray-700 text-sm leading-relaxed">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-blue-500 font-bold">✔</span>
+                                    <span><strong>Micro-tránsito de última milla:</strong> El 60% de las calles estrechas de la capital son inaccesibles para autobuses o coches.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-blue-500 font-bold">✔</span>
+                                    <span><strong>Sustento migratorio:</strong> Funciona como primer sustento para migrantes que huyen de inundaciones en zonas rurales.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-blue-500 font-bold">✔</span>
+                                    <span><strong>Evolución Eléctrica:</strong> Impulso de los nuevos "Easy Bikes" a batería como transición de tracción.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Protocolo -->
+                <div class="fade-in-up delay-200">
+                    <h2 class="text-4xl text-gray-900 mb-8 border-b-2 border-gray-200 pb-4 font-bold font-display tracking-wider">Guía Diplomática y Costumbres</h2>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-green-50 border border-green-200 p-6 rounded-3xl shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="text-2xl text-green-700 font-bold">✦</span>
+                                <h3 class="text-xl font-bold text-green-900 font-display tracking-wide">El Valor del Respeto (Bakshis)</h3>
+                            </div>
+                            <p class="text-gray-700 text-sm leading-relaxed">
+                                Bajo sofocantes temperaturas de 38°C o intensos monzones, el esfuerzo muscular del <em>Rickshaw puller</em> es colosal. Un trato amable llamándoles <strong>"Mama"</strong> (tío materno), dar una propina adicional (20-50 Taka) o perdonar el cambio con billetes pequeños representa un gesto diplomático de gran calidez humana.
+                            </p>
+                        </div>
+
+                        <div class="bg-yellow-50 border border-yellow-200 p-6 rounded-3xl shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="text-2xl text-yellow-800 font-bold">✦</span>
+                                <h3 class="text-xl font-bold text-yellow-950 font-display tracking-wide">El Souvenir Auténtico</h3>
+                            </div>
+                            <ul class="text-gray-700 text-sm space-y-3 leading-relaxed">
+                                <li>
+                                    <strong>Chapas Traseras de Zinc:</strong> Encarga o compra paneles originales pintados a mano en los callejones de la vieja Dacca para enmarcar.
+                                </li>
+                                <li>
+                                    <strong>Miniaturas de Colección:</strong> En mercados como <strong>Aarong</strong> o <strong>Kumudini</strong>, puedes adquirir maquetas fieles a escala de latón, cobre y vinilo hechas por artesanos locales.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-gray-400 py-10 text-center border-t border-gray-800">
+        <div class="max-w-4xl mx-auto px-6">
+            <p class="text-sm font-medium mb-1 text-gray-300">Copyright © 2026 Hector Alvarez. Algunos derechos reservados.</p>
+            <p class="text-xs text-gray-500 mb-4">
+                Bajo licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer" class="hover:text-yellow-400 transition-colors underline font-medium">CC BY-NC-SA 4.0</a> 
+                | Web: <a href="https://hectoralvarez.me" target="_blank" rel="noopener noreferrer" class="hover:text-yellow-400 transition-colors font-semibold">hectoralvarez.me</a>
+            </p>
+            <div class="flex justify-center flex-wrap gap-2 text-xs mt-6">
+                <span class="bg-gray-800 text-gray-300 px-3 py-1 rounded-full font-medium">#cultura</span>
+                <span class="bg-gray-800 text-gray-300 px-3 py-1 rounded-full font-medium">#unesco</span>
+                <span class="bg-gray-800 text-gray-300 px-3 py-1 rounded-full font-medium">#patrimonio</span>
+                <span class="bg-gray-800 text-gray-300 px-3 py-1 rounded-full font-medium">#bangladesh</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script para animaciones On-Scroll -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.10
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); // Animar solo una vez
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in-up').forEach((el) => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

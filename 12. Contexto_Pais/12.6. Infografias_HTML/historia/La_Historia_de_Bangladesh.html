@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historia de Bangladesh: El Delta de la Resiliencia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght=300;400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fafbfa;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 0.05em;
+        }
+        /* Animaciones para el scroll */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased overflow-x-hidden">
+
+    <!-- HERO HEADER -->
+    <header class="relative w-full min-h-[60vh] md:min-h-[75vh] flex items-center justify-center overflow-hidden bg-gradient-to-br from-green-950 via-emerald-900 to-emerald-950 text-white">
+        <!-- Decoración de fondo de patrón fluvial -->
+        <div class="absolute inset-0 opacity-10">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 0,100 C 150,150 350,0 500,100 C 650,200 850,50 1000,100 L 1000,600 L 0,600 Z" fill="currentColor"></path>
+                <path d="M 0,250 C 150,300 350,150 500,250 C 650,350 850,200 1000,250 L 1000,600 L 0,600 Z" fill="currentColor"></path>
+            </svg>
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/25 z-0"></div>
+
+        <div class="relative z-10 text-center px-6 max-w-4xl mx-auto fade-in-up py-12">
+            <span class="inline-block py-1 px-4 rounded-full bg-emerald-400 text-emerald-950 font-bold text-xs md:text-sm mb-4 tracking-wider uppercase shadow-md animate-pulse">
+                Perspectiva Histórica y Geopolítica
+            </span>
+            <h1 class="text-5xl md:text-8xl font-bold mb-4 drop-shadow-xl tracking-wide">
+                HISTORIA DE <span class="text-emerald-400">BANGLADESH</span>
+            </h1>
+            <h2 class="text-2xl md:text-4xl text-yellow-300 font-bold mb-6 font-display tracking-widest uppercase">
+                El Delta de la Resiliencia
+            </h2>
+            <p class="text-sm md:text-xl text-gray-200 font-light mb-8 max-w-2xl mx-auto leading-relaxed">
+                Una guía cronológica interactiva diseñada para la familia diplomática. Descubre los seis períodos clave que forjaron la identidad, la lengua y el orgullo del mayor delta del mundo.
+            </p>
+            <div class="flex justify-center gap-3">
+                <a href="#timeline" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 px-6 rounded-full text-xs md:text-sm tracking-wider uppercase transition-transform hover:scale-105 duration-200 shadow-lg">
+                    Explorar Línea del Tiempo
+                </a>
+                <a href="#referencias" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold py-3 px-6 rounded-full text-xs md:text-sm tracking-wider uppercase transition-transform hover:scale-105 duration-200">
+                    Fuentes y Referencias
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- INTRO CARDS (MÓVIL-FIRST) -->
+    <section class="py-8 bg-gray-50 border-y border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+            <div class="p-4 bg-white rounded-2xl shadow-sm border border-gray-100">
+                <span class="text-3xl">🗣️</span>
+                <h3 class="font-bold text-gray-900 mt-2">La Lucha Lingüística</h3>
+                <p class="text-xs text-gray-500 mt-1">El único país del mundo fundado bajo el clamor de defender su idioma nativo en 1952.</p>
+            </div>
+            <div class="p-4 bg-white rounded-2xl shadow-sm border border-gray-100">
+                <span class="text-3xl">🌿</span>
+                <h3 class="font-bold text-gray-900 mt-2">Geografía Fluvial</h3>
+                <p class="text-xs text-gray-500 mt-1">El desbordamiento del delta moldeó fronteras seguras frente a conquistas absolutas.</p>
+            </div>
+            <div class="p-4 bg-white rounded-2xl shadow-sm border border-gray-100">
+                <span class="text-3xl">🤝</span>
+                <h3 class="font-bold text-gray-900 mt-2">Valor Diplomático</h3>
+                <p class="text-xs text-gray-500 mt-1">Símbolos y monumentos actuales guían el protocolo de relaciones exteriores.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIMELINE SECTION -->
+    <section id="timeline" class="py-16 px-4 md:px-8 max-w-4xl mx-auto">
+        <div class="text-center mb-12 fade-in-up">
+            <h2 class="text-4xl md:text-6xl text-gray-900 mb-2 font-bold font-display tracking-wider">Cronología de la Soberanía</h2>
+            <p class="text-gray-500 max-w-lg mx-auto text-xs md:text-sm">
+                Sigue la evolución histórica desde las raíces antiguas hasta la Revolución estudiantil del presente. Pulsa en las tarjetas para explorar en profundidad.
+            </p>
+            <div class="w-16 h-1 bg-emerald-500 mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <!-- VERTICAL TIMELINE CONTAINER FOR MOBILE -->
+        <div class="relative border-l-2 border-gray-200 ml-4 md:ml-6 space-y-12">
+
+            <!-- PERÍODO 1 -->
+            <div class="relative pl-8 md:pl-10 fade-in-up">
+                <!-- Timeline Dot -->
+                <div class="absolute -left-3.5 top-1.5 w-7 h-7 rounded-full bg-teal-500 border-4 border-white flex items-center justify-center shadow-md">
+                    <span class="text-[10px] text-white">🏺</span>
+                </div>
+                <!-- Card -->
+                <div class="bg-white rounded-3xl p-6 shadow-md border border-gray-100 hover:shadow-lg transition-shadow border-l-4 border-teal-500">
+                    <span class="inline-block px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-[10px] font-bold tracking-widest uppercase mb-3 font-display">
+                        Prehistoria - 1576 d.C.
+                    </span>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2 font-display tracking-wider">
+                        1. Período Antiguo y Medieval: De Gangaridai al Sultanato
+                    </h3>
+                    <p class="text-gray-600 text-xs md:text-sm leading-relaxed mb-4">
+                        El delta del Ganges floreció con yacimientos de la Edad de Hierro como <strong>Wari-Bateshwar</strong>. Los historiadores griegos documentaron el reino de <strong>Gangaridai</strong>, cuyo ejército de 6.000 elefantes forzó la retirada de Alejandro Magno. Posteriormente, la dinastía budista <strong>Pala</strong> edificó el gran complejo <em>Somapura Mahavihara</em>, y la posterior dinastía hinduista <strong>Sena</strong> fundó el templo <em>Dhakeshwari</em> (origen de "Daca"). Tras 1204 d.C., el advenimiento del Islam agrario y sufí dio paso al próspero y cosmopolita <strong>Sultanato de Bengala</strong>.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-gray-100 text-gray-600 text-[10px] px-2.5 py-1 rounded-full font-medium">#WariBateshwar</span>
+                        <span class="bg-gray-100 text-gray-600 text-[10px] px-2.5 py-1 rounded-full font-medium">#Somapura</span>
+                        <span class="bg-teal-50 text-teal-700 text-[10px] px-2.5 py-1 rounded-full font-semibold">🏛️ Templo Dhakeshwari</span>
+                    </div>
+                    <a href="1_Periodo_Antiguo_y_Medieval.html" class="inline-flex items-center text-xs text-teal-600 font-bold hover:underline gap-1">
+                        Abrir Infografía del Capítulo 
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PERÍODO 2 -->
+            <div class="relative pl-8 md:pl-10 fade-in-up">
+                <!-- Timeline Dot -->
+                <div class="absolute -left-3.5 top-1.5 w-7 h-7 rounded-full bg-amber-500 border-4 border-white flex items-center justify-center shadow-md">
+                    <span class="text-[10px] text-white">🕌</span>
+                </div>
+                <!-- Card -->
+                <div class="bg-white rounded-3xl p-6 shadow-md border border-gray-100 hover:shadow-lg transition-shadow border-l-4 border-amber-500">
+                    <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold tracking-widest uppercase mb-3 font-display">
+                        1576 - 1757 d.C.
+                    </span>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2 font-display tracking-wider">
+                        2. El Periodo Mogol: El Paraíso de las Naciones
+                    </h3>
+                    <p class="text-gray-600 text-xs md:text-sm leading-relaxed mb-4">
+                        La integración en el Imperio Mogol convirtió a Bengala en la provincia más rica (<em>Jannat al-Bilad</em>). En 1608, Islam Khan I estableció la capital en Daca, rebautizándola <strong>Jahangirnagar</strong>. La mítica **Muselina de Daca** se consolidó como el textil de lujo definitivo del mundo imperial y europeo. Bajo el mandato del subahdar Shaista Khan se impulsó el estilo arquitectónico representativo y se construyó el célebre <strong>Fuerte de Lalbagh</strong>.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-gray-100 text-gray-600 text-[10px] px-2.5 py-1 rounded-full font-medium">#Jahangirnagar</span>
+                        <span class="bg-gray-100 text-gray-600 text-[10px] px-2.5 py-1 rounded-full font-medium">#Muselina</span>
+                        <span class="bg-amber-50 text-amber-700 text-[10px] px-2.5 py-1 rounded-full font-semibold">🏰 Fuerte de Lalbagh</span>
+                    </div>
+                    <a href="2_Periodo_Mogol.html" class="inline-flex items-center text-xs text-amber-600 font-bold hover:underline gap-1">
+                        Abrir Infografía del Capítulo 
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PERÍODO 3 -->
+            <div class="relative pl-8 md:pl-10 fade-in-up">
+                <!-- Timeline Dot -->
+                <div class="absolute -left-3.5 top-1.5 w-7 h-7 rounded-full bg-rose-600 border-4 border-white flex items-center justify-center shadow-md">
+                    <span class="text-[10px] text-white">💂</span>
+                </div>
+                <!-- Card -->
+                <div class="bg-white rounded-3xl p-6 shadow-md border border-gray-100 hover:shadow-lg transition-shadow border-l-4 border-rose-600">
+                    <span class="inline-block px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-[10px] font-bold tracking-widest uppercase mb-3 font-display">
+                        1757 - 1947 d.C.
+                    </span>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2 font-display tracking-wider">
+                        3. Período Colonial Británico: Explotación y Partición
+                    </h3>
+                    <p class="text-gray-600 text-xs md:text-sm leading-relaxed mb-4">
+                        La traición en la <strong>Batalla de Plassey (1757)</strong> sometió a Bengala al yugo de la Compañía de las Indias Orientales. Los británicos desindustrializaron la producción textil destruyendo telares y telares de muselina. Políticas agrícolas de exportación provocaron las terribles hambrunas de 1770 y 1943. Paralelamente, floreció el <strong>Renacimiento de Bengala</strong> con Rabindranath Tagore. La estrategia colonial de "divide y vencerás" culminó en las dolorosas particiones de 1905 y la definitiva de 1947.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-gray-100 text-gray-600 text-[10px] px-2.5 py-1 rounded-full font-medium">#Plassey</span>
+                        <span class="bg-gray-100 text-gray-600 text-[10px] px-2.5 py-1 rounded-full font-medium">#BengalRenaissance</span>
+                        <span class="bg-rose-50 text-rose-700 text-[10px] px-2.5 py-1 rounded-full font-semibold">🏠 Palacio Ahsan Manzil</span>
+                    </div>
+                    <a href="3_Periodo_Colonial_Britanico.html" class="inline-flex items-center text-xs text-rose-600 font-bold hover:underline gap-1">
+                        Abrir Infografía del Capítulo 
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PERÍODO 4 -->
+            <div class="relative pl-8 md:pl-10 fade-in-up">
+                <!-- Timeline Dot -->
+                <div class="absolute -left-3.5 top-1.5 w-7 h-7 rounded-full bg-blue-600 border-4 border-white flex items-center justify-center shadow-md">
+                    <span class="text-[10px] text-white">🇵🇰</span>
+                </div>
+                <!-- Card -->
+                <div class="bg-white rounded-3xl p-6 shadow-md border border-gray-100 hover:shadow-lg transition-shadow border-l-4 border-blue-600">
+                    <span class="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold tracking-widest uppercase mb-3 font-display">
+                        1947 - 1971 d.C.
+                    </span>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2 font-display tracking-wider">
+                        4. Pakistán Oriental y el Movimiento por la Lengua
+                    </h3>
+                    <p class="text-gray-600 text-xs md:text-sm leading-relaxed mb-4">
+                        Concebida como una unión geográfica antinatural, Bengala Oriental (Pakistán Oriental) sufrió discriminación económica y exclusión militar por parte del oeste. En 1948, el intento de imponer el urdu desató el heroico **Movimiento por la Lengua** que culminó en la masacre de estudiantes el <strong>21 de febrero de 1952</strong> (origen del Día de la Lengua Materna de la UNESCO). Emergieron líderes clave como Sheikh Mujibur Rahman defendiendo el autogobierno, espoleado por la insensibilidad del gobierno ante el letal Ciclón Bhola de 1970 y el bloqueo a las urnas democráticas.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-gray-100 text-gray-600 text-[10px] px-2.5 py-1 rounded-full font-medium">#BhashaAndolan</span>
+                        <span class="bg-gray-100 text-gray-600 text-[10px] px-2.5 py-1 rounded-full font-medium">#CycloneBhola</span>
+                        <span class="bg-blue-50 text-blue-700 text-[10px] px-2.5 py-1 rounded-full font-semibold">🗼 Shaheed Minar</span>
+                    </div>
+                    <a href="4_Pakistan_Oriental_y_Movimiento_de_la_Lengua.html" class="inline-flex items-center text-xs text-blue-600 font-bold hover:underline gap-1">
+                        Abrir Infografía del Capítulo 
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PERÍODO 5 -->
+            <div class="relative pl-8 md:pl-10 fade-in-up">
+                <!-- Timeline Dot -->
+                <div class="absolute -left-3.5 top-1.5 w-7 h-7 rounded-full bg-red-700 border-4 border-white flex items-center justify-center shadow-md">
+                    <span class="text-[10px] text-white">🇧🇩</span>
+                </div>
+                <!-- Card -->
+                <div class="bg-white rounded-3xl p-6 shadow-md border border-gray-100 hover:shadow-lg transition-shadow border-l-4 border-red-700">
+                    <span class="inline-block px-3 py-1 rounded-full bg-red-100 text-red-900 text-[10px] font-bold tracking-widest uppercase mb-3 font-display">
+                        1971 d.C. (9 Meses)
+                    </span>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2 font-display tracking-wider">
+                        5. La Guerra de Liberación: El Doloroso Nacimiento
+                    </h3>
+                    <p class="text-gray-600 text-xs md:text-sm leading-relaxed mb-4">
+                        El discurso del 7 de marzo de Sheikh Mujib preparó a la población para la soberanía nacional. Ante la invasión sangrienta de la <strong>Operación Searchlight</strong> el 25 de marzo, los bengalíes proclamaron la República y crearon la guerrilla de los <strong>Mukti Bahini</strong>. El conflicto escaló con intervenciones de la India y la URSS bajo el tenso rechazo geopolítico de Nixon (denunciado en el histórico <em>Blood Telegram</em>). Tras el cobarde genocidio selectivo de intelectuales el 14 de diciembre, las fuerzas pakistaníes se rindieron incondicionalmente el <strong>16 de diciembre de 1971</strong>.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-gray-100 text-gray-600 text-[10px] px-2.5 py-1 rounded-full font-medium">#Muktijuddho</span>
+                        <span class="bg-gray-100 text-gray-600 text-[10px] px-2.5 py-1 rounded-full font-medium">#BloodTelegram</span>
+                        <span class="bg-red-50 text-red-800 text-[10px] px-2.5 py-1 rounded-full font-semibold">📍 Savar Martyrs' Memorial</span>
+                    </div>
+                    <a href="5_Guerra_de_Liberacion_de_1971.html" class="inline-flex items-center text-xs text-red-700 font-bold hover:underline gap-1">
+                        Abrir Infografía del Capítulo 
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PERÍODO 6 -->
+            <div class="relative pl-8 md:pl-10 fade-in-up">
+                <!-- Timeline Dot -->
+                <div class="absolute -left-3.5 top-1.5 w-7 h-7 rounded-full bg-purple-700 border-4 border-white flex items-center justify-center shadow-md">
+                    <span class="text-[10px] text-white">🏙️</span>
+                </div>
+                <!-- Card -->
+                <div class="bg-white rounded-3xl p-6 shadow-md border border-gray-100 hover:shadow-lg transition-shadow border-l-4 border-purple-700">
+                    <span class="inline-block px-3 py-1 rounded-full bg-purple-100 text-purple-900 text-[10px] font-bold tracking-widest uppercase mb-3 font-display">
+                        1972 - Presente (2026)
+                    </span>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2 font-display tracking-wider">
+                        6. Era Post-Independencia y Transición Moderna
+                    </h3>
+                    <p class="text-gray-600 text-xs md:text-sm leading-relaxed mb-4">
+                        Tras el magnicidio de Mujib en 1975, el país transitó por dictaduras militares de Ziaur Rahman y Ershad. La democracia parlamentaria de los años 90 estuvo sumida en la rivalidad civil de las "Dos Begums" (Khaleda y Hasina) bajo frecuentes paralizaciones de <em>hartals</em>. Bajo Sheikh Hasina (2009-2024), el país vivió un despegue industrial textil mundial (RMG) y megaproyectos (Puente de Padma), empañado por el autoritarismo. El levantamiento estudiantil de la **Revolución de los Monzones** forzó su huida el 5 de agosto de 2024, instaurando el **Gobierno Interino del Premio Nobel Dr. Muhammad Yunus**, que lidera el actual proceso de saneamiento y transición democrática de cara al presente año **2026**.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-gray-100 text-gray-600 text-[10px] px-2.5 py-1 rounded-full font-medium">#MonsoonRevolution</span>
+                        <span class="bg-gray-100 text-gray-600 text-[10px] px-2.5 py-1 rounded-full font-medium">#YunusCabinet</span>
+                        <span class="bg-purple-50 text-purple-800 text-[10px] px-2.5 py-1 rounded-full font-semibold">🏢 Parlamento de Louis Kahn</span>
+                    </div>
+                    <a href="6_Era_Post_Independencia_y_Bangladesh_Moderno.html" class="inline-flex items-center text-xs text-purple-700 font-bold hover:underline gap-1">
+                        Abrir Infografía del Capítulo 
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- VERIFIED REFERENCES SECTION -->
+    <section id="referencias" class="py-16 bg-emerald-50 px-4 border-t border-emerald-100">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-10 fade-in-up">
+                <span class="text-2xl">📚</span>
+                <h2 class="text-3xl md:text-5xl text-gray-900 mt-2 font-bold font-display tracking-wider">Referencias Científicas e Institucionales</h2>
+                <p class="text-gray-500 text-xs md:text-sm mt-1 max-w-md mx-auto">
+                    Enlaces interactivos para verificar la validez e investigación histórica oficial.
+                </p>
+            </div>
+
+            <!-- References Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                
+                <!-- Ref 1: UNESCO Paharpur -->
+                <a href="https://whc.unesco.org/en/list/322" target="_blank" rel="noopener noreferrer" class="bg-white p-5 rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-emerald-100 flex items-start gap-4 fade-in-up">
+                    <div class="bg-blue-600 text-white p-2.5 rounded-full flex-shrink-0 shadow-md">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"></path></svg>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-gray-900 text-sm">UNESCO: Somapura Mahavihara</h4>
+                        <p class="text-xs text-gray-500 mt-1 leading-snug">Registro oficial e informes científicos de excavación del gran monasterio budista Pala del siglo VIII en Paharpur.</p>
+                        <span class="text-[10px] text-emerald-600 font-semibold inline-flex items-center gap-0.5 mt-2">Visitar Sitio <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg></span>
+                    </div>
+                </a>
+
+                <!-- Ref 2: UNESCO 7th March Speech -->
+                <a href="https://www.unesco.org/en/memory-of-the-world/historic-7th-march-speech-bangabandhu-sheikh-mujibur-rahman" target="_blank" rel="noopener noreferrer" class="bg-white p-5 rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-emerald-100 flex items-start gap-4 fade-in-up">
+                    <div class="bg-red-600 text-white p-2.5 rounded-full flex-shrink-0 shadow-md">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-gray-900 text-sm">UNESCO: Discurso del 7 de Marzo</h4>
+                        <p class="text-xs text-gray-500 mt-1 leading-snug">Expediente de inscripción histórica del discurso de Bangabandhu Sheikh Mujibur Rahman en el Registro de la Memoria del Mundo en 2017.</p>
+                        <span class="text-[10px] text-emerald-600 font-semibold inline-flex items-center gap-0.5 mt-2">Visitar Sitio <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg></span>
+                    </div>
+                </a>
+
+                <!-- Ref 3: Banglapedia -->
+                <a href="https://en.banglapedia.org" target="_blank" rel="noopener noreferrer" class="bg-white p-5 rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-emerald-100 flex items-start gap-4 fade-in-up">
+                    <div class="bg-yellow-500 text-white p-2.5 rounded-full flex-shrink-0 shadow-md">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-gray-900 text-sm">Banglapedia (Asiatic Society)</h4>
+                        <p class="text-xs text-gray-500 mt-1 leading-snug">Portal académico de la Enciclopedia Nacional Oficial de Bangladesh, redactada por más de 1.400 especialistas nacionales.</p>
+                        <span class="text-[10px] text-emerald-600 font-semibold inline-flex items-center gap-0.5 mt-2">Visitar Sitio <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg></span>
+                    </div>
+                </a>
+
+                <!-- Ref 4: Nobel Prize Yunus -->
+                <a href="https://www.nobelprize.org/prizes/peace/2006/yunus/facts/" target="_blank" rel="noopener noreferrer" class="bg-white p-5 rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-emerald-100 flex items-start gap-4 fade-in-up">
+                    <div class="bg-amber-600 text-white p-2.5 rounded-full flex-shrink-0 shadow-md">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5a2 2 0 10-2 2h2z"></path></svg>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-gray-900 text-sm">Nobel Prize: Dr. Muhammad Yunus</h4>
+                        <p class="text-xs text-gray-500 mt-1 leading-snug">Registro oficial e histórico de la academia sueca sobre la entrega del Premio Nobel de la Paz y la teoría social del microcrédito.</p>
+                        <span class="text-[10px] text-emerald-600 font-semibold inline-flex items-center gap-0.5 mt-2">Visitar Sitio <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg></span>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-950 text-gray-400 py-12 text-center border-t border-gray-900">
+        <div class="max-w-4xl mx-auto px-6">
+            <p class="text-sm font-medium mb-1 text-gray-300">Copyright © 2026 Hector Alvarez. Algunos derechos reservados.</p>
+            <p class="text-xs text-gray-500 mb-4">
+                Bajo licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer" class="hover:text-yellow-400 transition-colors underline font-medium">CC BY-NC-SA 4.0</a> 
+                | Web: <a href="https://hectoralvarez.me" target="_blank" rel="noopener noreferrer" class="hover:text-yellow-400 transition-colors font-semibold">hectoralvarez.me</a>
+            </p>
+            <div class="flex justify-center flex-wrap gap-2 text-xs mt-6">
+                <span class="bg-gray-900 text-gray-300 px-3 py-1 rounded-full font-medium">#historia</span>
+                <span class="bg-gray-900 text-gray-300 px-3 py-1 rounded-full font-medium">#geopolitica</span>
+                <span class="bg-gray-900 text-gray-300 px-3 py-1 rounded-full font-medium">#unesco</span>
+                <span class="bg-gray-900 text-gray-300 px-3 py-1 rounded-full font-medium">#bangladesh</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script para animaciones On-Scroll -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.10
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); // Animar solo una vez
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in-up').forEach((el) => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

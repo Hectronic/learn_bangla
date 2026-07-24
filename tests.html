@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Amar Bangla - Test Suite 🧪</title>
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #faf9f6;
+            color: #1e293b;
+            padding: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        header {
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        h1 {
+            color: #006A4E;
+            margin-bottom: 0.5rem;
+        }
+        .summary-box {
+            background: #e6f3f0;
+            border: 1px solid #006A4E;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .summary-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #004D39;
+        }
+        .summary-stats {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        .test-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+            transition: transform 0.15s ease;
+        }
+        .test-card:hover {
+            transform: translateX(2px);
+        }
+        .test-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .test-title {
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: #334155;
+        }
+        .badge {
+            padding: 0.3rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .badge.pass {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .badge.fail {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .error-log {
+            font-family: "Courier New", Courier, monospace;
+            background: #1e293b;
+            color: #f8f8f2;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            line-height: 1.4;
+            border-left: 4px solid #ef4444;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Pruebas de Validación Científica - Amar Bangla 🧪</h1>
+        <p>Entorno de aseguramiento de calidad autocontenido (Client-Side) para verificar la lógica de la SPA.</p>
+    </header>
+
+    <div class="summary-box" id="summary">
+        <div>
+            <span class="summary-title" id="summary-text">Ejecutando pruebas unitarias e integración...</span>
+        </div>
+        <div class="summary-stats" id="summary-stats"></div>
+    </div>
+
+    <div id="test-results"></div>
+
+    <!-- MOCK DOM: Fixtures necesarios para que script.js cargue y manipule elementos sin arrojar errores de referencia nula -->
+    <div id="fixtures" style="display: none;">
+        <!-- Navegación -->
+        <button class="nav-toggle"><span></span><span></span><span></span></button>
+        <ul class="nav-links">
+            <!-- 1. Enlace Directo a Inicio -->
+            <li>
+                <a href="#inicio" class="nav-link" data-tab="inicio">Inicio</a>
+            </li>
+            
+            <!-- 2. Dropdown de Estudio -->
+            <li class="nav-dropdown">
+                <button class="dropdown-trigger" aria-haspopup="true">
+                    Estudio <span class="chevron">▼</span>
+                </button>
+                <ul class="dropdown-menu">
+                    <li>
+                        <a href="#aprendizaje" class="nav-link" data-tab="aprendizaje">🎓 Camino de Aprendizaje</a>
+                    </li>
+                    <li>
+                        <a href="#gramatica" class="nav-link" data-tab="gramatica">🏛️ Gramática Básica</a>
+                    </li>
+                    <li>
+                        <a href="#cultura" class="nav-link" data-tab="cultura">🏺 Cultura y Patrimonio</a>
+                    </li>
+                </ul>
+            </li>
+            
+            <!-- 3. Dropdown de Práctica Activa -->
+            <li class="nav-dropdown">
+                <button class="dropdown-trigger" aria-haspopup="true">
+                    Práctica <span class="chevron">▼</span>
+                </button>
+                <ul class="dropdown-menu">
+                    <li>
+                        <a href="#alfabeto" class="nav-link" data-tab="alfabeto">🔤 Alfabeto Bengalí</a>
+                    </li>
+                    <li>
+                        <a href="#vocabulario" class="nav-link" data-tab="vocabulario">🗣️ Vocabulario Práctico</a>
+                    </li>
+                    <li>
+                        <a href="#conversaciones" class="nav-link" data-tab="conversaciones">💬 Simulador de Chats</a>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+
+        <!-- Sección Inicio -->
+        <section id="inicio" class="tab-content">
+            <p id="trivia-question"></p>
+            <div id="trivia-answer-container"></div>
+            <button id="btn-reveal-trivia" onclick="revealTrivia()"></button>
+
+            <!-- Passport Carousel Card Fixture -->
+            <div class="passport-card" id="passport-carousel-card">
+                <div class="passport-seal">🇧🇩</div>
+                
+                <!-- Slide 1: Información General -->
+                <div class="passport-slide active" data-slide="0">
+                    <div class="passport-header">
+                        <h3>Bangladesh</h3>
+                        <span class="bengali-script">বাংলাদেশ</span>
+                    </div>
+                    <div class="passport-details">
+                        <p><span>Capital:</span> Dhaka (Daca)</p>
+                        <p><span>Población:</span> ~170 Millones</p>
+                        <p><span>Moneda:</span> Taka (BDT, ৳)</p>
+                        <p><span>Idioma:</span> Bangla (100%)</p>
+                    </div>
+                    <div class="passport-footer">
+                        "El idioma de los poetas, los ríos y la resistencia."
+                    </div>
+                </div>
+
+                <!-- Slide 2: Geografía y Clima -->
+                <div class="passport-slide" data-slide="1">
+                    <div class="passport-header">
+                        <h3>El Gran Delta</h3>
+                        <span class="bengali-script">সুন্দরবন</span>
+                    </div>
+                    <div class="passport-details">
+                        <p><span>Geografía:</span> Mayor delta del mundo</p>
+                        <p><span>Ríos:</span> Más de 700 ríos</p>
+                        <p><span>Maravilla:</span> Sundarbans (Tigres)</p>
+                        <p><span>Clima:</span> Tropical Monzónico</p>
+                    </div>
+                    <div class="passport-footer-link">
+                        <button class="btn btn-sm btn-outline" onclick="switchTab('historia'); setTimeout(() => openHistoryDetail(5), 100)" style="width:100%; border-color: rgba(0,106,78,0.2);">
+                            🗺️ Explorar Geografía
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Slide 3: Resistencia Histórica -->
+                <div class="passport-slide" data-slide="2">
+                    <div class="passport-header">
+                        <h3>Héroes del Idioma</h3>
+                        <span class="bengali-script">ভাষা আন্দোলন</span>
+                    </div>
+                    <div class="passport-details">
+                        <p><span>Hito:</span> 21 de Febrero de 1952</p>
+                        <p><span>Lucha:</span> Movimiento de la Lengua</p>
+                        <p><span>UNESCO:</span> Día de la Lengua Materna</p>
+                        <p><span>Independencia:</span> Guerra de 1971</p>
+                    </div>
+                    <div class="passport-footer-link">
+                        <button class="btn btn-sm btn-outline" onclick="switchTab('historia')" style="width:100%; border-color: rgba(0,106,78,0.2);">
+                            📜 Leer Historia Completa
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Slide 4: Cultura y Jamdani -->
+                <div class="passport-slide" data-slide="3">
+                    <div class="passport-header">
+                        <h3>Arte del Jamdani</h3>
+                        <span class="bengali-script">জামদানী শাড়ি</span>
+                    </div>
+                    <div class="passport-details">
+                        <p><span>Patrimonio:</span> UNESCO (Jamdani)</p>
+                        <p><span>Tejido:</span> Muselina hilada a mano</p>
+                        <p><span>Artesanía:</span> Nakshi Kantha (Bordado)</p>
+                        <p><span>Símbolo:</span> Flor de Loto (Shapla)</p>
+                    </div>
+                    <div class="passport-footer-link">
+                        <button class="btn btn-sm btn-outline" onclick="switchTab('cultura')" style="width:100%; border-color: rgba(0,106,78,0.2);">
+                            🏺 Descubrir Cultura
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Indicadores del Carrusel -->
+                <div class="carousel-indicators">
+                     <span class="indicator active" data-slide-to="0"></span>
+                     <span class="indicator" data-slide-to="1"></span>
+                     <span class="indicator" data-slide-to="2"></span>
+                     <span class="indicator" data-slide-to="3"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Alfabeto -->
+        <section id="alfabeto" class="tab-content">
+            <div id="alphabet-menu-screen">
+                <div class="tab-subnav">
+                    <button class="subnav-btn active" onclick="filterAlphabet('vowels')">Vocales</button>
+                    <button class="subnav-btn" onclick="filterAlphabet('consonants')">Consonantes</button>
+                </div>
+                <div id="alphabet-container"></div>
+            </div>
+            <div id="alphabet-practice-screen" style="display: none;">
+                <div id="practice-letter-big-char"></div>
+                <div id="practice-letter-name"></div>
+                <div id="practice-letter-sound"></div>
+                <div id="alphabet-practice-words-grid"></div>
+            </div>
+        </section>
+
+        <!-- Sección Conversaciones -->
+        <section id="conversaciones" class="tab-content">
+            <div id="conversations-menu-screen">
+                <div id="all-dialogues-grid"></div>
+                <div id="interactive-dialogues-grid"></div>
+                <div id="conversations-pagination-container"></div>
+                <input type="text" id="conv-search-input">
+                <span id="conv-search-clear" style="display: none;"></span>
+            </div>
+            
+            <div id="conversations-chat-screen" style="display: none;">
+                <button id="btn-back-to-menu" onclick="showConversationsMenu()"></button>
+                <h3 id="active-conv-title"></h3>
+                <div id="chat-container"></div>
+                <input type="checkbox" id="toggle-spanish" checked>
+                <input type="checkbox" id="toggle-pronunciation" checked>
+                <button id="btn-next-bubble" onclick="nextDialogue()">Siguiente Diálogo</button>
+                <button id="btn-next-step" onclick="nextBubble()">Siguiente Paso</button>
+                <button id="btn-prev-bubble" onclick="prevBubble()">Atrás</button>
+                <button id="btn-autoplay-chat" onclick="toggleAutoplayChat()">Auto</button>
+                <button id="btn-reset-chat" onclick="resetChat()">Reiniciar</button>
+            </div>
+        </section>
+
+        <!-- Sección Vocabulario -->
+        <section id="vocabulario" class="tab-content">
+            <div class="tab-subnav">
+                <button class="subnav-btn active" id="btn-vocab-study" onclick="switchVocabMode('study')">Estudio</button>
+                <button class="subnav-btn" id="btn-vocab-practice" onclick="switchVocabMode('practice')">Práctica</button>
+            </div>
+
+            <!-- Buscador Inteligente de Vocabulario Fixture -->
+            <div class="search-bar-container" id="vocab-search-bar-container">
+                <input type="text" id="vocab-search-input" oninput="handleVocabSearch()">
+                <button id="btn-clear-search" onclick="clearVocabSearch()"></button>
+            </div>
+
+            <div class="vocab-categories" id="vocab-categories-bar">
+                <button class="cat-btn active" onclick="filterVocab('saludos')">Saludos</button>
+                <button class="cat-btn" onclick="filterVocab('numeros')">Números</button>
+                <button class="cat-btn" onclick="filterVocab('supermercado')">Súper</button>
+                <button class="cat-btn" onclick="filterVocab('bazar')">Bazar</button>
+                <button class="cat-btn" onclick="filterVocab('calle')">Calle</button>
+                <button class="cat-btn" onclick="filterVocab('transporte')">Transporte</button>
+            </div>
+            <div id="vocab-study-panel">
+                <div id="vocab-container"></div>
+            </div>
+            <div id="vocab-practice-panel">
+                <span id="practice-score">0</span>
+                <span id="practice-total">0</span>
+                <div id="quiz-exercise-type"></div>
+                <div id="quiz-question-word"></div>
+                <button id="quiz-autoplay-btn" onclick="playCurrentQuizAudio()">🔊</button>
+                <div id="quiz-question-hint"></div>
+                <div id="quiz-options-container"></div>
+                <button id="btn-next-quiz" onclick="loadNextQuizWord()"></button>
+                <input type="checkbox" id="toggle-transliteration" checked onchange="toggleTransliterationPreference()">
+            </div>
+        </section>
+
+        <!-- Secciones de estudio y progreso que actúan como fixtures para pruebas de navegación -->
+        <section id="aprendizaje" class="tab-content">
+            <div id="quiz-action-container" class="hidden"></div>
+        </section>
+        <section id="gramatica" class="tab-content"></section>
+        <section id="cultura" class="tab-content"></section>
+    </div>
+
+    <!-- Cargar la lógica e datasets del motor de la aplicación -->
+    <script src="script.js"></script>
+
+    <!-- Framework de Pruebas Ultra-Ligero -->
+    <script>
+        const tests = [];
+        let passed = 0;
+        let failed = 0;
+
+        function test(name, fn) {
+            tests.push({ name, fn });
+        }
+
+        const assert = {
+            ok: (val, msg) => {
+                if (!val) throw new Error(msg || "Se esperaba un valor verdadero (truthy), pero se obtuvo un valor falso (falsy).");
+            },
+            equal: (val1, val2, msg) => {
+                if (val1 !== val2) throw new Error(msg || `Asperción fallida: Se esperaba '${val2}', pero se recibió '${val1}'`);
+            },
+            greaterThan: (val1, val2, msg) => {
+                if (val1 <= val2) throw new Error(msg || `Asperción fallida: Se esperaba que ${val1} fuera mayor que ${val2}`);
+            }
+        };
+
+        // Envolvemos runTests para ejecutarlo solo cuando los datos asíncronos estén listos
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Re-ejecutar initApp o emular la carga para el entorno de test
+            if (typeof LECCIONES_DATA === 'undefined' || LECCIONES_DATA.length === 0) {
+                try {
+                    const [lessonsResponse, chatsResponse] = await Promise.all([
+                        fetch('./data/course_data.json'),
+                        fetch('./data/conversations_data.json')
+                    ]);
+                    
+                    if (!lessonsResponse.ok || !chatsResponse.ok) {
+                        throw new Error('Error de red al intentar cargar datos JSON en tests.');
+                    }
+                    
+                    window.LECCIONES_DATA = await lessonsResponse.json();
+                    window.CONVERSATIONS_DATA = await chatsResponse.json();
+                } catch(e) {
+                    console.error("Test environment fetch error:", e);
+                }
+            }
+            
+            runTests();
+        });
+
+        // --------------------------------------------------------------------------
+        // CASOS DE PRUEBA
+        // --------------------------------------------------------------------------
+
+        // Pestañas y Navegación SPA
+        test("SPA: switchTab debería alternar correctamente la sección activa y actualizar clases CSS", () => {
+            switchTab('alfabeto');
+            
+            const targetSec = document.getElementById('alfabeto');
+            assert.ok(targetSec.classList.contains('active'), "La sección #alfabeto debería tener la clase 'active'");
+            
+            const inactiveSec = document.getElementById('inicio');
+            assert.ok(!inactiveSec.classList.contains('active'), "La sección #inicio no debería tener la clase 'active'");
+            
+            const activeNavLink = document.querySelector('.nav-link[data-tab="alfabeto"]');
+            assert.ok(activeNavLink.classList.contains('active'), "El botón de navegación del header correspondiente debería tener la clase 'active'");
+        });
+
+        test("SPA: El cambio de Hash en la URL redirige automáticamente de pestaña", () => {
+            window.location.hash = "#vocabulario";
+            handleHashChange();
+            
+            const vocabSec = document.getElementById('vocabulario');
+            assert.ok(vocabSec.classList.contains('active'), "La sección #vocabulario debería haberse activado ante el cambio de hash");
+        });
+
+        test("Móvil: El botón .nav-toggle alterna la visibilidad del menú desplegable", () => {
+            const navLinks = document.querySelector('.nav-links');
+            const navToggle = document.querySelector('.nav-toggle');
+            
+            navLinks.classList.remove('show');
+            navToggle.click(); // Simular clic
+            
+            assert.ok(navLinks.classList.contains('show'), "Hacer clic en el menú hamburguesa debería añadir la clase 'show' a la barra de navegación");
+            
+            navToggle.click(); // Cerrar
+            assert.ok(!navLinks.classList.contains('show'), "Hacer clic nuevamente debería quitar la clase 'show'");
+        });
+
+        test("Dropdowns: Al pulsar un .dropdown-trigger se abre su .nav-dropdown y se cierran los demás", () => {
+            const dropdowns = document.querySelectorAll('.nav-dropdown');
+            const triggers = document.querySelectorAll('.dropdown-trigger');
+            
+            if (triggers.length >= 2) {
+                const firstDropdown = dropdowns[0];
+                const secondDropdown = dropdowns[1];
+                const firstTrigger = triggers[0];
+                const secondTrigger = triggers[1];
+                
+                // Asegurar estado inicial limpio
+                firstDropdown.classList.remove('open');
+                secondDropdown.classList.remove('open');
+                
+                // Clic en el primer disparador
+                firstTrigger.click();
+                assert.ok(firstDropdown.classList.contains('open'), "El primer dropdown debería abrirse al hacer clic");
+                assert.ok(!secondDropdown.classList.contains('open'), "El segundo dropdown debería permanecer cerrado");
+                
+                // Clic en el segundo disparador
+                secondTrigger.click();
+                assert.ok(!firstDropdown.classList.contains('open'), "El primer dropdown debería cerrarse cuando se abre otro");
+                assert.ok(secondDropdown.classList.contains('open'), "El segundo dropdown debería abrirse al hacer clic");
+                
+                // Limpieza
+                secondDropdown.classList.remove('open');
+            }
+        });
+
+        test("Dropdowns: Cambiar de sección marca el dropdown padre como .active", () => {
+            // Ir a #gramatica, que está dentro de dropdown Estudio (el primer dropdown)
+            switchTab('gramatica');
+            
+            const dropdowns = document.querySelectorAll('.nav-dropdown');
+            if (dropdowns.length >= 2) {
+                const estudioDropdown = dropdowns[0];
+                const practicaDropdown = dropdowns[1];
+                
+                assert.ok(estudioDropdown.classList.contains('active'), "El dropdown de Estudio debería tener la clase '.active' cuando se visualiza una de sus secciones");
+                assert.ok(!practicaDropdown.classList.contains('active'), "El dropdown de Práctica no debería tener la clase '.active'");
+            }
+        });
+
+        // Widget de Trivia de Inicio
+        test("Trivia: setupTrivia carga correctamente una trivia aleatoria con pregunta y respuesta oculta", () => {
+            setupTrivia();
+            
+            const qEl = document.getElementById('trivia-question');
+            const aEl = document.getElementById('trivia-answer-container');
+            
+            assert.ok(qEl.innerHTML.length > 5, "La pregunta de trivia cargada debe tener contenido de texto");
+            assert.equal(aEl.style.display, 'none', "La respuesta de la trivia debe estar oculta en la carga inicial");
+            
+            revealTrivia();
+            assert.equal(aEl.style.display, 'block', "Llamar a revealTrivia() debe mostrar el contenedor de la respuesta");
+        });
+
+        // Módulo del Alfabeto (Vocales / Consonantes)
+        test("Alfabeto: filterAlphabet('vowels') renderiza exactamente las 11 vocales básicas en bengalí", () => {
+            filterAlphabet('vowels');
+            
+            const cards = document.querySelectorAll('#alphabet-container .alphabet-card');
+            assert.equal(cards.length, 11, "El bengalí tiene exactamente 11 vocales representadas");
+            
+            // Comprobar estructura de la primera tarjeta
+            const firstCard = cards[0];
+            const mainLetter = firstCard.querySelector('.letter-main');
+            const letterName = firstCard.querySelector('.letter-name');
+            const letterSound = firstCard.querySelector('.letter-sound');
+            const letterExample = firstCard.querySelector('.letter-example');
+            
+            assert.ok(mainLetter && mainLetter.textContent.length > 0, "La tarjeta debe tener un carácter bengalí (.letter-main)");
+            assert.ok(letterName && letterName.textContent.length > 0, "La tarjeta debe tener un nombre (.letter-name)");
+            assert.ok(letterSound && letterSound.textContent.length > 0, "La tarjeta debe tener la descripción del sonido (.letter-sound)");
+            assert.ok(letterExample && letterExample.textContent.length > 0, "La tarjeta debe tener un ejemplo práctico (.letter-example)");
+        });
+
+        test("Alfabeto: filterAlphabet('consonants') renderiza las consonantes cargadas en el dataset", () => {
+            filterAlphabet('consonants');
+            
+            const cards = document.querySelectorAll('#alphabet-container .alphabet-card');
+            assert.greaterThan(cards.length, 10, "El dataset de consonantes debe tener elementos suficientes");
+        });
+
+        // Simulador de Conversaciones
+        test("Conversaciones: initializeConversations crea correctamente las tarjetas en el catálogo unificado y las interactivas destacadas", () => {
+            // Asegurar que la búsqueda está vacía al iniciar el test
+            clearConversationsSearch();
+            initializeConversations();
+            
+            const interactiveCards = document.querySelectorAll('#interactive-dialogues-grid .dialogue-topic-card');
+            const allPageCards = document.querySelectorAll('#all-dialogues-grid .dialogue-topic-card');
+            
+            assert.equal(interactiveCards.length, 4, "Deben crearse exactamente 4 tarjetas de temáticas interactivas destacadas");
+            assert.equal(allPageCards.length, 12, "Deben renderizarse exactamente 12 tarjetas de temáticas en la primera página del catálogo unificado");
+        });
+
+        test("Conversaciones: Catálogo unificado soporta buscador local y paginación dinámicos", () => {
+            // 1. Probar buscador local para "agua"
+            const searchInput = document.getElementById('conv-search-input');
+            if (searchInput) {
+                searchInput.value = "agua";
+                // Disparar evento input manualmente
+                searchInput.dispatchEvent(new Event('input'));
+            }
+            
+            let matchedCards = document.querySelectorAll('#all-dialogues-grid .dialogue-topic-card');
+            assert.equal(matchedCards.length, 1, "Debería haber exactamente 1 coincidencia en el catálogo para 'agua'");
+            assert.ok(matchedCards[0].textContent.includes("Comprar agua"), "La coincidencia encontrada debe ser 'Comprar agua'");
+            
+            // 2. Probar limpiar búsqueda
+            clearConversationsSearch();
+            let allCardsRestored = document.querySelectorAll('#all-dialogues-grid .dialogue-topic-card');
+            assert.equal(allCardsRestored.length, 12, "Tras limpiar el buscador, debe restablecerse el tamaño de página a 12");
+            
+            // 3. Probar paginación
+            // Hay 19 diálogos en total, con tamaño de página de 12 debe haber exactamente 2 páginas (pág 1: 12, pág 2: 7)
+            convCurrentPage = 2; // Ir a la última página (pág 2)
+            renderAllConversationsCatalog();
+            
+            let lastPageCards = document.querySelectorAll('#all-dialogues-grid .dialogue-topic-card');
+            assert.equal(lastPageCards.length, 7, "La última página (pág 2) de 19 diálogos debe contener exactamente 7 tarjetas restantes");
+            
+            // Restablecer estado para no interferir con otros tests
+            clearConversationsSearch();
+        });
+
+        test("Conversaciones: selectConversation carga la tarjeta de introducción con botón Comenzar", () => {
+            selectConversation(0); // Cargar primer diálogo ("Comprar agua")
+            
+            const titleEl = document.getElementById('active-conv-title');
+            assert.equal(titleEl.textContent, "Comprar agua", "El título de la conversación activa debe actualizarse en el DOM");
+            
+            // Comprobar presencia de la tarjeta de introducción
+            const introCard = document.querySelector('#chat-container .chat-intro-card');
+            assert.ok(introCard !== null, "Debe cargarse la tarjeta de introducción .chat-intro-card");
+            
+            const playBtn = document.getElementById('btn-start-dialogue-play');
+            assert.ok(playBtn !== null, "Debe proveer un botón para comenzar la conversación (#btn-start-dialogue-play)");
+            
+            // Simular clic para comenzar de verdad
+            playBtn.click();
+            
+            // Ahora sí debe inyectarse el primer mensaje
+            const bubbles = document.querySelectorAll('#chat-container .chat-bubble-wrapper');
+            assert.equal(bubbles.length, 1, "Al iniciar, se debe inyectar la primera burbuja automáticamente");
+            assert.equal(currentStep, 1, "El paso de diálogo actual debe avanzar a 1");
+            assert.ok(isAutoplayActive, "El autoplay debe activarse automáticamente al comenzar la conversación");
+
+            // Detener para evitar ejecuciones asíncronas durante otras pruebas
+            stopAutoplay();
+        });
+
+        test("Conversaciones: nextBubble avanza en la conversación inyectando secuencialmente los mensajes", () => {
+            selectConversation(0); 
+            document.getElementById('btn-start-dialogue-play').click(); // Comenzar
+            stopAutoplay(); // Detener para probar paso-a-paso de forma aislada
+            
+            nextBubble(); // Inyecta paso 1 (currentStep = 2)
+            
+            const bubbles = document.querySelectorAll('#chat-container .chat-bubble-wrapper');
+            assert.equal(bubbles.length, 2, "Deberían haber exactamente 2 burbujas en el contenedor tras avanzar paso");
+            
+            // Avanzar hasta el final (la de agua tiene 5 mensajes)
+            nextBubble(); // 3
+            nextBubble(); // 4
+            nextBubble(); // 5 (último mensaje)
+            nextBubble(); // Intento extra
+            
+            const btnNext = document.getElementById('btn-next-step');
+            assert.ok(btnNext.classList.contains('disabled') || btnNext.disabled, "Al alcanzar el final del diálogo, el botón Siguiente Paso debe inhabilitarse");
+        });
+
+        test("Conversaciones: Los diálogos interactivos ramificados inyectan botones de opciones y manejan clicks", () => {
+            selectConversation(13); // "Regateo en el Bazar"
+            document.getElementById('btn-start-dialogue-play').click(); // Comenzar (inyecta paso 0, currentStep = 1)
+            stopAutoplay(); // Detener autoplay para probar el flujo de choices de forma estática
+            
+            // Avanzar al paso 1 (el vendedor responde y plantea las opciones de decisión)
+            nextBubble();
+            
+            // Comprobar que el botón de Siguiente se deshabilitó temporalmente
+            const btnNext = document.getElementById('btn-next-step');
+            assert.ok(btnNext.disabled, "El botón Siguiente debe deshabilitarse en los pasos que tienen opciones interactivas (choices)");
+            
+            // Comprobar presencia de los botones de opciones interactivas
+            const choicesContainer = document.getElementById('chat-choices-container');
+            assert.ok(choicesContainer !== null, "Debe inyectarse un contenedor #chat-choices-container en el flujo del chat");
+            
+            const choiceButtons = choicesContainer.querySelectorAll('.choice-chip-btn');
+            assert.equal(choiceButtons.length, 3, "Deberían mostrarse exactamente 3 opciones de decisión para el regateo");
+            
+            // Simular clic en la primera opción de decisión
+            choiceButtons[0].click();
+            
+            // El contenedor de opciones debe haberse removido inmediatamente tras el clic
+            const choicesContainerRemoved = document.getElementById('chat-choices-container');
+            assert.ok(choicesContainerRemoved === null, "El contenedor de opciones debe destruirse de inmediato tras registrar la selección");
+        });
+
+        test("Conversaciones: Controles Atrás (prevBubble) y Autoplay controlan correctamente la reproducción", () => {
+            selectConversation(0); // "Comprar agua"
+            document.getElementById('btn-start-dialogue-play').click(); // Comenzar (activa autoplay automáticamente)
+            stopAutoplay(); // Detener para poder avanzar manualmente y testear
+            
+            // Avanzar manualmente dos pasos más
+            nextBubble(); // currentStep = 2, bubbles = 2
+            nextBubble(); // currentStep = 3, bubbles = 3
+            
+            let bubbles = document.querySelectorAll('#chat-container .chat-bubble-wrapper');
+            assert.equal(bubbles.length, 3, "Deberían haber exactamente 3 burbujas renderizadas en el chat");
+            
+            // Probar el botón Atrás (retroceder un paso)
+            prevBubble(); // Debería remover la burbuja 3, currentStep vuelve a 2, bubbles = 2
+            bubbles = document.querySelectorAll('#chat-container .chat-bubble-wrapper');
+            assert.equal(bubbles.length, 2, "Al retroceder con prevBubble, se debe des-renderizar la última burbuja del chat");
+            assert.equal(currentStep, 2, "El contador currentStep debe retroceder correctamente");
+            
+            // Probar el control de Autoplay
+            assert.ok(!isAutoplayActive, "El autoplay debe estar inactivo tras llamar a stopAutoplay()");
+            
+            toggleAutoplayChat();
+            assert.ok(isAutoplayActive, "Llamar a toggleAutoplayChat debe activar correctamente el estado de reproducción automática");
+            
+            stopAutoplay();
+            assert.ok(!isAutoplayActive, "Llamar a stopAutoplay debe detener de inmediato la reproducción y limpiar el estado");
+        });
+
+        test("Conversaciones: Siguiente Diálogo (nextDialogue) avanza de situación en la lista y reinicia el chat", () => {
+            selectConversation(0); // Comprar agua
+            document.getElementById('btn-start-dialogue-play').click(); // Comenzar
+            stopAutoplay(); // Detener para que no interfiera
+            assert.equal(currentConversationIndex, 0, "Debería estar en el diálogo índice 0");
+            
+            // Avanzar globalmente de diálogo
+            nextDialogue();
+            assert.equal(currentConversationIndex, 1, "Pulsar Siguiente Diálogo (nextDialogue) debe ciclar al diálogo índice 1");
+            
+            const activeTitle = document.getElementById('active-conv-title');
+            assert.equal(activeTitle.textContent, "Saludos iniciales", "El título del diálogo cargado debe corresponder a Saludos iniciales");
+            
+            // Al cambiar, se debe mostrar la intro del nuevo diálogo, por lo que currentStep es 0
+            assert.equal(currentStep, 0, "Al cambiar de diálogo se debe volver al paso de introducción (currentStep = 0)");
+        });
+
+        test("Conversaciones: Alternar checkboxes de visualización de español o pronunciación aplica las clases de ocultado", () => {
+            const toggleSpanish = document.getElementById('toggle-spanish');
+            const chatContainer = document.getElementById('chat-container');
+            
+            toggleSpanish.checked = false;
+            // Desencadenar evento manual
+            toggleSpanish.dispatchEvent(new Event('change'));
+            assert.ok(chatContainer.classList.contains('hide-spanish'), "Si el checkbox de español está desmarcado, el chat debe recibir la clase 'hide-spanish'");
+            
+            toggleSpanish.checked = true;
+            toggleSpanish.dispatchEvent(new Event('change'));
+            assert.ok(!chatContainer.classList.contains('hide-spanish'), "Si se vuelve a marcar, debe remover la clase 'hide-spanish'");
+        });
+
+        // Módulo de Vocabulario y Zonas
+        test("Vocabulario: filterVocab('supermercado') renderiza las tarjetas de esa zona en modo estudio", () => {
+            currentVocabMode = "study";
+            filterVocab('supermercado');
+            
+            const wrappers = document.querySelectorAll('#vocab-container .vocab-card-wrapper');
+            assert.greaterThan(wrappers.length, 0, "Deben haberse inyectado tarjetas de la zona de supermercado");
+            
+            // Verificar estructura de la primera tarjeta 3D
+            const firstCard = wrappers[0].querySelector('.vocab-card');
+            assert.ok(firstCard, "La tarjeta debe poseer el elemento interno .vocab-card para giro 3D");
+            assert.ok(firstCard.querySelector('.card-face.front .vocab-bangla'), "Debe poseer cara frontal con el texto en bengalí");
+            assert.ok(firstCard.querySelector('.card-face.back .vocab-bangla-back'), "Debe poseer la cara trasera con la escritura original en bengalí (.vocab-bangla-back)");
+            assert.ok(firstCard.querySelector('.card-face.back h4'), "Debe poseer cara trasera con la pronunciación");
+        });
+
+        test("Vocabulario: toggleVocabCard alterna la clase '.flipped' y reproduce el sonido al voltear hacia atrás", () => {
+            currentVocabMode = "study";
+            filterVocab('saludos');
+            const card = document.querySelector('#vocab-container .vocab-card-wrapper .vocab-card');
+            
+            // Asegurar estado inicial
+            card.classList.remove('flipped');
+            
+            // Simular clic/volteo
+            toggleVocabCard(card, 'আসসালামু আসসালামু', null);
+            assert.ok(card.classList.contains('flipped'), "Llamar a toggleVocabCard debe alternar y añadir la clase '.flipped' en el elemento");
+            
+            // Simular segundo clic (volver al frente)
+            toggleVocabCard(card, 'আসসালামু আসসালামু', null);
+            assert.ok(!card.classList.contains('flipped'), "Volver a llamar a toggleVocabCard debe remover la clase '.flipped'");
+        });
+
+        test("Vocabulario: El juego de reconocimiento (Práctica) carga opciones aleatorias correctas y distractores", () => {
+            currentVocabMode = "practice";
+            currentVocabCategory = "bazar";
+            restartPractice(); // Inicializa score a 0 y carga pregunta
+            
+            const scoreVal = document.getElementById('practice-score').textContent;
+            const totalVal = document.getElementById('practice-total').textContent;
+            assert.equal(scoreVal, "0", "Al reiniciar, el puntaje obtenido debe ser 0");
+            assert.equal(totalVal, "0", "Al reiniciar, las preguntas totales respondidas deben ser 0");
+            
+            const questionWord = document.getElementById('quiz-question-word').textContent;
+            assert.greaterThan(questionWord.length, 0, "El juego de reconocimiento debe haber seleccionado una palabra bengalí para la pregunta");
+            
+            const options = document.querySelectorAll('#quiz-options-container .quiz-option-btn');
+            assert.greaterThan(options.length, 1, "Deberían haberse inyectado opciones interactivas para responder");
+        });
+
+        test("Vocabulario: Al seleccionar una respuesta correcta en el juego, se actualiza el puntaje", () => {
+            currentVocabMode = "practice";
+            currentVocabCategory = "transporte";
+            restartPractice(); // Carga palabra correcta en global `currentCorrectItem`
+            
+            // Buscar cuál de los botones inyectados corresponde a la traducción correcta
+            const buttons = document.querySelectorAll('#quiz-options-container .quiz-option-btn');
+            let correctBtn = null;
+            
+            buttons.forEach(btn => {
+                if (currentExerciseType === 'es-bn') {
+                    const span = btn.querySelector('.option-bangla-text');
+                    if (span && span.textContent === currentCorrectItem.bangla) {
+                        correctBtn = btn;
+                    }
+                } else {
+                    if (btn.textContent === currentCorrectItem.spanish) {
+                        correctBtn = btn;
+                    }
+                }
+            });
+            
+            assert.ok(correctBtn !== null, "Debe haber una opción disponible que equivalga exactamente a la respuesta correcta");
+            
+            // Simular clic en el botón correcto
+            correctBtn.click();
+            
+            const scoreVal = document.getElementById('practice-score').textContent;
+            const totalVal = document.getElementById('practice-total').textContent;
+            
+            assert.equal(scoreVal, "1", "Al responder correctamente, se debe sumar 1 punto al marcador de aciertos");
+            assert.equal(totalVal, "1", "Se debe sumar 1 pregunta respondida en el total");
+            assert.ok(correctBtn.classList.contains('correct'), "El botón clickeado correcto debe recibir la clase CSS 'correct'");
+        });
+
+        test("Vocabulario: toggleTransliterationPreference altera la visibilidad de la transliteración y persiste la preferencia", () => {
+            const checkbox = document.getElementById('toggle-transliteration');
+            assert.ok(checkbox !== null, "El toggle de transliteración debe existir");
+            
+            // Forzar tipo de ejercicio bn-es para evaluar la pista fonética
+            currentExerciseType = 'bn-es';
+            
+            // Caso 1: Activado
+            checkbox.checked = true;
+            toggleTransliterationPreference();
+            
+            assert.equal(showTransliteration, true, "La variable global showTransliteration debe ser true");
+            assert.equal(userProgress.showTransliteration, true, "La variable en userProgress debe guardarse como true");
+            
+            const hint = document.getElementById('quiz-question-hint');
+            if (hint) {
+                assert.equal(hint.style.display, 'block', "La pista de transliteración debe ser visible en el DOM");
+            }
+            
+            // Caso 2: Desactivado
+            checkbox.checked = false;
+            toggleTransliterationPreference();
+            
+            assert.equal(showTransliteration, false, "La variable global showTransliteration debe ser false");
+            assert.equal(userProgress.showTransliteration, false, "La variable en userProgress debe guardarse como false");
+            if (hint) {
+                assert.equal(hint.style.display, 'none', "La pista de transliteración debe ocultarse en el DOM");
+            }
+        });
+
+        test("Vocabulario: loadNextQuizWord maneja de forma correcta los tipos de ejercicio bn-es, es-bn, audio-es", () => {
+            currentVocabMode = "practice";
+            currentVocabCategory = "supermercado";
+            
+            // Generar varias veces hasta cubrir los tipos de ejercicio
+            for (let i = 0; i < 15; i++) {
+                loadNextQuizWord();
+                const badge = document.getElementById('quiz-exercise-type');
+                const qWord = document.getElementById('quiz-question-word');
+                
+                assert.ok(badge.textContent.length > 0, "El indicador de tipo de ejercicio debe tener texto descriptivo");
+                assert.ok(qWord.textContent.length > 0, "El contenedor de la pregunta debe contener texto");
+                
+                if (currentExerciseType === 'bn-es') {
+                    assert.equal(badge.textContent, "Traduce al español");
+                    assert.equal(qWord.textContent, currentCorrectItem.bangla);
+                } else if (currentExerciseType === 'es-bn') {
+                    assert.equal(badge.textContent, "Selecciona la traducción bengalí");
+                    assert.equal(qWord.textContent, currentCorrectItem.spanish);
+                } else if (currentExerciseType === 'audio-es') {
+                    assert.equal(badge.textContent, "Escucha y traduce al español");
+                    // Al cargar una pregunta auditiva, el texto inicial dice "🔊 Escuchando..."
+                    assert.equal(qWord.textContent, "🔊 Escuchando...");
+                }
+            }
+        });
+
+        // Módulo de Audio y Síntesis de Voz (Text-to-Speech)
+        test("TTS: Las tarjetas de alfabeto, vocabulario, burbujas de chat y el juego contienen botones de audio funcionales", () => {
+            // 1. Probar alfabeto
+            filterAlphabet('vowels');
+            const alphabetCard = document.querySelector('#alphabet-container .alphabet-card');
+            const alphabetAudioBtn = alphabetCard.querySelector('.audio-btn');
+            assert.ok(alphabetAudioBtn !== null, "Las tarjetas de alfabeto deben contener un botón de audio (.audio-btn)");
+            assert.ok(alphabetAudioBtn.querySelector('.speaker-icon-svg') !== null, "El botón de audio del alfabeto debe contener el ícono SVG de altavoz (.speaker-icon-svg)");
+
+            // 2. Probar vocabulario
+            currentVocabMode = "study";
+            filterVocab('saludos');
+            const vocabCard = document.querySelector('#vocab-container .vocab-card-wrapper .vocab-card');
+            const vocabAudioBtn = vocabCard.querySelector('.card-face.front .audio-btn');
+            assert.ok(vocabAudioBtn !== null, "Las tarjetas de vocabulario deben contener un botón de audio en la cara frontal");
+
+            // 3. Probar conversaciones (burbujas de chat)
+            selectConversation(0);
+            startDialogueAfterIntro(); // Inicia la conversación e inyecta la primera burbuja
+            const chatBubble = document.querySelector('#chat-container .chat-bubble-wrapper');
+            const chatAudioBtn = chatBubble.querySelector('.chat-bubble .audio-btn');
+            assert.ok(chatAudioBtn !== null, "Las burbujas del chat conversacional deben contener un botón de audio");
+
+            // 4. Probar juego de práctica de vocabulario
+            currentVocabMode = "practice";
+            restartPractice();
+            const quizAudioBtn = document.getElementById('quiz-autoplay-btn');
+            assert.ok(quizAudioBtn !== null, "La pregunta del juego de práctica de vocabulario debe contener un botón de audio autoplay (#quiz-autoplay-btn)");
+            assert.equal(quizAudioBtn.textContent.trim(), "🔊", "El botón de audio del juego debe mostrar el ícono de altavoz 🔊");
+        });
+
+        // Módulo de Buscador Inteligente de Vocabulario
+        test("Buscador: handleVocabSearch filtra tarjetas en tiempo real y maneja estados sin resultados", () => {
+            currentVocabMode = "study";
+            const searchInput = document.getElementById('vocab-search-input');
+            assert.ok(searchInput !== null, "El input de búsqueda debe existir en el DOM de pruebas");
+            
+            // 1. Probar búsqueda por español (ej: "agua")
+            searchInput.value = "agua";
+            handleVocabSearch();
+            
+            let cards = document.querySelectorAll('#vocab-container .vocab-card-wrapper');
+            assert.greaterThan(cards.length, 0, "Debería encontrarse al menos un término que contenga la palabra 'agua'");
+            
+            // 2. Probar búsqueda por caracteres bengalíes (ej: "ধন্যবাদ")
+            searchInput.value = "ধন্যবাদ";
+            handleVocabSearch();
+            cards = document.querySelectorAll('#vocab-container .vocab-card-wrapper');
+            assert.equal(cards.length, 1, "Debería encontrarse exactamente una coincidencia para el término 'ধন্যবাদ'");
+            
+            // 3. Probar desactivación de categorías durante búsqueda activa
+            const activeCats = document.querySelectorAll('#vocab-categories-bar .cat-btn.active');
+            assert.equal(activeCats.length, 0, "Las categorías activas deben desactivarse visualmente durante una búsqueda global");
+            
+            // 4. Probar comportamiento ante términos sin resultados
+            searchInput.value = "no_existe_esta_palabra_en_bengali_xyz";
+            handleVocabSearch();
+            const noResults = document.querySelector('#vocab-container .no-results-message');
+            assert.ok(noResults !== null, "Debería mostrarse la tarjeta de sin resultados");
+            
+            // 5. Probar borrado completo (clearVocabSearch)
+            clearVocabSearch();
+            assert.equal(searchInput.value, "", "La función clearVocabSearch debe vaciar el campo de texto");
+            
+            const activeCatsRestored = document.querySelectorAll('#vocab-categories-bar .cat-btn.active');
+            assert.equal(activeCatsRestored.length, 1, "La categoría previa debe reactivarse visualmente tras borrar la búsqueda");
+        });
+
+        // Módulo de Enlace de Vocabulario a Conversaciones
+        test("Vocabulario-Conversaciones: findConversationsForWord identifica correctamente diálogos con la palabra", () => {
+            // "পানি / জল" (agua) se usa en la conversación de comprar agua (contiene "পানি")
+            const matchesWater = findConversationsForWord("পানি / জল");
+            assert.greaterThan(matchesWater.length, 0, "Debería haber al menos una conversación con la palabra 'পানি / জল'");
+            
+            const hasWaterConv = matchesWater.some(c => c.id === "comprar_agua" || c.id === "farmacia");
+            assert.ok(hasWaterConv, "Debería identificar la conversación correspondiente");
+            
+            // Una palabra inexistente no debe retornar coincidencias
+            const matchesNone = findConversationsForWord("esta_palabra_no_existe_en_conversaciones");
+            assert.equal(matchesNone.length, 0, "No debería retornar coincidencias para palabras inexistentes");
+        });
+
+        test("Vocabulario-Conversaciones: Las tarjetas correspondientes muestran el enlace a conversaciones", () => {
+            // Filtrar vocabulario de 'supermercado' (que contiene agua)
+            filterVocab("supermercado");
+            
+            // Buscar tarjetas de vocabulario renderizadas
+            const cards = document.querySelectorAll('#vocab-container .vocab-card-wrapper');
+            assert.greaterThan(cards.length, 0, "Debe haber tarjetas renderizadas");
+            
+            // Buscar si alguna tarjeta tiene el enlace .vocab-conv-link en la cara trasera
+            let foundLink = false;
+            cards.forEach(cardWrapper => {
+                const link = cardWrapper.querySelector('.card-face.back .vocab-conv-link');
+                if (link) {
+                    foundLink = true;
+                    assert.equal(link.textContent.trim(), "💬 Ver en conversaciones", "El texto del enlace debe ser correcto");
+                }
+            });
+            
+            assert.ok(foundLink, "Al menos una tarjeta con palabras usadas en diálogos debe contener el enlace de ejemplo");
+        });
+
+        test("Vocabulario-Conversaciones: viewConversationsForWord redirige correctamente de sección", () => {
+            // Ejecutar redirección para "পানি / জল" (debería llevar a una conversación que la contenga)
+            viewConversationsForWord("পানি / জল");
+            
+            // Comprobar que la sección de conversaciones ahora es activa
+            const convSec = document.getElementById('conversaciones');
+            assert.ok(convSec.classList.contains('active'), "La sección #conversaciones debe haberse activado");
+        });
+
+        // Módulo de Enlace de Alfabeto a Vocabulario y Destaque de Letras
+        test("Alfabeto-Vocabulario: doesWordContainLetter asocia correctamente consonantes y vocales (con su signo)", () => {
+            // Caso 1: Consonante directa (ক) en "কলম" (kolom)
+            assert.ok(doesWordContainLetter("কলম", "ক"), "Debe encontrar 'ক' en 'কলম'");
+
+            // Caso 2: Consonante directa en palabra con diacrítico (ক) en "টাকা" (taka)
+            assert.ok(doesWordContainLetter("টাকা", "ক"), "Debe encontrar 'ক' en 'টাকা'");
+
+            // Caso 3: Vocal independiente (আ) en "আম" (aam)
+            assert.ok(doesWordContainLetter("আম", "আ"), "Debe encontrar vocal independiente 'আ' en 'আম'");
+
+            // Caso 4: Vocal en forma de signo vocal (আ -> া) en "টাকা" (taka)
+            assert.ok(doesWordContainLetter("টাকা", "আ"), "Debe encontrar el signo vocálico de 'আ' (া) en 'টাকা'");
+
+            // Caso 5: Inexistente
+            assert.ok(!doesWordContainLetter("ভাত", "ক"), "No debe encontrar 'ক' en 'ভাত'");
+        });
+
+        test("Alfabeto-Vocabulario: highlightBengaliLetter inyecta HTML de destaque incluyendo diacríticos", () => {
+            // Caso 1: Destaque de consonante exacta (ক) en "টাকা" (taka) -> destaca "ক"
+            const highlightedConsonant = highlightBengaliLetter("টাকা", "ক");
+            assert.ok(highlightedConsonant.includes('<span class="highlight-letter">ক</span>'), "Debe destacar únicamente la letra estudiada 'ক'");
+
+            // Caso 2: Destaque de vocal exacta (আ -> া) en "টাকা" -> destaca únicamente "া"
+            const highlightedVowel = highlightBengaliLetter("টাকা", "আ");
+            assert.ok(highlightedVowel.includes('<span class="highlight-letter">া</span>'), "Debe destacar únicamente el diacrítico de la vocal 'া'");
+        });
+
+        test("Alfabeto: highlightPhoneticSound destaca de forma precisa el sonido en la pronunciación latina", () => {
+            // Caso 1: Consonante 'ক' en "Taka" (Taka) -> debe destacar "k"
+            const h1 = highlightPhoneticSound("Taka", "ক", "টাকা");
+            assert.ok(h1.includes('<span class="highlight-sound">k</span>'), "Debe destacar únicamente 'k' en 'Taka'");
+
+            // Caso 2: Vocal 'আ' en "Taka" (Taka) -> debe destacar "a"
+            const h2 = highlightPhoneticSound("Taka", "আ", "টাকা");
+            assert.ok(h2.includes('<span class="highlight-sound">a</span>'), "Debe destacar únicamente 'a' en 'Taka'");
+        });
+
+        test("Alfabeto: practiceLetterWords cambia de pantalla dentro del alfabeto y renderiza las palabras prácticas", () => {
+            // Ejecutar para la letra 'ক'
+            practiceLetterWords('ক');
+
+            // 1. Comprobar que la pantalla de práctica es visible
+            const pScreen = document.getElementById('alphabet-practice-screen');
+            assert.equal(pScreen.style.display, "block", "La pantalla de práctica debe mostrarse");
+
+            // 2. Comprobar que la grilla tiene elementos de práctica renderizados
+            const pCards = document.querySelectorAll('#alphabet-practice-words-grid .practice-word-card');
+            assert.greaterThan(pCards.length, 0, "Debe renderizarse al menos una tarjeta de palabra de práctica");
+
+            // Restablecer vista
+            showAlphabetMenu();
+        });
+
+        // --------------------------------------------------------------------------
+        // TESTS: CAMINO DE APRENDIZAJE, CUESTIONARIOS Y GIMNASIOS
+        // --------------------------------------------------------------------------
+
+        test("Validación de Carga de Datos (LECCIONES_DATA)", () => {
+            assert.ok(typeof LECCIONES_DATA !== 'undefined', "LECCIONES_DATA debería estar definido");
+            assert.equal(LECCIONES_DATA.length, 14, "Deben haberse cargado exactamente 14 lecciones (00 a 10 + 3 especiales)");
+            
+            LECCIONES_DATA.forEach(l => {
+                assert.ok(l.id && l.titulo && l.paginasTeoria && l.paginasTeoria.length >= 2, `La lección ${l.id} debe poseer id, título y al menos 2 páginas de teoría estructurada`);
+                assert.ok(l.vocabulario && l.vocabulario.length >= 3, `La lección ${l.id} debe poseer al menos 3 palabras clave en vocabulario`);
+                assert.ok(l.cuestionario && l.cuestionario.length >= 8 && l.cuestionario.length <= 12, `La lección ${l.id} debe poseer entre 8 y 12 preguntas de evaluación (exactamente ${l.cuestionario ? l.cuestionario.length : 0})`);
+                
+                const audioQuestions = l.cuestionario.filter(q => q.audioText);
+                assert.ok(audioQuestions.length >= 2, `La lección ${l.id} debe poseer al menos 2 o 3 preguntas auditivas con la propiedad audioText (tiene ${audioQuestions.length})`);
+
+                l.cuestionario.forEach(q => {
+                    assert.ok(q.pregunta && q.opciones.length >= 2, `La pregunta del quiz debe tener un enunciado y al menos 2 opciones`);
+                    assert.ok(q.respuestaCorrecta >= 0 && q.respuestaCorrecta < q.opciones.length, `La respuesta correcta de la pregunta debe coincidir con un índice de opción válido`);
+                });
+            });
+        });
+
+        test("Validación del Motor de Progreso y LocalStorage", () => {
+            // Respaldar progreso previo para no dañar al desarrollador
+            const originalProgress = localStorage.getItem("userProgress");
+            localStorage.removeItem("userProgress");
+            
+            initializeProgress();
+            
+            // Comprobación inicial de progreso vacío
+            assert.equal(userProgress.completedLessons.length, 0, "Al iniciar por primera vez, no debería haber lecciones completadas");
+            assert.equal(userProgress.scorePoints, 0, "Los puntos iniciales deben ser 0 XP");
+            assert.equal(userProgress.currentStreak, 1, "La racha de estudio del primer día debe ser 1");
+            
+            // Simular completado de lección 0
+            userProgress.completedLessons.push("leccion_00");
+            userProgress.scorePoints += 30;
+            saveProgress();
+            
+            // Cargar de nuevo para verificar persistencia
+            initializeProgress();
+            assert.ok(userProgress.completedLessons.includes("leccion_00"), "La lección completed debe haberse persistido en LocalStorage");
+            assert.equal(userProgress.scorePoints, 30, "El score de 30 XP debe haberse persistido correctamente");
+            
+            // Restaurar progreso original
+            if (originalProgress) {
+                localStorage.setItem("userProgress", originalProgress);
+            } else {
+                localStorage.removeItem("userProgress");
+            }
+            initializeProgress(); // recargar original
+        });
+
+        test("Conversor Numérico Dinámico (Dígitos bengalíes y fonética)", () => {
+            // 1. Dígitos individuales y compuestos
+            assert.equal(getBengaliDigits(0), "০", "0 en bengalí debe ser০");
+            assert.equal(getBengaliDigits(5), "৫", "5 en bengalí debe ser ৫");
+            assert.equal(getBengaliDigits(10), "১০", "10 en bengalí debe ser ১০");
+            assert.equal(getBengaliDigits(42), "৪২", "42 en bengalí debe ser ৪২");
+            assert.equal(getBengaliDigits(100), "১০০", "100 en bengalí debe ser ১০০");
+            
+            // 2. Fonética subcontinental de cantidades
+            assert.equal(getBengaliPhonetic(0), "shunno", "0 fonético debe ser shunno");
+            assert.equal(getBengaliPhonetic(5), "paach", "5 fonético debe ser paach");
+            assert.equal(getBengaliPhonetic(10), "dosh", "10 fonético debe ser dosh");
+            assert.equal(getBengaliPhonetic(12), "baro", "12 fonético debe ser baro");
+            assert.equal(getBengaliPhonetic(100), "eksho", "100 fonético debe ser eksho");
+            
+            // 3. Conversiones compuestas complejas (Lakhs, Crores, Hajar)
+            const b15000 = getBengaliPhonetic(15000);
+            assert.ok(b15000.includes("ponero") && b15000.includes("hajar"), "15,000 debe traducirse con ponero hajar");
+            
+            const b100000 = getBengaliPhonetic(100000);
+            assert.ok(b100000.includes("ek") && b100000.includes("lakh"), "100,000 debe traducirse con ek lakh");
+        });
+
+        test("Integridad de Generación de Distractores del Quiz", () => {
+            // Verificar que los cuestionarios de todas las lecciones tengan distractores únicos y respuestas correctas exactas
+            LECCIONES_DATA.forEach(l => {
+                l.cuestionario.forEach(q => {
+                    const uniqueOptions = new Set(q.opciones);
+                    assert.equal(uniqueOptions.size, q.opciones.length, `La pregunta del quiz ${q.id} tiene opciones de respuesta duplicadas`);
+                    assert.ok(q.opciones[q.respuestaCorrecta] !== undefined, `La opción de respuesta correcta debe estar definida`);
+                });
+            });
+        });
+
+        test("Cuestionarios: Nueva estructura de acciones, autoplay de 4s y progreso visual", () => {
+            // 1. Verificar existencia del contenedor exclusivo de acción
+            const actionContainer = document.getElementById("quiz-action-container");
+            assert.ok(actionContainer !== null, "Debe existir un div con id #quiz-action-container en el DOM");
+
+            // 2. Verificar actualización de cuenta regresiva de 4 segundos
+            const mockBtn = document.createElement("button");
+            mockBtn.textContent = "Siguiente Pregunta →";
+            
+            updateNextButtonTextWithCountdown(mockBtn, "Siguiente Pregunta →", 4);
+            assert.ok(mockBtn.textContent.includes("Siguiente Pregunta (4s) →"), "Debe inyectar (4s) en el texto del botón");
+
+            updateNextButtonTextWithCountdown(mockBtn, "Ver Resultados 🎉", 4);
+            assert.ok(mockBtn.textContent.includes("Ver Resultados (4s) 🎉"), "Debe inyectar (4s) en el texto del botón para ver resultados");
+
+            // 3. Verificar que la cuenta de autoplay de 4 segundos se active correctamente
+            let clicked = false;
+            mockBtn.onclick = () => { clicked = true; };
+            startQuizAutoplayTimer(mockBtn);
+
+            assert.ok(quizAutoplayInterval !== null, "El temporizador de autoplay de quiz debe estar activo");
+            
+            // Limpiar temporizador para no dejar procesos colgando en los tests
+            clearQuizAutoplay();
+            assert.equal(quizAutoplayInterval, null, "clearQuizAutoplay debe detener y resetear el intervalo");
+        });
+
+        test("Passport Card Carousel: Inicialización, slides y navegación manual", () => {
+            // Asegurarnos de que startPassportCarousel() se ha llamado
+            startPassportCarousel();
+
+            const card = document.getElementById("passport-carousel-card");
+            assert.ok(card !== null, "Debe existir un contenedor con id #passport-carousel-card");
+
+            const slides = card.querySelectorAll(".passport-slide");
+            assert.equal(slides.length, 4, "El carrusel debe contener exactamente 4 slides");
+
+            const indicators = card.querySelectorAll(".carousel-indicators .indicator");
+            assert.equal(indicators.length, 4, "Debe haber exactamente 4 indicadores de carrusel");
+
+            // Comprobar que el slide 0 está activo inicialmente
+            assert.ok(slides[0].classList.contains("active"), "El slide 0 debe estar activo inicialmente");
+            assert.ok(indicators[0].classList.contains("active"), "El indicador 0 debe estar activo inicialmente");
+
+            // Simular clic en el indicador del slide 2
+            indicators[2].click();
+
+            // Verificar cambio de estado del slide
+            assert.ok(!slides[0].classList.contains("active"), "El slide 0 ya no debe estar activo");
+            assert.ok(slides[2].classList.contains("active"), "El slide 2 debe estar activo después del clic");
+            assert.ok(indicators[2].classList.contains("active"), "El indicador 2 debe estar activo después del clic");
+
+            // Verificar que se detuvo el autoplay (passportCarouselInterval debe limpiarse/establecerse a null o detenerse)
+            assert.equal(passportCarouselInterval, null, "El autoplay debe detenerse al interactuar manualmente");
+        });
+
+        // --------------------------------------------------------------------------
+        // EJECUTOR DE TESTS
+        // --------------------------------------------------------------------------
+        function runTests() {
+            const resultsContainer = document.getElementById('test-results');
+            resultsContainer.innerHTML = '';
+
+            tests.forEach((t, index) => {
+                const card = document.createElement('div');
+                card.className = 'test-card';
+                
+                try {
+                    t.fn();
+                    passed++;
+                    card.innerHTML = `
+                        <div class="test-header">
+                            <span class="test-title">Prueba ${index + 1}: ${t.name}</span>
+                            <span class="badge pass">Aprobado</span>
+                        </div>
+                    `;
+                } catch (err) {
+                    failed++;
+                    card.innerHTML = `
+                        <div class="test-header">
+                            <span class="test-title" style="color: #ef4444;">Prueba ${index + 1}: ${t.name}</span>
+                            <span class="badge fail">Fallido</span>
+                        </div>
+                        <div class="error-log">Error: ${err.message}\n\nStack:\n${err.stack}</div>
+                    `;
+                }
+                resultsContainer.appendChild(card);
+            });
+
+            // Actualizar resumen
+            const summaryBox = document.getElementById('summary');
+            const summaryText = document.getElementById('summary-text');
+            const summaryStats = document.getElementById('summary-stats');
+
+            if (failed === 0) {
+                summaryBox.style.background = '#e6f3f0';
+                summaryBox.style.borderColor = '#006A4E';
+                summaryText.textContent = "¡Todas las pruebas pasaron con éxito!";
+                summaryText.style.color = '#004D39';
+                summaryStats.innerHTML = `<span style="color:#006A4E">Aprobadas: ${passed}</span> | <span style="color:#ef4444">Fallidas: ${failed}</span>`;
+            } else {
+                summaryBox.style.background = '#fde9eb';
+                summaryBox.style.borderColor = '#F42A41';
+                summaryText.textContent = "Se detectaron fallos en la lógica del sistema. Requiere revisión. ⚠️";
+                summaryText.style.color = '#721c24';
+                summaryStats.innerHTML = `<span style="color:#006A4E">Aprobadas: ${passed}</span> | <span style="color:#ef4444">Fallidas: ${failed}</span>`;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Los Números en Bangla - Infografía Interactiva</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0b0f19;
+            color: #f3f4f6;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 0.05em;
+        }
+        /* Custom animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .glowing-border {
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+        }
+        .glowing-border:hover {
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.4);
+            border: 1px solid rgba(16, 185, 129, 0.7);
+        }
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+</head>
+<body class="bg-slate-950">
+
+    <!-- HEADER / HERO -->
+    <header class="relative bg-gradient-to-b from-teal-950 via-emerald-950 to-slate-950 py-20 px-6 overflow-hidden border-b border-emerald-900/30">
+        <div class="absolute inset-0 opacity-10 bg-repeat bg-center" style="background-image: radial-gradient(circle, #10b981 1px, transparent 1px); background-size: 24px 24px;"></div>
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 text-xs font-semibold uppercase tracking-wider mb-6">
+                ✨ MÓDULO DE IDIOMA E INTERACTIVO
+            </span>
+            <h1 class="text-5xl md:text-8xl font-bold text-white mb-6 drop-shadow-xl">
+                Los <span class="text-emerald-400">Números</span> en Bangla
+            </h1>
+            <p class="text-lg md:text-2xl text-slate-300 font-light mb-10 max-w-3xl mx-auto leading-relaxed">
+                Domina la simbología, pronunciación y el sistema financiero del subcontinente (Lakh y Crore) para tu día a día en Bangladesh.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="#conversor" class="w-full sm:w-auto px-8 py-4 bg-slate-900/80 hover:bg-slate-900 text-emerald-400 font-semibold rounded-2xl border border-emerald-500/30 hover:border-emerald-500 transition-all duration-300 flex items-center justify-center gap-3">
+                    📊 Calculadora Lakh & Crore
+                </a>
+                <a href="12.6.2.1. Ejercicios_Numeros_Bangla.html" class="w-full sm:w-auto px-8 py-4 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold rounded-2xl transition-all duration-300 shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-3 group">
+                    🎯 ¡Gimnasio de Ejercicios!
+                    <svg class="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M13 5l7 7-7 7M5 5l7 7-7 7"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. LOS DIGITOS ESENCIALES (0-9) -->
+    <main class="py-16 px-6 max-w-7xl mx-auto">
+        <section class="mb-20 fade-in-up">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-6xl text-white mb-4 font-bold">Los Símbolos de Oro (০ al ৯)</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto text-sm md:text-base">Haz clic en cada tarjeta para conocer su pronunciación y mnemotecnia para evitar confusiones.</p>
+                <div class="w-24 h-1 bg-emerald-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Grid de Dígitos -->
+            <div id="digits-grid" class="grid grid-cols-2 md:grid-cols-5 gap-6">
+                <!-- Generado por JavaScript para mantener limpieza y consistencia -->
+            </div>
+        </section>
+
+        <!-- CALCULADORA LAKH & CRORE -->
+        <section id="conversor" class="mb-20 py-16 px-8 rounded-3xl bg-gradient-to-br from-slate-900 to-emerald-950 border border-emerald-500/20 shadow-2xl relative overflow-hidden fade-in-up">
+            <div class="absolute inset-0 opacity-5 bg-repeat bg-center" style="background-image: radial-gradient(circle, #10b981 1px, transparent 1px); background-size: 16px 16px;"></div>
+            <div class="relative z-10 max-w-4xl mx-auto">
+                <div class="text-center mb-10">
+                    <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 text-xs font-semibold uppercase tracking-wider">
+                        💻 HERRAMIENTA LOGÍSTICA PARA EXPATRIADOS
+                    </span>
+                    <h2 class="text-3xl md:text-5xl font-bold text-white mt-4">Calculadora de Grandes Cantidades</h2>
+                    <p class="text-slate-400 mt-2 text-sm md:text-base">Escribe un número para convertirlo instantáneamente al sistema bengalí de Lakhs y Crores.</p>
+                </div>
+
+                <div class="bg-slate-950/80 p-6 md:p-8 rounded-2xl border border-emerald-500/10 shadow-inner">
+                    <div class="mb-6">
+                        <label for="calc-input" class="block text-emerald-400 font-medium mb-2 text-sm">Introduce el valor en Taka (BDT) o moneda estándar:</label>
+                        <input type="number" id="calc-input" placeholder="Ej: 1500000" class="w-full bg-slate-900 text-white font-mono text-2xl px-5 py-4 rounded-xl border border-slate-700 focus:border-emerald-500 focus:outline-none transition-all" value="1500000">
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Formato Occidental -->
+                        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+                            <span class="text-xs text-slate-500 uppercase tracking-widest font-semibold block mb-1">Formato Occidental</span>
+                            <span id="format-west" class="text-xl md:text-2xl font-mono text-slate-300">1,500,000</span>
+                        </div>
+                        <!-- Formato Bengalí -->
+                        <div class="bg-slate-900/60 p-4 rounded-xl border border-emerald-500/10">
+                            <span class="text-xs text-emerald-500/70 uppercase tracking-widest font-semibold block mb-1">Formato de Comas Bengalí</span>
+                            <span id="format-east" class="text-xl md:text-2xl font-mono text-emerald-300">১৫,০০,০০০</span>
+                        </div>
+                    </div>
+
+                    <!-- Lectura Financiera -->
+                    <div class="mt-6 bg-slate-900/90 p-5 rounded-xl border-l-4 border-emerald-500">
+                        <span class="text-xs text-slate-400 uppercase tracking-widest font-semibold block mb-2">Lectura en el Subcontinente</span>
+                        <div id="readout-text" class="text-lg md:text-xl font-medium text-white mb-1">15 Lakhs Taka</div>
+                        <div id="readout-bangla" class="text-sm text-emerald-400/90 font-mono">পনেরো লাখ টাকা (Dosh Lakh, Panch Lakh Taka)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ENLACE AL GIMNASIO DE EJERCICIOS -->
+        <section class="fade-in-up py-16 text-center rounded-3xl bg-gradient-to-r from-emerald-950 via-slate-950 to-emerald-950 border border-emerald-500/30">
+            <h2 class="text-4xl md:text-6xl text-white mb-4 font-bold">¿Listo para ponerte a prueba?</h2>
+            <p class="text-slate-300 max-w-2xl mx-auto mb-8 text-sm md:text-lg">
+                La mejor forma de memorizar los números es mediante la repetición y la práctica activa. Hemos preparado un gimnasio interactivo con varios modos de ejercicios.
+            </p>
+            <a href="12.6.2.1. Ejercicios_Numeros_Bangla.html" class="inline-flex items-center gap-4 px-10 py-5 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold rounded-2xl transition-all duration-300 shadow-xl shadow-emerald-500/20 text-lg hover:scale-105">
+                🎯 Acceder al Simulador de Ejercicios
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+            </a>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 text-slate-500 py-12 text-center border-t border-slate-900 mt-20">
+        <div class="max-w-4xl mx-auto px-6">
+            <p class="text-sm font-medium mb-1 text-slate-300">Copyright © 2026 Hector Alvarez. Algunos derechos reservados.</p>
+            <p class="text-xs text-slate-500 mb-4">
+                Bajo licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors underline font-medium">CC BY-NC-SA 4.0</a> 
+                | Web: <a href="https://hectoralvarez.me" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors font-semibold">hectoralvarez.me</a>
+            </p>
+            <div class="flex justify-center flex-wrap gap-2 text-xs mt-6">
+                <span class="bg-slate-900 text-slate-400 px-3 py-1 rounded-full font-medium">#numeros</span>
+                <span class="bg-slate-900 text-slate-400 px-3 py-1 rounded-full font-medium">#bengali</span>
+                <span class="bg-slate-900 text-slate-400 px-3 py-1 rounded-full font-medium">#estudio</span>
+                <span class="bg-slate-900 text-slate-400 px-3 py-1 rounded-full font-medium">#interactivo</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LOGICA JAVASCRIPT -->
+    <script>
+        const digits = [
+            { num: 0, sym: '০', word: 'শূন্য', pron: 'Shunno', note: 'Idéntico en concepto y uso al cero occidental.' },
+            { num: 1, sym: '১', word: 'এক', pron: 'Ek', note: 'Sufijo "-ta" para unidades: Ek-ta (Uno/a pieza).' },
+            { num: 2, sym: '২', word: 'দুই', pron: 'Dui', note: 'Dos piezas se dice Dui-ta.' },
+            { num: 3, sym: '৩', word: 'তিন', pron: 'Tin', note: 'Tres piezas se dice Tin-ta.' },
+            { num: 4, sym: '৪', word: 'চার', pron: 'Char', note: '⚠️ ¡Ojo! El símbolo ৪ equivale al 4, no al 8.' },
+            { num: 5, sym: '৫', word: 'পাঁচ', pron: 'Panch', note: 'Sonido levemente nasalizado (*Pãch*).' },
+            { num: 6, sym: '৬', word: 'ছয়', pron: 'Chhoy', note: 'Seis.' },
+            { num: 7, sym: '৭', word: 'সাত', pron: 'Shat', note: '⚠️ ¡Trampa Visual! El símbolo bengalí <b>৭</b> (7) es idéntico a nuestro dígito <b>9</b> occidental. ¡No te confundas!' },
+            { num: 8, sym: '৮', word: 'আট', pron: 'At', note: 'Ocho.' },
+            { num: 9, sym: '৯', word: 'নয়', pron: 'Noy', note: 'Nueve.' }
+        ];
+
+        // Reproductor de Audio
+        function playAudio(num) {
+            const audio = new Audio(`audios/${num}.mp3`);
+            audio.play().catch(err => console.log("Audio playback failed:", err));
+        }
+
+        // Renderizar dígitos
+        const grid = document.getElementById('digits-grid');
+        digits.forEach(d => {
+            const sym = d.sym || d.sym_b;
+            const val = d.num === 'char' ? 4 : d.num;
+            const card = document.createElement('div');
+            card.className = "bg-slate-900/80 rounded-2xl p-6 border border-slate-800 text-center cursor-pointer transition-all duration-300 glowing-border hover:-translate-y-1 group";
+            card.innerHTML = `
+                <div class="text-emerald-400 font-display text-2xl mb-1 flex items-center justify-between">
+                    <span>${val}</span>
+                    <svg class="w-5 h-5 text-slate-600 group-hover:text-emerald-400 transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M12 18.75V5.25L7.75 9.5H4.5v5h3.25L12 18.75z"></path>
+                    </svg>
+                </div>
+                <div class="text-7xl font-bold text-white my-3 font-mono">${sym}</div>
+                <div class="text-xl font-bold text-slate-100">${d.word}</div>
+                <div class="text-sm text-emerald-400 italic mb-2">"${d.pron}"</div>
+                <p class="text-xs text-slate-400 leading-snug pt-2 border-t border-slate-800/60">${d.note}</p>
+            `;
+            card.onclick = () => playAudio(val);
+            grid.appendChild(card);
+        });
+
+        // Calculadora Lakh & Crore
+        const calcInput = document.getElementById('calc-input');
+        const formatWest = document.getElementById('format-west');
+        const formatEast = document.getElementById('format-east');
+        const readoutText = document.getElementById('readout-text');
+        const readoutBangla = document.getElementById('readout-bangla');
+
+        const banglaDigitsMap = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+        function toBanglaDigits(numStr) {
+            return numStr.split('').map(char => {
+                if (char >= '0' && char <= '9') return banglaDigitsMap[parseInt(char)];
+                return char;
+            }).join('');
+        }
+
+        function formatSubcontinental(num) {
+            let numStr = Math.floor(num).toString();
+            if (numStr.length <= 3) return numStr;
+            let lastThree = numStr.substring(numStr.length - 3);
+            let rest = numStr.substring(0, numStr.length - 3);
+            let result = '';
+            while (rest.length > 2) {
+                result = ',' + rest.substring(rest.length - 2) + result;
+                rest = rest.substring(0, rest.length - 2);
+            }
+            if (rest.length > 0) {
+                result = rest + result;
+            }
+            return result + ',' + lastThree;
+        }
+
+        const largeNumbersWords = [
+            { limit: 10000000, label: 'Crore', labelEs: 'Crores', bWord: 'কোটি', bPron: 'Koti' },
+            { limit: 100000, label: 'Lakh', labelEs: 'Lakhs', bWord: 'লাখ', bPron: 'Lakh' },
+            { limit: 1000, label: 'Thousand', labelEs: 'Mil', bWord: 'হাজার', bPron: 'Hazar' },
+            { limit: 100, label: 'Hundred', labelEs: 'Cien', bWord: 'শত', bPron: 'Shoto' }
+        ];
+
+        function makeReadout(num) {
+            if (num === 0) return { en: '0 Taka', bn: 'শূন্য টাকা (Shunno Taka)' };
+            
+            let temp = num;
+            let parts = [];
+            let bParts = [];
+
+            for (let chunk of largeNumbersWords) {
+                if (temp >= chunk.limit) {
+                    let amount = Math.floor(temp / chunk.limit);
+                    temp = temp % chunk.limit;
+                    
+                    parts.push(`${amount} ${amount > 1 ? chunk.labelEs : chunk.label}`);
+                    bParts.push(`${amount} ${chunk.bWord} (${chunk.bPron})`);
+                }
+            }
+            if (temp > 0) {
+                parts.push(`${temp}`);
+                bParts.push(`${temp}`);
+            }
+
+            return {
+                en: parts.join(', ') + ' Taka',
+                bn: bParts.join(', ') + ' Taka'
+            };
+        }
+
+        function updateCalculator() {
+            let val = parseInt(calcInput.value);
+            if (isNaN(val) || val < 0) {
+                formatWest.innerText = '-';
+                formatEast.innerText = '-';
+                readoutText.innerText = 'Por favor, escribe un número positivo.';
+                readoutBangla.innerText = '';
+                return;
+            }
+
+            // Occidental
+            formatWest.innerText = val.toLocaleString('es-ES');
+
+            // East
+            let formattedEastNum = formatSubcontinental(val);
+            formatEast.innerText = toBanglaDigits(formattedEastNum);
+
+            // Readout
+            let readouts = makeReadout(val);
+            readoutText.innerText = readouts.en;
+            readoutBangla.innerText = readouts.bn;
+        }
+
+        calcInput.addEventListener('input', updateCalculator);
+        updateCalculator(); // Inicial
+
+        // Animación On-Scroll
+        document.addEventListener("DOMContentLoaded", () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.10
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in-up').forEach((el) => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

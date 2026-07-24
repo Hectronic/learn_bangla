@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gimnasio de Ejercicios: Números en Bangla</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0b0f19;
+            color: #f3f4f6;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 0.05em;
+        }
+        .correct-flash {
+            animation: success-pulse 0.5s ease-out;
+        }
+        .wrong-flash {
+            animation: error-shake 0.5s ease-out;
+        }
+        @keyframes success-pulse {
+            0% { background-color: rgba(16, 185, 129, 0); }
+            50% { background-color: rgba(16, 185, 129, 0.2); }
+            100% { background-color: rgba(16, 185, 129, 0); }
+        }
+        @keyframes error-shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+    </style>
+</head>
+<body class="bg-slate-950 flex flex-col min-h-screen">
+
+    <!-- NAVBAR DE REGRESO -->
+    <nav class="bg-slate-900/80 border-b border-slate-800/80 py-4 px-6 sticky top-0 z-50 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+            <a href="12.6.2. Los_Numeros_en_Bangla.html" class="inline-flex items-center gap-2 text-emerald-400 hover:text-emerald-300 font-semibold transition-all">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                </svg>
+                Volver a la Infografía
+            </a>
+            <span class="text-sm font-medium text-slate-400">Gimnasio de Idioma - Práctica Activa</span>
+        </div>
+    </nav>
+
+    <!-- CONTAINER PRINCIPAL -->
+    <main class="flex-grow max-w-6xl w-full mx-auto p-4 md:p-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- COLUMNA IZQUIERDA: CONFIGURACION -->
+        <section class="bg-slate-900/60 rounded-3xl p-6 border border-slate-800 h-fit space-y-6">
+            <h2 class="text-2xl font-bold text-white border-b border-slate-800 pb-3">⚙️ Configuración</h2>
+
+            <!-- Rango Numérico -->
+            <div>
+                <label class="block text-emerald-400 font-medium mb-2 text-xs uppercase tracking-wider">Rango de Trabajo</label>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="setRange('1-10')" id="btn-r-1-10" class="btn-range px-3 py-2.5 rounded-xl border border-emerald-500/20 text-slate-300 hover:border-emerald-500 hover:text-emerald-300 bg-slate-900/50 text-xs font-semibold transition-all">1 al 10 (Fácil)</button>
+                    <button onclick="setRange('1-20')" id="btn-r-1-20" class="btn-range px-3 py-2.5 rounded-xl border border-emerald-500/20 text-slate-300 hover:border-emerald-500 hover:text-emerald-300 bg-slate-900/50 text-xs font-semibold transition-all">1 al 20 (Medio)</button>
+                    <button onclick="setRange('1-50')" id="btn-r-1-50" class="btn-range px-3 py-2.5 rounded-xl border border-emerald-500/20 text-slate-300 hover:border-emerald-500 hover:text-emerald-300 bg-slate-900/50 text-xs font-semibold transition-all">1 al 50 (Completo)</button>
+                    <button onclick="setRange('lakh-crore')" id="btn-r-lakh-crore" class="btn-range px-3 py-2.5 rounded-xl border border-emerald-500/20 text-slate-300 hover:border-emerald-500 hover:text-emerald-300 bg-slate-900/50 text-xs font-semibold transition-all">Lakh & Crore 💰</button>
+                </div>
+            </div>
+
+            <!-- Tipo de Ejercicio -->
+            <div>
+                <label class="block text-emerald-400 font-medium mb-2 text-xs uppercase tracking-wider">Tipo de Ejercicio</label>
+                <select id="exercise-type" class="w-full bg-slate-950 border border-slate-800 px-4 py-3 rounded-xl text-slate-300 text-sm focus:border-emerald-500 focus:outline-none transition-all">
+                    <option value="sym-to-arabic">De Símbolos a Números (১৪ ➔ 14)</option>
+                    <option value="pron-to-arabic">De Pronunciación a Números (ekush ➔ 21)</option>
+                    <option value="arabic-to-sym">De Números a Símbolos (25 ➔ ২৫)</option>
+                    <option value="lakh-crore-convert">Lakh & Crore (3 Lakhs ➔ 300,000)</option>
+                    <option value="mixed">Modo Gimnasio Mixto 🌪️</option>
+                </select>
+            </div>
+
+            <!-- Formato de Respuesta -->
+            <div>
+                <label class="block text-emerald-400 font-medium mb-2 text-xs uppercase tracking-wider">Formato de Respuesta</label>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="setInputType('choice')" id="btn-i-choice" class="btn-input-type px-3 py-2.5 rounded-xl border border-slate-800 text-slate-300 bg-slate-950/50 text-xs font-semibold transition-all">Opción Múltiple</button>
+                    <button onclick="setInputType('text')" id="btn-i-text" class="btn-input-type px-3 py-2.5 rounded-xl border border-slate-800 text-slate-300 bg-slate-950/50 text-xs font-semibold transition-all">Escribir Respuesta</button>
+                </div>
+            </div>
+
+            <!-- Sonido -->
+            <div class="flex items-center justify-between border-t border-slate-800 pt-4">
+                <span class="text-slate-300 text-sm">🔊 Sonido de validación (Sintetizado)</span>
+                <button id="toggle-sound" onclick="toggleSound()" class="px-4 py-1.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-semibold hover:bg-emerald-500/20 transition-all">Activo</button>
+            </div>
+        </section>
+
+        <!-- COLUMNA CENTRO: PANEL DEL JUEGO -->
+        <section id="game-card" class="bg-slate-900/40 rounded-3xl p-6 md:p-8 border border-slate-800 lg:col-span-2 flex flex-col justify-between space-y-6 transition-all">
+            
+            <!-- HEADER DE JUEGO: SCORE & PROGRESS -->
+            <div class="flex items-center justify-between">
+                <!-- Score indicators -->
+                <div class="flex items-center gap-4 text-sm font-semibold">
+                    <span class="text-emerald-400 bg-emerald-500/10 px-3 py-1.5 rounded-xl border border-emerald-500/20">Aciertos: <span id="score-correct">0</span></span>
+                    <span class="text-red-400 bg-red-500/10 px-3 py-1.5 rounded-xl border border-red-500/20">Fallos: <span id="score-wrong">0</span></span>
+                </div>
+                <!-- Racha -->
+                <div id="streak-badge" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 text-xs font-bold animate-pulse">
+                    🔥 Racha: <span id="score-streak">0</span>
+                </div>
+            </div>
+
+            <!-- CARD DE LA PREGUNTA -->
+            <div class="bg-slate-950/80 rounded-2xl p-8 md:p-12 text-center border border-slate-800/80 shadow-inner flex flex-col items-center justify-center min-h-[220px] relative overflow-hidden">
+                <!-- Botón flotante para escuchar pronunciación del número -->
+                <button id="speak-question-btn" onclick="playQuestionAudio()" class="absolute top-4 right-4 bg-slate-900/60 hover:bg-slate-900 p-2.5 rounded-full border border-slate-800 text-slate-400 hover:text-emerald-400 transition-colors hidden" title="Escuchar pronunciación original">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M12 18.75V5.25L7.75 9.5H4.5v5h3.25L12 18.75z"></path>
+                    </svg>
+                </button>
+                <span id="question-label" class="text-xs text-slate-500 uppercase tracking-widest font-semibold block mb-4">¿Cuál es este número?</span>
+                <div id="question-display" class="text-6xl md:text-8xl font-bold text-white tracking-wide">--</div>
+                <div id="question-help" class="text-xs text-slate-400 mt-4 max-w-sm mx-auto leading-relaxed italic"></div>
+            </div>
+
+            <!-- AREA DE ENTRADA / RESPUESTA -->
+            <div class="mt-4">
+                <!-- Modo Opción Múltiple -->
+                <div id="answer-mode-choice" class="grid grid-cols-2 gap-4 hidden">
+                    <button class="choice-btn px-6 py-4 rounded-xl border border-slate-800 hover:border-emerald-500 hover:bg-emerald-500/5 bg-slate-950 font-semibold text-lg text-slate-100 transition-all text-center"></button>
+                    <button class="choice-btn px-6 py-4 rounded-xl border border-slate-800 hover:border-emerald-500 hover:bg-emerald-500/5 bg-slate-950 font-semibold text-lg text-slate-100 transition-all text-center"></button>
+                    <button class="choice-btn px-6 py-4 rounded-xl border border-slate-800 hover:border-emerald-500 hover:bg-emerald-500/5 bg-slate-950 font-semibold text-lg text-slate-100 transition-all text-center"></button>
+                    <button class="choice-btn px-6 py-4 rounded-xl border border-slate-800 hover:border-emerald-500 hover:bg-emerald-500/5 bg-slate-950 font-semibold text-lg text-slate-100 transition-all text-center"></button>
+                </div>
+
+                <!-- Modo Escribir Entrada -->
+                <div id="answer-mode-text" class="space-y-4 hidden">
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input type="text" id="answer-input" placeholder="Escribe tu respuesta..." class="flex-grow bg-slate-950 text-white text-lg px-5 py-4 rounded-xl border border-slate-800 focus:border-emerald-500 focus:outline-none font-medium text-center">
+                        <button onclick="checkTextAnswer()" class="w-full sm:w-auto px-8 py-4 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold rounded-xl transition-all">Verificar</button>
+                    </div>
+                </div>
+
+                <!-- Botón de siguiente -->
+                <div id="next-btn-container" class="hidden mt-4 text-center">
+                    <button onclick="generateQuestion()" class="w-full py-4 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 font-bold rounded-xl border border-emerald-500/30 transition-all">Siguiente Ejercicio ➔</button>
+                </div>
+            </div>
+
+            <!-- HISTORIAL DE FALLOS (REPASO DE ERRORES) -->
+            <div id="review-card" class="bg-slate-950/40 rounded-2xl p-4 border border-slate-800/60 hidden">
+                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3 flex items-center gap-2">
+                    📋 Centro de Errores para Repaso
+                </h3>
+                <div class="overflow-x-auto max-h-[140px] no-scrollbar">
+                    <table class="w-full text-left text-xs text-slate-400">
+                        <thead>
+                            <tr class="border-b border-slate-800 text-slate-500 uppercase tracking-wider font-semibold">
+                                <th class="pb-2">Pregunta</th>
+                                <th class="pb-2">Tu respuesta</th>
+                                <th class="pb-2 text-right text-emerald-400">Correcta</th>
+                            </tr>
+                        </thead>
+                        <tbody id="errors-log-body">
+                            <!-- Errores dinámicos -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 text-slate-500 py-8 text-center border-t border-slate-900 text-xs animate-fade-in">
+        <div class="max-w-4xl mx-auto px-6 space-y-2">
+            <p class="text-slate-400 font-medium">Copyright © 2026 Hector Alvarez. Algunos derechos reservados.</p>
+            <p class="text-slate-600">
+                Bajo licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors underline font-medium">CC BY-NC-SA 4.0</a> 
+                | Web: <a href="https://hectoralvarez.me" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors font-semibold">hectoralvarez.me</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- LOGICA DE EJERCICIOS JAVASCRIPT -->
+    <script>
+        const database = {
+            0: { sym: '০', word: 'শূন্য', pron: 'shunno', value: 0 },
+            1: { sym: '১', word: 'এক', pron: 'ek', value: 1 },
+            2: { sym: '২', word: 'দুই', pron: 'dui', value: 2 },
+            3: { sym: '৩', word: 'তিন', pron: 'tin', value: 3 },
+            4: { sym: '৪', word: 'চার', pron: 'char', value: 4 },
+            5: { sym: '৫', word: 'পাঁচ', pron: 'panch', value: 5 },
+            6: { sym: '৬', word: 'ছয়', pron: 'chhoy', value: 6 },
+            7: { sym: '৭', word: 'সাত', pron: 'shat', value: 7 },
+            8: { sym: '৮', word: 'আট', pron: 'at', value: 8 },
+            9: { sym: '৯', word: 'নয়', pron: 'noy', value: 9 },
+            10: { sym: '১০', word: 'দশ', pron: 'dosh', value: 10 },
+            11: { sym: '১১', word: 'এগারো', pron: 'egaro', value: 11 },
+            12: { sym: '১২', word: 'বারো', pron: 'baro', value: 12 },
+            13: { sym: '১৩', word: 'তেরো', pron: 'tero', value: 13 },
+            14: { sym: '১৪', word: 'চোদ্দ', pron: 'choddo', value: 14 },
+            15: { sym: '১৫', word: 'পনেরো', pron: 'ponero', value: 15 },
+            16: { sym: '১৬', word: 'ষোল', pron: 'sholo', value: 16 },
+            17: { sym: '১৭', word: 'সতেরো', pron: 'sotero', value: 17 },
+            18: { sym: '১৮', word: 'আঠারো', pron: 'atharo', value: 18 },
+            19: { sym: '১৯', word: 'উনিশ', pron: 'unish', value: 19 },
+            20: { sym: '২০', word: 'বিশ', pron: 'bish', value: 20 },
+            21: { sym: '২১', word: 'একুশ', pron: 'ekush', value: 21 },
+            22: { sym: '২২', word: 'বাইশ', pron: 'baish', value: 22 },
+            23: { sym: '২৩', word: 'তেইশ', pron: 'teish', value: 23 },
+            24: { sym: '২৪', word: 'চব্বিশ', pron: 'chobbish', value: 24 },
+            25: { sym: '২৫', word: 'পঁচিশ', pron: 'pochish', value: 25 },
+            26: { sym: '২৬', word: 'ছাব্বিশ', pron: 'chabbish', value: 26 },
+            27: { sym: '২৭', word: 'সাতাশ', pron: 'satash', value: 27 },
+            28: { sym: '২৮', word: 'আঠাশ', pron: 'athash', value: 28 },
+            29: { sym: '২৯', word: 'ঊনত্রিশ', pron: 'unotrish', value: 29 },
+            30: { sym: '৩০', word: 'ত্রিশ', pron: 'trish', value: 30 },
+            31: { sym: '৩১', word: 'একত্রিশ', pron: 'ekotrish', value: 31 },
+            32: { sym: '৩২', word: 'বত্রিশ', pron: 'botrish', value: 32 },
+            33: { sym: '৩৩', word: 'তেত্রিশ', pron: 'tetrish', value: 33 },
+            34: { sym: '৩৪', word: 'চৌত্রিশ', pron: 'choutrish', value: 34 },
+            35: { sym: '৩৫', word: 'পঁয়ত্রিশ', pron: 'poytrish', value: 35 },
+            36: { sym: '৩৬', word: 'ছত্রিশ', pron: 'chotrish', value: 36 },
+            37: { sym: '৩৭', word: 'সাঁয়ত্রিশ', pron: 'shaytrish', value: 37 },
+            38: { sym: '৩৮', word: 'আটত্রিশ', pron: 'atotrish', value: 38 },
+            39: { sym: '৩৯', word: 'ঊনচল্লিশ', pron: 'unochollish', value: 39 },
+            40: { sym: '৪০', word: 'চল্লিশ', pron: 'chollish', value: 40 },
+            41: { sym: '৪১', word: 'একচল্লিশ', pron: 'ekchollish', value: 41 },
+            42: { sym: '৪২', word: 'বিয়াল্লিশ', pron: 'biyallish', value: 42 },
+            43: { sym: '৪৩', word: 'তেতাল্লিশ', pron: 'tetallish', value: 43 },
+            44: { sym: '৪৪', word: 'চুয়াল্লিশ', pron: 'chuyallish', value: 44 },
+            45: { sym: '৪৫', word: 'পঁয়তাল্লিশ', pron: 'poytallish', value: 45 },
+            46: { sym: '৪৬', word: 'ছেচল্লিশ', pron: 'chechollish', value: 46 },
+            47: { sym: '৪৭', word: 'সাতচল্লিশ', pron: 'satchollish', value: 47 },
+            48: { sym: '৪৮', word: 'আটচল্লিশ', pron: 'atchollish', value: 48 },
+            49: { sym: '৪৯', word: 'ঊনপঞ্চাশ', pron: 'unoponchash', value: 49 },
+            50: { sym: '৫০', word: 'পঞ্চাশ', pron: 'ponchash', value: 50 }
+        };
+
+        const lakhCroreDB = [
+            { question: "1 Lakh BDT", value: "100000", alt: "100,000", help: "Equivale a Cien mil Taka" },
+            { question: "5 Lakhs BDT", value: "500000", alt: "500,000", help: "Equivale a Quinientos mil Taka" },
+            { question: "10 Lakhs BDT (1M)", value: "1000000", alt: "1,000,000", help: "Equivale a Un millón de Taka" },
+            { question: "25 Lakhs BDT", value: "2500000", alt: "2,500,000", help: "Equivale a Dos millones y medio de Taka" },
+            { question: "50 Lakhs BDT", value: "5000000", alt: "5,000,000", help: "Cinco millones de Taka" },
+            { question: "1 Crore BDT", value: "10000000", alt: "10,000,000", help: "Diez millones de Taka" },
+            { question: "2 Crores BDT", value: "20000000", alt: "20,000,000", help: "Veinte millones de Taka" },
+            { question: "10 Crores BDT", value: "100000000", alt: "100,000,000", help: "Cien millones de Taka" }
+        ];
+
+        // Estado del juego
+        let currentRange = '1-10';
+        let currentInputType = 'choice'; // 'choice' o 'text'
+        let soundEnabled = true;
+        let score = { correct: 0, wrong: 0, streak: 0 };
+        let currentQuestion = null;
+        let audioCtx = null;
+
+        // Cambiar rango
+        function setRange(range) {
+            currentRange = range;
+            document.querySelectorAll('.btn-range').forEach(btn => btn.classList.remove('border-emerald-500', 'text-emerald-400'));
+            document.getElementById(`btn-r-${range}`).classList.add('border-emerald-500', 'text-emerald-400');
+            
+            // Auto ajusta tipo de ejercicio a lakh crore si se selecciona ese rango
+            if (range === 'lakh-crore') {
+                document.getElementById('exercise-type').value = 'lakh-crore-convert';
+            } else if (document.getElementById('exercise-type').value === 'lakh-crore-convert') {
+                document.getElementById('exercise-type').value = 'mixed';
+            }
+            generateQuestion();
+        }
+
+        // Cambiar formato respuesta
+        function setInputType(type) {
+            currentInputType = type;
+            document.querySelectorAll('.btn-input-type').forEach(btn => btn.classList.remove('border-emerald-500', 'text-emerald-400'));
+            document.getElementById(`btn-i-${type}`).classList.add('border-emerald-500', 'text-emerald-400');
+            
+            if (type === 'choice') {
+                document.getElementById('answer-mode-choice').classList.remove('hidden');
+                document.getElementById('answer-mode-text').classList.add('hidden');
+            } else {
+                document.getElementById('answer-mode-choice').classList.add('hidden');
+                document.getElementById('answer-mode-text').classList.remove('hidden');
+            }
+            generateQuestion();
+        }
+
+        // Activar/desactivar sonido
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('toggle-sound');
+            if (soundEnabled) {
+                btn.innerText = "Activo";
+                btn.className = "px-4 py-1.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-semibold hover:bg-emerald-500/20 transition-all";
+            } else {
+                btn.innerText = "Inactivo";
+                btn.className = "px-4 py-1.5 rounded-full bg-slate-800 text-slate-500 border border-slate-700 text-xs font-semibold hover:bg-slate-700 transition-all";
+            }
+        }
+
+        // Inicializar Audio Context bajo demanda (políticas del navegador)
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        // Sintetizador de tonos para feedback inmediato
+        function playTone(freq, type, duration) {
+            if (!soundEnabled) return;
+            initAudio();
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {
+                console.log("Audio no soportado o bloqueado por navegador", e);
+            }
+        }
+
+        function playSuccessSound() {
+            playTone(523.25, 'sine', 0.15); // C5
+            setTimeout(() => playTone(659.25, 'sine', 0.25), 100); // E5
+        }
+
+        function playErrorSound() {
+            playTone(220, 'triangle', 0.4); // A3
+        }
+
+        // Obtener números según rango
+        function getActivePool() {
+            let keys = [];
+            if (currentRange === '1-10') {
+                keys = Array.from({length: 10}, (_, i) => i + 1);
+            } else if (currentRange === '1-20') {
+                keys = Array.from({length: 20}, (_, i) => i + 1);
+            } else if (currentRange === '1-50') {
+                keys = Array.from({length: 50}, (_, i) => i + 1);
+            } else {
+                return lakhCroreDB;
+            }
+            return keys.map(k => database[k]);
+        }
+
+        // Reproductor de Audio para preguntas
+        function playQuestionAudio() {
+            if (currentQuestion && currentQuestion.item && currentQuestion.item.value !== undefined) {
+                const audio = new Audio(`audios/${currentQuestion.item.value}.mp3`);
+                audio.play().catch(err => console.log("Audio playback failed:", err));
+            }
+        }
+
+        // Generar pregunta
+        function generateQuestion() {
+            initAudio();
+            document.getElementById('next-btn-container').classList.add('hidden');
+            document.getElementById('answer-input').value = '';
+            document.getElementById('answer-input').disabled = false;
+            
+            // Habilitar botones de opción múltiple
+            document.querySelectorAll('.choice-btn').forEach(btn => {
+                btn.className = "choice-btn px-6 py-4 rounded-xl border border-slate-800 hover:border-emerald-500 hover:bg-emerald-500/5 bg-slate-950 font-semibold text-lg text-slate-100 transition-all text-center";
+                btn.disabled = false;
+            });
+
+            let pool = getActivePool();
+            if (pool.length === 0) return;
+
+            let randomIndex = Math.floor(Math.random() * pool.length);
+            let item = pool[randomIndex];
+
+            let type = document.getElementById('exercise-type').value;
+            if (type === 'mixed') {
+                const modes = ['sym-to-arabic', 'pron-to-arabic', 'arabic-to-sym'];
+                type = modes[Math.floor(Math.random() * modes.length)];
+            }
+
+            currentQuestion = {
+                item: item,
+                type: type,
+                prompt: "",
+                correctAnswer: "",
+                help: ""
+            };
+
+            if (currentRange === 'lakh-crore' || type === 'lakh-crore-convert') {
+                // Modo Lakh & Crore
+                let itemLC = lakhCroreDB[Math.floor(Math.random() * lakhCroreDB.length)];
+                currentQuestion.prompt = itemLC.question;
+                currentQuestion.correctAnswer = itemLC.value;
+                currentQuestion.help = itemLC.help;
+                currentQuestion.type = 'lakh-crore-convert';
+                
+                document.getElementById('question-label').innerText = "CONVIERTE A GUARISMO ARÁBIGO ESTÁNDAR";
+                document.getElementById('question-display').innerText = itemLC.question;
+                document.getElementById('question-help').innerText = itemLC.help;
+            } else {
+                // Modos Normales
+                if (type === 'sym-to-arabic') {
+                    currentQuestion.prompt = item.sym;
+                    currentQuestion.correctAnswer = item.value.toString();
+                    currentQuestion.help = `Traduce el símbolo bengalí a su número correspondiente.`;
+                    
+                    document.getElementById('question-label').innerText = "CONVIERTE SÍMBOLO BENGALÍ A NÚMERO";
+                    document.getElementById('question-display').innerText = item.sym;
+                } else if (type === 'pron-to-arabic') {
+                    currentQuestion.prompt = item.pron;
+                    currentQuestion.correctAnswer = item.value.toString();
+                    currentQuestion.help = `Palabra en Bangla: ${item.word}. Escribe el número correspondiente.`;
+                    
+                    document.getElementById('question-label').innerText = "CONVIERTE PRONUNCIACIÓN A NÚMERO";
+                    document.getElementById('question-display').innerText = item.pron;
+                } else if (type === 'arabic-to-sym') {
+                    currentQuestion.prompt = item.value.toString();
+                    currentQuestion.correctAnswer = item.sym;
+                    currentQuestion.help = `Busca el símbolo original de este número (se lee "${item.pron}").`;
+                    
+                    document.getElementById('question-label').innerText = "CONVIERTE NÚMERO A SÍMBOLO BENGALÍ";
+                    document.getElementById('question-display').innerText = item.value;
+                }
+                document.getElementById('question-help').innerText = currentQuestion.help;
+            }
+
+            // Mostrar u ocultar el botón de reproducción de audio según el tipo de pregunta
+            const speakBtn = document.getElementById('speak-question-btn');
+            if (currentQuestion && currentQuestion.item && currentQuestion.item.value !== undefined) {
+                speakBtn.classList.remove('hidden');
+            } else {
+                speakBtn.classList.add('hidden');
+            }
+
+            // Si es Opción Múltiple, preparar opciones
+            if (currentInputType === 'choice') {
+                prepareChoices(pool);
+            } else {
+                document.getElementById('answer-input').focus();
+            }
+        }
+
+        // Preparar botones de opciones múltiples
+        function prepareChoices(pool) {
+            let correct = currentQuestion.correctAnswer;
+            let choices = [correct];
+
+            while (choices.length < 4) {
+                let randomItem = pool[Math.floor(Math.random() * pool.length)];
+                let possibleAnswer = "";
+                
+                if (currentQuestion.type === 'lakh-crore-convert') {
+                    possibleAnswer = randomItem.value;
+                } else if (currentQuestion.type === 'arabic-to-sym') {
+                    possibleAnswer = randomItem.sym;
+                } else {
+                    possibleAnswer = randomItem.value.toString();
+                }
+
+                if (!choices.includes(possibleAnswer)) {
+                    choices.push(possibleAnswer);
+                }
+            }
+
+            // Desordenar
+            choices.sort(() => Math.random() - 0.5);
+
+            const buttons = document.querySelectorAll('.choice-btn');
+            buttons.forEach((btn, idx) => {
+                let text = choices[idx];
+                // Formatear visualmente números grandes para que sea más realista
+                if (currentQuestion.type === 'lakh-crore-convert') {
+                    btn.innerText = parseInt(text).toLocaleString('es-ES');
+                } else {
+                    btn.innerText = text;
+                }
+                btn.onclick = () => checkChoiceAnswer(text, btn);
+            });
+        }
+
+        // Validar opción múltiple
+        function checkChoiceAnswer(selected, element) {
+            document.querySelectorAll('.choice-btn').forEach(btn => btn.disabled = true);
+            
+            let isCorrect = selected === currentQuestion.correctAnswer;
+            
+            if (isCorrect) {
+                element.className = "choice-btn px-6 py-4 rounded-xl border-2 border-emerald-500 bg-emerald-500/10 font-bold text-lg text-emerald-400 transition-all text-center";
+                handleSuccess();
+            } else {
+                element.className = "choice-btn px-6 py-4 rounded-xl border-2 border-red-500 bg-red-500/10 font-bold text-lg text-red-400 transition-all text-center";
+                // Mostrar la correcta
+                document.querySelectorAll('.choice-btn').forEach(btn => {
+                    let btnVal = btn.innerText.replace(/\./g, ''); // quitar formateos
+                    if (btnVal === currentQuestion.correctAnswer || btn.innerText === currentQuestion.correctAnswer) {
+                        btn.className = "choice-btn px-6 py-4 rounded-xl border-2 border-emerald-500 bg-emerald-500/5 font-bold text-lg text-emerald-400 transition-all text-center";
+                    }
+                });
+                handleError(selected);
+            }
+            document.getElementById('next-btn-container').classList.remove('hidden');
+        }
+
+        // Validar campo de texto
+        function checkTextAnswer() {
+            const input = document.getElementById('answer-input');
+            let typed = input.value.trim().toLowerCase();
+            if (typed === "") return;
+
+            input.disabled = true;
+
+            // Procesar entrada para soportar comas/puntos o respuestas textuales directas
+            let cleanTyped = typed.replace(/[\.,\s]/g, '');
+            let cleanCorrect = currentQuestion.correctAnswer.replace(/[\.,\s]/g, '');
+
+            let isCorrect = cleanTyped === cleanCorrect;
+
+            if (isCorrect) {
+                input.className = "flex-grow bg-emerald-500/10 text-emerald-400 text-lg px-5 py-4 rounded-xl border-2 border-emerald-500 focus:outline-none font-bold text-center";
+                handleSuccess();
+            } else {
+                input.className = "flex-grow bg-red-500/10 text-red-400 text-lg px-5 py-4 rounded-xl border-2 border-red-500 focus:outline-none font-bold text-center";
+                handleError(input.value);
+                // Mostrar respuesta correcta discretamente debajo
+                document.getElementById('question-help').innerHTML = `<span class="text-red-400 font-semibold">Respuesta correcta: ${currentQuestion.correctAnswer.toLocaleString('es-ES')}</span>`;
+            }
+            document.getElementById('next-btn-container').classList.remove('hidden');
+        }
+
+        // Procesar acierto
+        function handleSuccess() {
+            playSuccessSound();
+            score.correct++;
+            score.streak++;
+            document.getElementById('score-correct').innerText = score.correct;
+            document.getElementById('score-streak').innerText = score.streak;
+            
+            if (score.streak >= 3) {
+                document.getElementById('streak-badge').classList.remove('hidden');
+                document.getElementById('streak-badge').classList.add('flex');
+            }
+
+            // Flash de éxito en la tarjeta de juego
+            const gCard = document.getElementById('game-card');
+            gCard.classList.add('correct-flash');
+            setTimeout(() => gCard.classList.remove('correct-flash'), 500);
+        }
+
+        // Procesar fallo
+        function handleError(userAns) {
+            playErrorSound();
+            score.wrong++;
+            score.streak = 0;
+            document.getElementById('score-wrong').innerText = score.wrong;
+            document.getElementById('score-streak').innerText = score.streak;
+            document.getElementById('streak-badge').classList.add('hidden');
+            document.getElementById('streak-badge').classList.remove('flex');
+
+            // Loguear error para repasar al final
+            logErrorForReview(currentQuestion.prompt, userAns, currentQuestion.correctAnswer);
+
+            // Temblor de error
+            const gCard = document.getElementById('game-card');
+            gCard.classList.add('wrong-flash');
+            setTimeout(() => gCard.classList.remove('wrong-flash'), 500);
+        }
+
+        // Registrar error en la tabla de repaso
+        function logErrorForReview(question, userVal, correctVal) {
+            document.getElementById('review-card').classList.remove('hidden');
+            const tbody = document.getElementById('errors-log-body');
+            const tr = document.createElement('tr');
+            tr.className = "border-b border-slate-900/60 hover:bg-slate-900/20";
+            tr.innerHTML = `
+                <td class="py-2.5 font-mono font-bold">${question}</td>
+                <td class="py-2.5 text-red-400 font-semibold">${userVal || '(vacío)'}</td>
+                <td class="py-2.5 text-emerald-400 font-bold text-right">${correctVal}</td>
+            `;
+            tbody.insertBefore(tr, tbody.firstChild);
+        }
+
+        // Soportar enter en input de texto
+        document.getElementById('answer-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkTextAnswer();
+            }
+        });
+
+        // Inicializar al cargar
+        setRange('1-10');
+        setInputType('choice');
+    </script>
+</body>
+</html>

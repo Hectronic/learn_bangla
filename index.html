@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amar Bangla - Aprende Bangla de forma elegante</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for beautiful typography (Inter for Latin/Spanish, Hind Siliguri for Bangla) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <svg class="flag-icon" viewBox="0 0 20 12" width="40" height="24">
+                    <rect width="20" height="12" fill="#006A4E" rx="2" />
+                    <circle cx="9" cy="6" r="4" fill="#F42A41" />
+                </svg>
+                <div class="logo-text">
+                    <h1>Amar Bangla <span class="bengali-script">আমার বাংলা</span></h1>
+                    <p>Aprende el idioma y la cultura de Bangladesh</p>
+                </div>
+            </div>
+
+            <!-- Stats de Usuario en la Cabecera -->
+            <div class="header-user-stats-bar" id="header-user-stats-bar">
+                <!-- Racha -->
+                <div class="header-stat-card" title="Racha de estudio (Días continuos de estudio)">
+                    <span class="header-stat-icon">🔥</span>
+                    <span class="header-stat-value" id="user-streak">0 días</span>
+                </div>
+                <!-- XP -->
+                <div class="header-stat-card" title="Puntos de experiencia ganados">
+                    <span class="header-stat-icon">🏆</span>
+                    <span class="header-stat-value" id="user-xp">0 XP</span>
+                </div>
+                <!-- Insignias -->
+                <div class="header-stat-card" title="Insignias de Oro ganadas">
+                    <span class="header-stat-icon">🏅</span>
+                    <div class="header-badge-container" id="user-badges">
+                        <span class="badge-placeholder">Sin insignias</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="main-nav">
+                <button class="nav-toggle" aria-label="Abrir menú">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links">
+                    <!-- 1. Enlace Directo a Inicio -->
+                    <li>
+                        <a href="#inicio" class="nav-link active" data-tab="inicio">Inicio</a>
+                    </li>
+                    
+                    <!-- 2. Dropdown de Estudio -->
+                    <li class="nav-dropdown">
+                        <button class="dropdown-trigger" aria-haspopup="true">
+                            Estudio <span class="chevron">▼</span>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a href="#aprendizaje" class="nav-link" data-tab="aprendizaje">🎓 Camino de Aprendizaje</a>
+                            </li>
+                            <li>
+                                <a href="#gramatica" class="nav-link" data-tab="gramatica">🏛️ Gramática Básica</a>
+                            </li>
+                            <li>
+                                <a href="#cultura" class="nav-link" data-tab="cultura">🏺 Cultura y Patrimonio</a>
+                            </li>
+                            <li>
+                                <a href="#historia" class="nav-link" data-tab="historia" onclick="switchTab('historia')">📜 Historia de Bangladesh</a>
+                            </li>
+                            <li>
+                                <a href="javascript:void(0)" onclick="openQuickCheatSheets()">📖 Fichas de Consulta Rápida</a>
+                            </li>
+                        </ul>
+                    </li>
+                    
+                    <!-- 3. Dropdown de Práctica Activa -->
+                    <li class="nav-dropdown">
+                        <button class="dropdown-trigger" aria-haspopup="true">
+                            Práctica <span class="chevron">▼</span>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a href="#alfabeto" class="nav-link" data-tab="alfabeto">🔤 Alfabeto Bengalí</a>
+                            </li>
+                            <li>
+                                <a href="#vocabulario" class="nav-link" data-tab="vocabulario">🗣️ Vocabulario Práctico</a>
+                            </li>
+                            <li>
+                                <a href="#conversaciones" class="nav-link" data-tab="conversaciones">💬 Simulador de Chats</a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="content-container">
+        <!-- SECCIÓN: INICIO -->
+        <section id="inicio" class="tab-content active">
+            <div class="hero-redesigned">
+                <div class="hero-text">
+                    <h2>Bienvenido a tu viaje de aprendizaje de Bangla</h2>
+                    <p>El bengalí (o Bangla) es el quinto idioma nativo más hablado del mundo, con más de 250 millones de hablantes. Es una lengua hermosa, poética, declarada Patrimonio Cultural de la Humanidad por su lucha histórica por su identidad.</p>
+                    
+                    <div class="hero-mega-action">
+                        <button class="btn-mega-cta" onclick="switchTab('aprendizaje')">
+                            <div class="cta-icon">🚀</div>
+                            <div class="cta-text">
+                                <strong>Entrar al Camino de Aprendizaje</strong>
+                                <span>Tu ruta estructurada paso a paso</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="hero-visual">
+                    <div class="passport-card" id="passport-carousel-card">
+                        <div class="passport-seal">🇧🇩</div>
+                        
+                        <!-- Slide 1: Información General -->
+                        <div class="passport-slide active" data-slide="0">
+                            <div class="passport-header">
+                                <h3>Bangladesh</h3>
+                                <span class="bengali-script">বাংলাদেশ</span>
+                            </div>
+                            <div class="passport-details">
+                                <p><span>Capital:</span> Dhaka (Daca)</p>
+                                <p><span>Población:</span> ~170 Millones</p>
+                                <p><span>Moneda:</span> Taka (BDT, ৳)</p>
+                                <p><span>Idioma:</span> Bangla (100%)</p>
+                            </div>
+                            <div class="passport-footer">
+                                "El idioma de los poetas, los ríos y la resistencia."
+                            </div>
+                        </div>
+
+                        <!-- Slide 2: Geografía y Clima -->
+                        <div class="passport-slide" data-slide="1">
+                            <div class="passport-header">
+                                <h3>El Gran Delta</h3>
+                                <span class="bengali-script">সুন্দরবন</span>
+                            </div>
+                            <div class="passport-details">
+                                <p><span>Geografía:</span> Mayor delta del mundo</p>
+                                <p><span>Ríos:</span> Más de 700 ríos</p>
+                                <p><span>Maravilla:</span> Sundarbans (Tigres)</p>
+                                <p><span>Clima:</span> Tropical Monzónico</p>
+                            </div>
+                            <div class="passport-footer-link">
+                                <button class="btn btn-sm btn-outline" onclick="switchTab('historia'); setTimeout(() => openHistoryDetail(5), 100)" style="width:100%; border-color: rgba(0,106,78,0.2);">
+                                    🗺️ Explorar Geografía
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Slide 3: Resistencia Histórica -->
+                        <div class="passport-slide" data-slide="2">
+                            <div class="passport-header">
+                                <h3>Héroes del Idioma</h3>
+                                <span class="bengali-script">ভাষা আন্দোলন</span>
+                            </div>
+                            <div class="passport-details">
+                                <p><span>Hito:</span> 21 de Febrero de 1952</p>
+                                <p><span>Lucha:</span> Movimiento de la Lengua</p>
+                                <p><span>UNESCO:</span> Día de la Lengua Materna</p>
+                                <p><span>Independencia:</span> Guerra de 1971</p>
+                            </div>
+                            <div class="passport-footer-link">
+                                <button class="btn btn-sm btn-outline" onclick="switchTab('historia')" style="width:100%; border-color: rgba(0,106,78,0.2);">
+                                    📜 Leer Historia Completa
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Slide 4: Cultura y Jamdani -->
+                        <div class="passport-slide" data-slide="3">
+                            <div class="passport-header">
+                                <h3>Arte del Jamdani</h3>
+                                <span class="bengali-script">জামদানী শাড়ি</span>
+                            </div>
+                            <div class="passport-details">
+                                <p><span>Patrimonio:</span> UNESCO (Jamdani)</p>
+                                <p><span>Tejido:</span> Muselina hilada a mano</p>
+                                <p><span>Artesanía:</span> Nakshi Kantha (Bordado)</p>
+                                <p><span>Símbolo:</span> Flor de Loto (Shapla)</p>
+                            </div>
+                            <div class="passport-footer-link">
+                                <button class="btn btn-sm btn-outline" onclick="switchTab('cultura')" style="width:100%; border-color: rgba(0,106,78,0.2);">
+                                    🏺 Descubrir Cultura
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Indicadores del Carrusel -->
+                        <div class="carousel-indicators">
+                             <span class="indicator active" data-slide-to="0"></span>
+                             <span class="indicator" data-slide-to="1"></span>
+                             <span class="indicator" data-slide-to="2"></span>
+                             <span class="indicator" data-slide-to="3"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="home-section-header">
+                <h3>Práctica y Especialización Libre</h3>
+                <p>Héctor, optimiza tu tiempo de estudio explorando nuestros simuladores interactivos, guías culturales y herramientas de práctica libre:</p>
+            </div>
+
+            <div class="home-tools-bento-grid">
+                <!-- Tarjeta 1: Gimnasio de Números (Featured Gold) -->
+                <div class="bento-card featured-gold" onclick="switchTab('aprendizaje'); openGym('numeros');">
+                    <div class="bento-card-badge-wrap">
+                        <span class="bento-card-badge">Gimnasio Activo</span>
+                    </div>
+                    <div class="bento-card-icon gold-text">🔢</div>
+                    <h4>Gimnasio de Números</h4>
+                    <p>Domina el sistema monetario de Bangladesh. Conversor dinámico a cifras bengalíes, audición TTS, pronunciación fonética de grandes cantidades y juego rápido de agilidad mental comercial.</p>
+                    <button class="bento-action-link">Practicar Números →</button>
+                </div>
+
+                <!-- Tarjeta 2: Gimnasio de Letras (Featured Green) -->
+                <div class="bento-card featured-green" onclick="switchTab('aprendizaje'); openGym('letras');">
+                    <div class="bento-card-badge-wrap">
+                        <span class="bento-card-badge">Gimnasio Activo</span>
+                    </div>
+                    <div class="bento-card-icon green-text">🔤</div>
+                    <h4>Gimnasio de Letras</h4>
+                    <p>Entrena tu mente para memorizar y asociar rápidamente los complejos caracteres del abugida bengalí con su respectivo sonido fonético subcontinental.</p>
+                    <button class="bento-action-link">Practicar Letras →</button>
+                </div>
+
+                <!-- Tarjeta 3: El Alfabeto Bengalí (Yellow) -->
+                <div class="bento-card hover-yellow" onclick="switchTab('alfabeto')">
+                    <div class="bento-card-icon yellow-text">অ</div>
+                    <h4>Catálogo del Alfabeto</h4>
+                    <p>Explora la lista completa de consonantes y vocales, reproduce audios nativos y practica palabras destacadas de supervivencia.</p>
+                    <button class="bento-action-link">Explorar →</button>
+                </div>
+
+                <!-- Tarjeta 4: Vocabulario por Flashcards (Red) -->
+                <div class="bento-card hover-red" onclick="switchTab('vocabulario')">
+                    <div class="bento-card-icon red-text">🎴</div>
+                    <h4>Vocabulario en Flashcards</h4>
+                    <p>Aprende más de 100 palabras con tarjetas 3D que dicen su audio automáticamente al voltearse. Buscador inteligente integrado.</p>
+                    <button class="bento-action-link">Estudiar →</button>
+                </div>
+
+                <!-- Tarjeta 5: Simulador de Chats (Teal) -->
+                <div class="bento-card hover-teal" onclick="switchTab('conversaciones')">
+                    <div class="bento-card-icon teal-text">💬</div>
+                    <h4>Simulador de Chats</h4>
+                    <p>Interacciones reales con ramificaciones y toma de decisiones para entrenar tu oído en calles, tiendas y taxis de Dhaka.</p>
+                    <button class="bento-action-link">Conversar →</button>
+                </div>
+
+                <!-- Tarjeta 6: Gramática de Supervivencia (Purple) -->
+                <div class="bento-card hover-purple" onclick="switchTab('gramatica')">
+                    <div class="bento-card-icon purple-text">🏛️</div>
+                    <h4>Gramática de Supervivencia</h4>
+                    <p>Descubre de forma práctica la sintaxis SOV, los niveles de formalidad y respeto, partículas de posición e indicaciones esenciales de viaje.</p>
+                    <button class="bento-action-link">Estudiar Gramática →</button>
+                </div>
+
+                <!-- Tarjeta 7: Cultura y Guías de Bangladesh (Green) -->
+                <div class="bento-card hover-green" onclick="switchTab('cultura')">
+                    <div class="bento-card-icon green-text">🏺</div>
+                    <h4>Cultura y Guías del País</h4>
+                    <p>Sumergimiento cultural indispensable sobre Rickshaws, el té de Sylhet, la revolución de 2024, protocolo social, modales y souvenirs.</p>
+                    <button class="bento-action-link">Leer Guías →</button>
+                </div>
+            </div>
+
+            <div class="quiz-preview-card">
+                <div class="quiz-header">
+                    <span class="badge">Reto Diario</span>
+                    <h3>¿Cuánto sabes de Bangladesh?</h3>
+                </div>
+                <p id="trivia-question">¿Sabías por qué el 21 de febrero es el Día Internacional de la Lengua Materna?</p>
+                <div class="trivia-answer" id="trivia-answer-container" style="display: none;">
+                    <p><strong>Respuesta:</strong> En este día del año 1952, estudiantes de la Universidad de Dhaka se manifestaron y dieron sus vidas para exigir que el Bangla fuera reconocido como idioma oficial. Por este heroísmo único, la UNESCO declaró el 21 de febrero como el Día Internacional de la Lengua Materna.</p>
+                </div>
+                <button class="btn btn-sm btn-outline" id="btn-reveal-trivia" onclick="revealTrivia()">Descubrir la respuesta</button>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: ALFABETO -->
+        <section id="alfabeto" class="tab-content">
+            <!-- PANTALLA 1: GRILLA DEL ALFABETO -->
+            <div id="alphabet-menu-screen">
+                <div class="section-header" id="alphabet-header">
+                    <h2>El Alfabeto Bengalí <span class="bengali-script">বর্ণমালা</span></h2>
+                    <p>El alfabeto Bangla es un sistema silábico (abugida) que se escribe de izquierda a derecha. Consta de 11 vocales y 39 consonantes básicas. Aquí tienes las más importantes para comenzar.</p>
+                </div>
+
+                <div class="tab-subnav">
+                    <button class="subnav-btn active" onclick="filterAlphabet('vowels')">Vocales (স্বরবর্ণ)</button>
+                    <button class="subnav-btn" onclick="filterAlphabet('consonants')">Consonantes (ব্যঞ্জনবর্ণ)</button>
+                </div>
+
+                <div class="alphabet-grid" id="alphabet-container">
+                    <!-- Se llenará dinámicamente con JavaScript -->
+                </div>
+            </div>
+
+            <!-- PANTALLA 2: PRÁCTICA INDIVIDUAL DE LETRA -->
+            <div id="alphabet-practice-screen" style="display: none;">
+                <button class="btn btn-outline btn-sm" onclick="showAlphabetMenu()" style="margin-bottom: 1.5rem; display: inline-flex; align-items: center; gap: 0.25rem;">← Volver al Alfabeto</button>
+                
+                <div class="practice-letter-header-card" style="display: flex; align-items: center; gap: 2rem; background: white; border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 2rem; margin-bottom: 2.5rem; box-shadow: var(--shadow-sm); flex-wrap: wrap;">
+                    <div class="practice-letter-big" id="practice-letter-big-char" style="font-family: 'Hind Siliguri', sans-serif; font-size: 5.5rem; font-weight: bold; color: var(--primary-color); line-height: 1; display: flex; align-items: center; gap: 1rem;">
+                        <!-- Se inyecta la letra -->
+                    </div>
+                    <div style="flex: 1; min-width: 250px;">
+                        <h3 id="practice-letter-name" style="margin: 0 0 0.5rem 0; font-size: 1.8rem; color: var(--text-main);">Letra</h3>
+                        <p id="practice-letter-sound" style="margin: 0; font-size: 1.1rem; color: var(--text-muted); font-weight: 500;"></p>
+                    </div>
+                </div>
+
+                <h3 class="menu-category-title" style="margin-bottom: 1rem;">Práctica de Palabras y Sonidos</h3>
+                <p class="menu-category-desc" style="margin-bottom: 1.5rem;">A continuación se muestran palabras que contienen esta letra. Observa cómo cambia la forma de la letra según la vocal que la acompaña, y cómo se destaca su sonido en la pronunciación latina.</p>
+
+                <div class="vocab-grid" id="alphabet-practice-words-grid">
+                    <!-- Se inyectarán tarjetas especiales con destaque bengalí y destaque fonético -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: CONVERSACIONES -->
+        <section id="conversaciones" class="tab-content">
+            <div class="section-header" id="conversaciones-header">
+                <h2>Conversaciones en Situaciones Reales <span class="bengali-script">কথোপকথন</span></h2>
+                <p>Practica con diálogos cotidianos interactivos. Selecciona una situación, sigue la conversación paso a paso y activa/desactiva las traducciones y pronunciaciones para poner a prueba tu oído y lectura.</p>
+            </div>
+
+            <div class="conversations-layout-container">
+                <!-- PANTALLA 1: MENÚ DE SELECCIÓN DE TEMÁTICAS -->
+                <div id="conversations-menu-screen">
+                    <div class="menu-category-section interactive-highlight-section">
+                        <h3 class="menu-category-title">🎮 Conversaciones interactivas</h3>
+                        <p class="menu-category-desc">Situaciones conversacionales con ramificaciones asíncronas donde tus elecciones determinan la respuesta de tu interlocutor. ¡Altamente recomendados para practicar!</p>
+                        <div class="dialogue-grid" id="interactive-dialogues-grid">
+                            <!-- Llenado dinámicamente con JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="menu-category-section" style="margin-top: 3rem;">
+                        <div class="conversations-all-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+                            <div>
+                                <h3 class="menu-category-title" style="margin: 0;">📚 Catálogo de Conversaciones</h3>
+                                <p class="menu-category-desc" style="margin: 0.25rem 0 0 0;">Explora todas las situaciones prácticas de la aplicación. Filtrado por buscador y paginado.</p>
+                            </div>
+                            <div class="conv-search-container" style="position: relative; max-width: 300px; width: 100%;">
+                                <input type="text" id="conv-search-input" placeholder="Buscar conversación..." style="width: 100%; padding: 0.5rem 2rem 0.5rem 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 0.9rem;">
+                                <span id="conv-search-clear" style="position: absolute; right: 0.75rem; top: 50%; transform: translateY(-50%); cursor: pointer; display: none; font-size: 0.9rem; color: var(--text-muted);">✕</span>
+                            </div>
+                        </div>
+
+                        <div class="dialogue-grid" id="all-dialogues-grid">
+                            <!-- Llenado dinámicamente y paginado con JavaScript -->
+                        </div>
+
+                        <!-- Paginación -->
+                        <div class="pagination-container" id="conversations-pagination-container" style="display: flex; justify-content: center; align-items: center; gap: 0.5rem; margin-top: 2rem;">
+                            <!-- Botones de paginación inyectados dinámicamente -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PANTALLA 2: SIMULADOR DE CHAT ACTIVO -->
+                <div id="conversations-chat-screen" style="display: none;">
+                    <button class="btn btn-outline btn-sm" id="btn-back-to-menu" onclick="showConversationsMenu()" style="margin-bottom: 1.5rem; display: inline-flex; align-items: center; gap: 0.25rem;">⬅️ Volver a Diálogos</button>
+                    
+                    <div class="conversations-main" style="width: 100%; max-width: 950px; margin: 0 auto;">
+                        <div class="conversation-card">
+                            <div class="conversation-card-header">
+                                <h3 id="active-conv-title">Comprar agua</h3>
+                                <div class="conv-controls">
+                                    <label class="toggle-control">
+                                        <input type="checkbox" id="toggle-spanish" checked>
+                                        <span class="control-label">Español</span>
+                                    </label>
+                                    <label class="toggle-control">
+                                        <input type="checkbox" id="toggle-pronunciation" checked>
+                                        <span class="control-label">Pronunciación</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="chat-area" id="chat-container">
+                                <!-- Se inyectará la tarjeta de introducción con botón Comenzar -->
+                            </div>
+
+                            <div class="chat-footer">
+                                <button class="btn btn-secondary btn-sm" id="btn-reset-chat" onclick="resetChat()">Reiniciar</button>
+                                <div class="play-controls">
+                                    <button class="btn btn-outline btn-sm" id="btn-prev-bubble" onclick="prevBubble()">⬅️ Atrás</button>
+                                    <button class="btn btn-outline btn-sm" id="btn-autoplay-chat" onclick="toggleAutoplayChat()">▶️ Auto</button>
+                                    <button class="btn btn-primary btn-sm" id="btn-next-step" onclick="nextBubble()">Paso ➡️</button>
+                                </div>
+                                <button class="btn btn-outline btn-sm" id="btn-next-bubble" onclick="nextDialogue()">Siguiente Diálogo ⏭️</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: VOCABULARIO -->
+        <section id="vocabulario" class="tab-content">
+            <div class="section-header">
+                <h2>Vocabulario y Zonas de la Vida Real <span class="bengali-script">শব্দভান্ডার</span></h2>
+                <p>Aprende palabras y frases de supervivencia por "zonas" o ponte a prueba reconociendo palabras con nuestro juego interactivo rápido.</p>
+            </div>
+
+            <!-- Selector de Modo de Aprendizaje -->
+            <div class="tab-subnav">
+                <button class="subnav-btn active" id="btn-vocab-study" onclick="switchVocabMode('study')">Tarjetas de Memorización</button>
+                <button class="subnav-btn" id="btn-vocab-practice" onclick="switchVocabMode('practice')">Reconocimiento de Palabras</button>
+            </div>
+
+            <!-- Buscador Inteligente de Vocabulario -->
+            <div class="search-bar-container" id="vocab-search-bar-container">
+                <input type="text" id="vocab-search-input" placeholder="🔍 Buscar palabras o frases (bengalí, español, pronunciación)..." oninput="handleVocabSearch()">
+                <button class="clear-search-btn" id="btn-clear-search" onclick="clearVocabSearch()" style="display: none;">✕</button>
+            </div>
+
+            <!-- Selector de Categorías / Zonas -->
+            <div class="vocab-categories" id="vocab-categories-bar">
+                <button class="cat-btn active" onclick="filterVocab('saludos')">👋 Saludos</button>
+                <button class="cat-btn" onclick="filterVocab('numeros')">🔢 Números</button>
+                <button class="cat-btn" onclick="filterVocab('supermercado')">🛒 Súper</button>
+                <button class="cat-btn" onclick="filterVocab('bazar')">🥬 Bazar</button>
+                <button class="cat-btn" onclick="filterVocab('calle')">🗺️ En la Calle</button>
+                <button class="cat-btn" onclick="filterVocab('transporte')">🛺 Transporte</button>
+                <button class="cat-btn" onclick="filterVocab('restaurante')">🍽️ Restaurante</button>
+                <button class="cat-btn" onclick="filterVocab('hotel')">🏨 Hotel</button>
+                <button class="cat-btn" onclick="filterVocab('aeropuerto')">✈️ Aeropuerto</button>
+                <button class="cat-btn" onclick="filterVocab('urgencias')">🚨 Urgencias</button>
+            </div>
+
+            <!-- PANEL 1: Tarjetas de Memorización (Estudio) -->
+            <div id="vocab-study-panel">
+                <div class="vocab-grid" id="vocab-container">
+                    <!-- Se llenará dinámicamente con JavaScript -->
+                </div>
+            </div>
+
+            <!-- PANEL 2: Juego de Reconocimiento de Palabras (Práctica) -->
+            <div id="vocab-practice-panel" style="display: none;">
+                <div class="practice-container">
+                    <div class="practice-header">
+                        <div class="score-display">Puntuación: <span id="practice-score">0</span> / <span id="practice-total">0</span></div>
+                        <button class="btn btn-outline btn-sm" onclick="restartPractice()">Reiniciar Puntos</button>
+                    </div>
+
+                    <!-- Filtros de Configuración de Práctica -->
+                    <div class="practice-config-bar">
+                        <label class="toggle-container">
+                            <input type="checkbox" id="toggle-transliteration" checked onchange="toggleTransliterationPreference()">
+                            <span class="toggle-slider"></span>
+                            <span class="toggle-label">Mostrar transliteración (Latino)</span>
+                        </label>
+                    </div>
+                    
+                    <div class="practice-quiz-card">
+                        <!-- Indicador de tipo de ejercicio (ej: "Traduce al español") -->
+                        <div class="quiz-exercise-type-badge" id="quiz-exercise-type">Traduce al español</div>
+
+                        <!-- Pregunta: Palabra, Frase o Altavoz Gigante -->
+                        <div class="quiz-question-container">
+                            <div class="quiz-question-bengali" id="quiz-question-word">তাজা মাছ</div>
+                            <button class="audio-btn-large" id="quiz-autoplay-btn" onclick="playCurrentQuizAudio()">🔊</button>
+                        </div>
+                        
+                        <!-- Pista de pronunciación (conmutable) -->
+                        <div class="quiz-hint-pronunciation" id="quiz-question-hint">Pista: Taja maachh</div>
+                        
+                        <!-- Opciones de Respuesta -->
+                        <div class="quiz-options-list" id="quiz-options-container">
+                            <!-- Botones de opciones inyectados dinámicamente -->
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary" id="btn-next-quiz" onclick="loadNextQuizWord()" style="display: none; margin: 1.5rem auto 0 auto;">Siguiente palabra ➜</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: GRAMÁTICA -->
+        <section id="gramatica" class="tab-content">
+            <div class="section-header">
+                <h2>Gramática Básica e Intuitiva <span class="bengali-script">ব্যাকরণ</span></h2>
+                <p>La estructura de la oración en Bangla es más sencilla de lo que crees. Aquí te presentamos tres pilares fundamentales explicados de manera directa y moderna.</p>
+            </div>
+
+            <div class="grammar-container">
+                <!-- Tarjeta 1: Estructura SOV -->
+                <div class="grammar-card">
+                    <div class="grammar-badge">Regla de Oro</div>
+                    <h3>Estructura de la Oración: SOV</h3>
+                    <p>A diferencia del español (Sujeto-Verbo-Objeto, p.ej. "Yo como arroz"), el Bangla utiliza la estructura <strong>Sujeto-Objeto-Verbo (SOV)</strong>.</p>
+                    <div class="formula-box">
+                        <span class="part subject">Sujeto</span> + <span class="part object">Objeto</span> + <span class="part verb">Verbo</span>
+                    </div>
+                    <div class="example-box">
+                        <p class="bengali">আমি ভাত খাই</p>
+                        <p class="pronunciation">Ami bhaat khai</p>
+                        <p class="translation">Literal: Yo arroz como (Yo como arroz)</p>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2: Pronombres Personales -->
+                <div class="grammar-card">
+                    <div class="grammar-badge">Pronombres</div>
+                    <h3>Pronombres Personales</h3>
+                    <p>En Bangla no existe distinción de género (él/ella es igual), pero sí hay niveles de formalidad y respeto.</p>
+                    <div class="table-responsive">
+                        <table class="elegant-table">
+                            <thead>
+                                <tr>
+                                    <th>Español</th>
+                                    <th>Bangla</th>
+                                    <th>Pronunciación</th>
+                                    <th>Contexto</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Yo</td>
+                                    <td class="bengali">আমি</td>
+                                    <td>Ami</td>
+                                    <td>Estándar</td>
+                                </tr>
+                                <tr>
+                                    <td>Tú (informal)</td>
+                                    <td class="bengali">তুমি</td>
+                                    <td>Tumi</td>
+                                    <td>Amigos, familia cercana</td>
+                                </tr>
+                                <tr>
+                                    <td>Usted (formal)</td>
+                                    <td class="bengali">আপনি</td>
+                                    <td>Apni</td>
+                                    <td>Desconocidos, mayores, respeto</td>
+                                </tr>
+                                <tr>
+                                    <td>Él / Ella (informal)</td>
+                                    <td class="bengali">ও / সে</td>
+                                    <td>O / She</td>
+                                    <td>Compañeros, conocidos</td>
+                                </tr>
+                                <tr>
+                                    <td>Él / Ella (formal)</td>
+                                    <td class="bengali">উনি / তিনি</td>
+                                    <td>Uni / Tini</td>
+                                    <td>Personas respetables</td>
+                                </tr>
+                                <tr>
+                                    <td>Nosotros</td>
+                                    <td class="bengali">আমরা</td>
+                                    <td>Amra</td>
+                                    <td>Estándar</td>
+                                </tr>
+                                <tr>
+                                    <td>Vosotros / Ustedes</td>
+                                    <td class="bengali">তোমরা / আপনারা</td>
+                                    <td>Tomra / Apnara</td>
+                                    <td>Informal / Formal</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3: Verbos Comunes y Negación -->
+                <div class="grammar-card">
+                    <div class="grammar-badge">Verbos y Negación</div>
+                    <h3>El verbo "Querer" y la Negación Básica</h3>
+                    <p>Para expresar deseos utilizamos el verbo <strong class="bengali">চাওয়া (Chawa)</strong>. En presente y primera persona es <strong class="bengali">চাই (Chai)</strong>. Para negar, simplemente agregamos <strong class="bengali">না (Na)</strong> al final del verbo.</p>
+                    <div class="grid-2">
+                        <div class="sub-box">
+                            <h4>Afirmación ("Quiero X")</h4>
+                            <div class="example-box small">
+                                <p class="bengali">আমি পানি চাই</p>
+                                <p class="pronunciation">Ami pani chai</p>
+                                <p class="translation">"Yo quiero agua"</p>
+                            </div>
+                        </div>
+                        <div class="sub-box">
+                            <h4>Negación ("No quiero X")</h4>
+                            <div class="example-box small warning">
+                                <p class="bengali">আমি পানি চাই না</p>
+                                <p class="pronunciation">Ami pani chai na</p>
+                                <p class="translation">"Yo no quiero agua"</p>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="note">💡 <strong>Dato útil:</strong> El verbo "Ser" en presente a menudo se omite en Bangla. Por ejemplo, "Esto es un libro" se dice simplemente como "Esto libro" (<span class="bengali-script">এটা বই</span> - <em>Eta boi</em>).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: CULTURA -->
+        <section id="cultura" class="tab-content">
+            <div class="section-header">
+                <h2>Cultura, Historias y Naturaleza de Bangladesh <span class="bengali-script">সংস্কৃতি</span></h2>
+                <p>El idioma Bangla está intrínsecamente ligado a la historia de su tierra. Descubre qué hace tan especial a esta nación de ríos, tigres y poetas.</p>
+            </div>
+
+            <div class="culture-grid">
+                <!-- Tarjeta 1: El movimiento de la lengua -->
+                <div class="culture-card">
+                    <div class="culture-img">
+                        <!-- Custom decorative SVG representing Shaheed Minar (Language Monument) -->
+                        <svg class="culture-svg" viewBox="0 0 100 60" width="100%" height="150">
+                            <rect width="100" height="60" fill="#fcfbf7"/>
+                            <!-- Base -->
+                            <rect x="10" y="52" width="80" height="5" fill="#7f8c8d" />
+                            <rect x="15" y="49" width="70" height="3" fill="#95a5a6" />
+                            <!-- Columns of Shaheed Minar -->
+                            <rect x="46" y="15" width="8" height="34" fill="#bdc3c7" />
+                            <polygon points="43,15 57,15 54,12 46,12" fill="#7f8c8d" />
+                            
+                            <rect x="32" y="25" width="6" height="24" fill="#bdc3c7" />
+                            <polygon points="30,25 40,25 38,22 32,22" fill="#7f8c8d" />
+                            
+                            <rect x="62" y="25" width="6" height="24" fill="#bdc3c7" />
+                            <polygon points="60,25 70,25 68,22 62,22" fill="#7f8c8d" />
+                            <!-- Red Sun behind -->
+                            <circle cx="50" cy="30" r="10" fill="#e74c3c" opacity="0.85" style="mix-blend-mode: multiply;" />
+                        </svg>
+                    </div>
+                    <div class="culture-info">
+                        <h3>Día del Movimiento de la Lengua (Ekushey February)</h3>
+                        <p>El 21 de febrero de 1952, estudiantes murieron bajo disparos policiales en Dhaka mientras defendían el estatus de su lengua materna. Es un hito fundacional nacional. Hoy en día, el monumento **Shaheed Minar** de Dhaka rinde homenaje a estos mártires, y esta lucha inspiró a la UNESCO a declarar la fecha como el **Día Internacional de la Lengua Materna**.</p>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2: Pohela Boishakh -->
+                <div class="culture-card">
+                    <div class="culture-img">
+                        <svg class="culture-svg" viewBox="0 0 100 60" width="100%" height="150">
+                            <rect width="100" height="60" fill="#f4f6f7"/>
+                            <!-- Traditional colorful hand fan and patterns -->
+                            <path d="M50,50 C30,40 20,20 50,10 C80,20 70,40 50,50 Z" fill="#f1c40f" stroke="#e67e22" stroke-width="1.5" />
+                            <circle cx="50" cy="28" r="8" fill="#e74c3c" />
+                            <!-- Rays -->
+                            <path d="M50,10 L50,50 M25,25 L75,35 M25,35 L75,25" stroke="#e67e22" stroke-width="1" />
+                            <text x="50" y="55" font-family="sans-serif" font-size="5" text-anchor="middle" fill="#2c3e50" font-weight="bold">শুভ নববর্ষ</text>
+                        </svg>
+                    </div>
+                    <div class="culture-info">
+                        <h3>Pohela Boishakh: El Año Nuevo Bengalí</h3>
+                        <p>El 14 de abril, las calles de Bangladesh se inundan de color, música y fiesta para celebrar el **Pohela Boishakh** (Año Nuevo Bengalí). La gente se viste con ropa tradicional roja y blanca, asiste a los desfiles coloridos organizados por estudiantes de bellas artes (Mangal Shobhajatra) y come el típico plato **Panta Ilish** (arroz fermentado en agua con pescado hilsa frito).</p>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3: Naturaleza impresionante -->
+                <div class="culture-card">
+                    <div class="culture-img">
+                        <svg class="culture-svg" viewBox="0 0 100 60" width="100%" height="150">
+                            <rect width="100" height="60" fill="#e8f8f5"/>
+                            <!-- Sundarbans Trees & Bengal Tiger abstraction -->
+                            <!-- Water -->
+                            <rect x="0" y="45" width="100" height="15" fill="#3498db" opacity="0.6"/>
+                            <!-- Mangrove roots -->
+                            <path d="M15,48 L15,20 M15,48 L10,55 M15,48 L22,55 M15,40 L5,50" stroke="#7e5109" stroke-width="2"/>
+                            <path d="M85,48 L85,15 M85,48 L80,55 M85,48 L90,55 M85,38 L75,50" stroke="#7e5109" stroke-width="2"/>
+                            <!-- Leaves -->
+                            <circle cx="15" cy="18" r="8" fill="#27ae60"/>
+                            <circle cx="85" cy="15" r="10" fill="#1e8449"/>
+                            <!-- Tiger stylized head -->
+                            <rect x="42" y="32" width="16" height="12" fill="#e67e22" rx="3" />
+                            <!-- Ears -->
+                            <circle cx="44" cy="30" r="3" fill="#e67e22" />
+                            <circle cx="56" cy="30" r="3" fill="#e67e22" />
+                            <!-- Tiger stripes -->
+                            <line x1="42" y1="34" x2="46" y2="34" stroke="#2c3e50" stroke-width="1" />
+                            <line x1="42" y1="38" x2="47" y2="38" stroke="#2c3e50" stroke-width="1" />
+                            <line x1="58" y1="34" x2="54" y2="34" stroke="#2c3e50" stroke-width="1" />
+                            <line x1="58" y1="38" x2="53" y2="38" stroke="#2c3e50" stroke-width="1" />
+                        </svg>
+                    </div>
+                    <div class="culture-info">
+                        <h3>Tierra de Maravillas Naturales</h3>
+                        <p>Bangladesh alberga el bosque de manglares más grande del mundo, **los Sundarbans**, hogar del majestuoso **Tigre de Bengala Real**. También cuenta con **Cox's Bazar**, la playa de arena natural ininterrumpida más larga del planeta (120 km), y las exuberantes e infinitas plantaciones de té en la montañosa región de Sylhet.</p>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 4: Gastronomía -->
+                <div class="culture-card">
+                    <div class="culture-img">
+                        <svg class="culture-svg" viewBox="0 0 100 60" width="100%" height="150">
+                            <rect width="100" height="60" fill="#fef5e7"/>
+                            <!-- Plate with rice, fish and chili -->
+                            <circle cx="50" cy="30" r="22" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="1.5" />
+                            <circle cx="50" cy="30" r="15" fill="#ffffff" />
+                            <!-- Rice texture dots -->
+                            <circle cx="45" cy="25" r="1.5" fill="#eaecee"/>
+                            <circle cx="52" cy="22" r="1.2" fill="#eaecee"/>
+                            <circle cx="48" cy="28" r="1.3" fill="#eaecee"/>
+                            <circle cx="42" cy="31" r="1.5" fill="#eaecee"/>
+                            <!-- Fried Fish (Ilish) -->
+                            <path d="M40,36 C45,30 55,30 62,35 C55,40 45,40 40,36 Z" fill="#d35400" />
+                            <polygon points="62,35 68,32 66,35 68,38" fill="#d35400" />
+                            <!-- Green Chili -->
+                            <path d="M50,15 C52,13 56,15 58,10" stroke="#27ae60" stroke-width="1.5" fill="none" />
+                        </svg>
+                    </div>
+                    <div class="culture-info">
+                        <h3>Arroz y Pescado (Maachh e Bhaat)</h3>
+                        <p>Hay un refrán bengalí que dice: *"Machhe Bhaate Bangali"* (El pescado y el arroz hacen al bengalí). La abundante red de ríos de Bangladesh proporciona una inmensa variedad de pescados de agua dulce, siendo el **Ilish** (hilsa) el rey absoluto, sazonado frecuentemente con pasta de mostaza. El té bengalí es también legendario, servido dulce con leche condensada o con especias (Masala Chai).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: CAMINO DE APRENDIZAJE -->
+        <section id="aprendizaje" class="tab-content">
+            <!-- PANTALLA 1: HUB DEL CAMINO -->
+            <div id="aprendizaje-hub-screen" class="aprendizaje-screen">
+                <div class="section-header">
+                    <h2>Camino de Aprendizaje Interactivo <span class="bengali-script">আমার শিক্ষা</span></h2>
+                    <p>Domina el idioma paso a paso, gana puntos y compite contigo mismo para llegar a tu destino.</p>
+                </div>
+
+                <!-- Enlaces Directos a los Gimnasios de Especialización -->
+                <div class="gyms-links-container">
+                    <div class="gym-teaser-card bg-numbers" onclick="openGym('numeros')">
+                        <div class="gym-teaser-icon">🔢</div>
+                        <div class="gym-teaser-content">
+                            <h3>Gimnasio de Números</h3>
+                            <p>Convierte cantidades y practica la audición y escritura de cifras en bengalí.</p>
+                            <span class="btn-teaser-link">Ir a entrenar →</span>
+                        </div>
+                    </div>
+                    <div class="gym-teaser-card bg-letters" onclick="openGym('letras')">
+                        <div class="gym-teaser-icon">✍️</div>
+                        <div class="gym-teaser-content">
+                            <h3>Gimnasio de Letras</h3>
+                            <p>Domina las complejas formas del alfabeto asociándolas con su sonido.</p>
+                            <span class="btn-teaser-link">Ir a entrenar →</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contenedor del Mapa Visual de Lecciones -->
+                <div class="roadmap-outer-container">
+                    <h3 class="roadmap-section-title">Tu Mapa de Ruta</h3>
+                    <div class="roadmap-tree-wrapper">
+                        <div class="roadmap-line"></div>
+                        <div id="roadmap-tree" class="roadmap-tree">
+                            <!-- Los nodos de lección e hitos se inyectarán dinámicamente desde JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botón Flotante para Enfocar Lección Activa -->
+                <button id="btn-scroll-to-active" class="floating-scroll-btn" onclick="scrollToActiveLesson()" title="Ir al nivel activo">
+                    🎯 <span class="floating-btn-text">Nivel Activo</span>
+                </button>
+            </div>
+
+            <!-- PANTALLA 2: VISOR DE LECCIONES -->
+            <div id="aprendizaje-viewer-screen" class="aprendizaje-screen hidden">
+                <div class="lesson-header-bar">
+                    <button class="btn btn-outline btn-sm" onclick="showAprendizajeHub()">
+                        ← Volver al Mapa
+                    </button>
+                    <div class="lesson-header-titles">
+                        <span class="lesson-badge-category" id="lesson-category-tag">👋 Saludos</span>
+                        <h2 id="lesson-viewer-title">Lección 01: Título</h2>
+                        <p id="lesson-viewer-subtitle">Subtítulo</p>
+                    </div>
+                </div>
+
+                <!-- Separación Teoría / Vocabulario -->
+                <div class="lesson-split-container">
+                    <!-- Izquierda: Teoría -->
+                    <div class="lesson-theory-column">
+                        <div class="panel-card">
+                            <h3 class="panel-title">📚 Teoría de Supervivencia</h3>
+                            <div class="theory-scrollable-content" id="lesson-theory-content">
+                                <div id="lesson-theory-body">
+                                    <!-- HTML dinámico de la página activa -->
+                                </div>
+                                <div class="theory-pagination" id="lesson-theory-pagination">
+                                    <button class="btn btn-sm btn-outline" id="btn-theory-prev" onclick="prevTheoryPage()">← Anterior</button>
+                                    <span class="theory-page-indicator" id="theory-page-indicator">Página 1 de 2</span>
+                                    <button class="btn btn-sm btn-primary" id="btn-theory-next" onclick="nextTheoryPage()">Siguiente →</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Derecha: Vocabulario -->
+                    <div class="lesson-vocab-column">
+                        <div class="panel-card">
+                            <h3 class="panel-title">🗣️ Vocabulario Clave</h3>
+                            <p class="panel-desc">Haz clic en la tarjeta para voltearla y ver la traducción, o usa el altavoz 🔊 para escuchar el audio.</p>
+                            <div class="lesson-vocab-grid" id="lesson-vocab-content">
+                                <!-- Tarjetas de vocabulario dinámicas -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pie del visor con el botón del quiz -->
+                <div class="lesson-footer-action">
+                    <div class="footer-action-info">
+                        <h4>¿Te sientes listo?</h4>
+                        <p>Completa el breve cuestionario para desbloquear la siguiente lección y ganar puntos XP.</p>
+                    </div>
+                    <button class="btn btn-primary btn-lg" id="btn-start-quiz" onclick="startLessonQuiz()">
+                        Comenzar Cuestionario (3 Preguntas) 🚀
+                    </button>
+                </div>
+            </div>
+
+            <!-- PANTALLA: LIBRO DE UNIDAD COMPLETO -->
+            <div id="aprendizaje-libro-screen" class="aprendizaje-screen hidden">
+                <div class="lesson-header-bar">
+                    <button class="btn btn-outline btn-sm" onclick="showAprendizajeHub()">
+                        ← Volver al Mapa
+                    </button>
+                    <div class="lesson-header-titles">
+                        <h2 id="libro-viewer-title">Unidad X: Título</h2>
+                        <p id="libro-viewer-subtitle">Lectura continua de todas las lecciones.</p>
+                    </div>
+                </div>
+
+                <div class="book-container">
+                    <div class="book-layout-wrapper">
+                        <aside id="libro-sidebar" class="book-sidebar"></aside>
+                        <div class="book-content" id="libro-scroll-content">
+                            <!-- El contenido de todas las lecciones de la unidad se inyectará aquí -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANTALLA 3: SIMULADOR DE CUESTIONARIOS -->
+            <div id="aprendizaje-quiz-screen" class="aprendizaje-screen hidden">
+                <div class="quiz-header-bar">
+                    <span class="quiz-title-text" id="quiz-header-title">Cuestionario: Lección 01</span>
+                    <div class="quiz-progress-wrapper">
+                        <div class="quiz-progress-bar">
+                            <div class="quiz-progress-fill" id="quiz-progress-bar-fill" style="width: 0%;"></div>
+                        </div>
+                        <span class="quiz-progress-text" id="quiz-progress-counter">Pregunta 1 de 3</span>
+                    </div>
+                </div>
+
+                <!-- Área del juego de preguntas -->
+                <div class="quiz-card-container">
+                    <div id="quiz-question-view">
+                        <div class="question-box">
+                            <h3 id="quiz-question-text">¿Cómo se dice "Hola" de manera neutral en Bangladesh?</h3>
+                        </div>
+                        <div class="quiz-options-grid" id="aprendizaje-quiz-options-container">
+                            <!-- Botones de opciones se inyectarán aquí -->
+                        </div>
+                        <div class="quiz-explanation-box hidden" id="quiz-explanation-box">
+                            <span class="explanation-icon">💡</span>
+                            <div class="explanation-text-content">
+                                <strong>Explicación:</strong>
+                                <p id="quiz-explanation-text">Salam es el saludo más común utilizado por la población musulmana...</p>
+                            </div>
+                        </div>
+                        <!-- Contenedor exclusivo para los botones de acción del quiz con autoplay responsivo -->
+                        <div id="quiz-action-container" class="hidden"></div>
+                    </div>
+
+                    <!-- Vista de Resultados del Quiz -->
+                    <div id="quiz-results-view" class="hidden">
+                        <div class="results-summary">
+                            <div class="results-icon-achievement" id="results-icon">🎉</div>
+                            <h2 id="results-title">¡Excelente Trabajo!</h2>
+                            <p id="results-score-text">Has respondido correctamente 3 de 3 preguntas.</p>
+                            
+                            <div class="results-xp-badge">
+                                <span class="xp-earned-value" id="results-xp-gain">+30 XP</span>
+                            </div>
+
+                            <!-- Contenedor para botones dinámicos de resultados del quiz/examen -->
+                            <div class="results-actions-container" id="quiz-results-actions"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANTALLA 4: GIMNASIO DE NÚMEROS -->
+            <div id="aprendizaje-numeros-screen" class="aprendizaje-screen hidden">
+                <div class="lesson-header-bar">
+                    <button class="btn btn-outline btn-sm" onclick="showAprendizajeHub()">
+                        ← Volver al Mapa
+                    </button>
+                    <div class="lesson-header-titles">
+                        <span class="lesson-badge-category">🔢 Gimnasio</span>
+                        <h2>Entrenador de Números Bangla</h2>
+                        <p>Aprende las cifras decimales, traducción, su lectura fonética y cantidades millonarias bengalíes.</p>
+                    </div>
+                </div>
+
+                <!-- Pestañas internas del Gimnasio -->
+                <div class="gym-tabs">
+                    <button class="gym-tab active" id="btn-gym-tab-conversor" onclick="switchGymTab('conversor')">
+                        Conversor Inteligente
+                    </button>
+                    <button class="gym-tab" id="btn-gym-tab-juego" onclick="switchGymTab('juego')">
+                        Juego de Práctica
+                    </button>
+                </div>
+
+                <!-- CONTENIDO 1: CONVERSOR INTELIGENTE -->
+                <div id="gym-content-conversor" class="gym-content-view">
+                    <div class="conversor-panel">
+                        <div class="input-panel">
+                            <label for="num-converter-input">Escribe cualquier número occidental:</label>
+                            <input type="number" id="num-converter-input" min="0" max="999999999" placeholder="Escribe un número... (Ej: 15420)">
+                            <p class="conversor-help-text">Admite cifras grandes para practicar conversiones monetarias.</p>
+                        </div>
+                        <div class="output-panel">
+                            <span class="panel-card-subtitle">Equivalencia en Bangla</span>
+                            <div class="bengali-display" id="num-converter-bengali">০</div>
+                            
+                            <span class="panel-card-subtitle">Transcripción Fonética</span>
+                            <div class="phonetic-display" id="num-converter-phonetic">shunno</div>
+
+                            <button class="btn btn-primary btn-audio-large" onclick="playCurrentConvertedNumberAudio()">
+                                🔊 Escuchar Cantidad
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CONTENIDO 2: JUEGO DE PRÁCTICA -->
+                <div id="gym-content-juego" class="gym-content-view hidden">
+                    <!-- Configuración del juego -->
+                    <div id="num-game-setup" class="panel-card">
+                        <h3>Configura tu Sesión de Entrenamiento</h3>
+                        <div class="setup-grid">
+                            <div class="setup-group">
+                                <label>Rango de Cifras:</label>
+                                <select id="num-game-range">
+                                    <option value="1-10">Fácil (Números del 1 al 10)</option>
+                                    <option value="1-20">Medio (Números del 1 al 20)</option>
+                                    <option value="1-50">Completo (Números del 1 al 50)</option>
+                                    <option value="million">Bazar Millonario (Lakh & Crore)</option>
+                                </select>
+                            </div>
+                            <div class="setup-group">
+                                <label>Formato de Evaluación:</label>
+                                <select id="num-game-mode">
+                                    <option value="opciones">Opción Múltiple (Recomendado)</option>
+                                    <option value="escritura">Escritura Directa (Teclado occidental)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-lg" onclick="startNumGame()">¡Empezar a Jugar! 🚀</button>
+                    </div>
+
+                    <!-- Panel de Juego Activo -->
+                    <div id="num-game-active" class="hidden">
+                        <div class="game-stats-row">
+                            <span class="game-stat">🔥 Racha: <strong id="num-game-streak">0</strong></span>
+                            <span class="game-stat">✅ Aciertos: <strong id="num-game-correct">0</strong></span>
+                            <span class="game-stat">❌ Fallos: <strong id="num-game-incorrect">0</strong></span>
+                        </div>
+
+                        <div class="num-question-card">
+                            <div class="question-header">¿Cuál es la traducción correcta de esta cifra?</div>
+                            <div class="num-question-display" id="num-game-question-text">১২</div>
+                            <button class="btn btn-outline btn-sm btn-sound-icon" id="btn-num-game-sound" onclick="playNumGameQuestionAudio()">
+                                🔊 Escuchar pronunciación
+                            </button>
+                        </div>
+
+                        <!-- Zona de Respuestas: Opción Múltiple -->
+                        <div class="quiz-options-grid" id="num-game-options-container">
+                            <!-- Botones dinámicos -->
+                        </div>
+
+                        <!-- Zona de Respuestas: Escritura Directa -->
+                        <div id="num-game-input-container" class="hidden">
+                            <div class="input-game-row">
+                                <input type="number" id="num-game-direct-input" placeholder="Escribe el número en dígitos occidentales...">
+                                <button class="btn btn-primary" onclick="submitNumGameDirectAnswer()">Comprobar</button>
+                            </div>
+                        </div>
+
+                        <!-- Feedback intermedio y explicaciones -->
+                        <div class="num-feedback-box hidden" id="num-game-feedback">
+                            <span id="num-game-feedback-text">¡Excelente!</span>
+                            <button class="btn btn-secondary btn-sm" id="btn-num-game-next" onclick="nextNumGameQuestion()">Siguiente Pregunta →</button>
+                        </div>
+
+                        <!-- Historial de Errores para Repaso -->
+                        <div class="repaso-panel panel-card hidden" id="num-game-errors-panel">
+                            <h4>📋 Historial de Errores (Repaso de la sesión)</h4>
+                            <p class="panel-desc">Presta atención a estas cifras para no volver a equivocarte.</p>
+                            <table class="repaso-table">
+                                <thead>
+                                    <tr>
+                                        <th>Número</th>
+                                        <th>Símbolo Bengalí</th>
+                                        <th>Fonética</th>
+                                        <th>Tu respuesta errónea</th>
+                                        <th>Respuesta correcta</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="num-session-errors">
+                                    <!-- Inyectado dinámicamente -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANTALLA 5: GIMNASIO DE LETRAS -->
+            <div id="aprendizaje-letras-screen" class="aprendizaje-screen hidden">
+                <div class="lesson-header-bar">
+                    <button class="btn btn-outline btn-sm" onclick="showAprendizajeHub()">
+                        ← Volver al Mapa
+                    </button>
+                    <div class="lesson-header-titles">
+                        <span class="lesson-badge-category">✍️ Gimnasio</span>
+                        <h2>Entrenador del Alfabeto Bengalí</h2>
+                        <p>Asocia rápidamente los caracteres de vocales y consonantes con su fonética de forma divertida.</p>
+                    </div>
+                </div>
+
+                <div class="letter-gym-container">
+                    <div class="letter-card-box">
+                        <div class="letter-giant-display" id="letter-gym-char">ক</div>
+                        <button class="btn btn-primary btn-audio-large" onclick="playLetterGymAudio()">
+                            🔊 Escuchar Letra
+                        </button>
+                    </div>
+
+                    <div class="letter-question-box">
+                        <h3 id="letter-gym-question">¿Cómo se translitera / pronuncia esta letra?</h3>
+                        <div class="quiz-options-grid" id="letter-gym-options-container">
+                            <!-- Opciones múltiples de aserción del alfabeto -->
+                        </div>
+                        
+                        <div class="gym-stats-row text-center">
+                            <span class="game-stat">Puntos ganados esta sesión: <strong id="letter-gym-score">0 XP</strong></span>
+                        </div>
+
+                        <div class="num-feedback-box hidden" id="letter-gym-feedback">
+                            <span id="letter-gym-feedback-text">¡Correcto!</span>
+                            <button class="btn btn-secondary btn-sm" onclick="nextLetterGymQuestion()">Siguiente Letra →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal de Felicitación / Siguiente Lección -->
+            <div id="lesson-success-modal" class="modal-overlay hidden">
+                <div class="modal-card">
+                    <div class="modal-icon">🎉</div>
+                    <h3 class="modal-title" id="success-modal-title">¡Excelente Trabajo!</h3>
+                    <p class="modal-desc" id="success-modal-desc">Has completado con éxito la lección. ¡Sumas +30 XP!</p>
+                    
+                    <div class="modal-actions-row">
+                        <button class="btn btn-primary pulse-btn" id="btn-success-modal-next" onclick="startNextSuggestedLesson()">
+                            ¡Siguiente Lección! 🚀
+                        </button>
+                        <button class="btn btn-outline" onclick="closeSuccessModal()">
+                            Seguir explorando 🗺️
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: HISTORIA DE BANGLADESH E INFOGRAFÍA INTERACTIVA -->
+        <section id="historia" class="tab-content">
+            <div class="section-header" style="text-align: center; margin-bottom: 2rem;">
+                <h2>Historia y Cronología de Bangladesh <span class="bengali-script">ইতিহাস</span></h2>
+                <p>Explora las capas históricas, reinos, la resistencia lingüística y el delta de Bengala a través de nuestra infografía interactiva.</p>
+            </div>
+
+            <!-- 1. INFOGRAFÍA INTERACTIVA (LÍNEA DE TIEMPO) -->
+            <div class="timeline-container">
+                <div class="timeline-connector-line"></div>
+                <div class="timeline-track" id="history-timeline-track">
+                    <!-- Tarjetas de era inyectadas dinámicamente -->
+                </div>
+            </div>
+
+            <!-- 2. PANEL DE DETALLE MONOGRÁFICO (FICHA ACTIVA) -->
+            <div id="history-detail-panel" class="panel-card history-detail-card">
+                <!-- Rellenado dinámicamente al hacer clic en una era -->
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <p class="bengali-quote">"আমার সোনার বাংলা, আমি তোমায় ভালোবাসি"</p>
+            <p>Amar Bangla SPA • Construido para el dominio lingüístico expedito</p>
+            <p class="creator-credits">Diseñado y desarrollado por <a href="https://hectoralvarez.me" target="_blank" rel="noopener noreferrer">Héctor Álvarez</a></p>
+        </div>
+    </footer>
+
+    <!-- Modal de Fichas de Consulta Rápida -->
+    <div id="fichas-rapidas-modal" class="modal-overlay hidden">
+        <div class="modal-card fichas-modal-card">
+            <button class="close-modal-btn" onclick="closeFichasModal()">×</button>
+            
+            <!-- Contenedor del Buscador en tiempo real -->
+            <div class="fichas-search-container">
+                <input type="text" id="fichas-search-input" placeholder="🔍 Buscar en todas las fichas (ej: gracias, bame, té, usted...)" oninput="filterFichasTerms()">
+            </div>
+
+            <div class="fichas-layout-wrapper">
+                <!-- Sidebar / Pestañas de Fichas -->
+                <div class="fichas-sidebar" id="fichas-sidebar-tabs">
+                    <!-- Botones inyectados dinámicamente -->
+                </div>
+                <!-- Contenido de la Ficha Activa -->
+                <div class="fichas-content-area">
+                    <div class="fichas-header-box" style="margin-bottom: 0.75rem;">
+                        <span class="ficha-active-icon" id="ficha-active-icon">📖</span>
+                        <div>
+                            <h3 class="ficha-active-title" id="ficha-active-title">Ficha</h3>
+                            <p class="ficha-active-desc" id="ficha-active-desc">Descripción...</p>
+                        </div>
+                    </div>
+                    <!-- Grilla de Tarjetas de Términos (Dividido en dos columnas fluidas) -->
+                    <div id="fichas-terms-grid" class="fichas-terms-grid">
+                        <!-- Tarjetas de términos se inyectarán dinámicamente -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botón Flotante Global: Ir a Lección Actual -->
+    <button id="btn-global-current-lesson" class="floating-global-lesson-btn" onclick="goToCurrentActiveLesson()" title="Ir a tu lección actual">
+        ⚡ <span class="floating-global-text">Estudiar Lección Actual</span>
+    </button>
+
+    <!-- Botón Flotante Global: Fichas de Consulta Rápida -->
+    <button id="btn-global-fichas" class="floating-global-fichas-btn" onclick="openQuickCheatSheets()" title="Fichas rápidas de ayuda">
+        📖 <span class="floating-fichas-text">Fichas de Ayuda</span>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>

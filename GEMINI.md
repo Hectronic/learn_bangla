@@ -4,27 +4,23 @@ Este archivo define los mandatos fundamentales, estándares de ingeniería y flu
 
 ---
 
-## 🚀 Flujo de Trabajo Obligatorio: "OpenSpec" (Specification-Driven Development)
+## 🚀 Flujo de Trabajo Obligatorio: "Spec Kit" (Specification-Driven Development)
 
-Para asegurar que la documentación técnica del proyecto refleje exactamente el código implementado y evitar inconsistencias, el proyecto utiliza el framework **OpenSpec** (`@fission-ai/openspec`). 
+Para asegurar que la documentación técnica del proyecto refleje exactamente el código implementado y evitar inconsistencias, el proyecto utiliza la metodología de **Spec-Driven Development (SDD)** alineada con las especificaciones de **GitHub Spec Kit** (`github.com/github/spec-kit`).
 
-Todo el flujo de trabajo ante nuevas funcionalidades, refactorizaciones o correcciones debe canalizarse obligatoriamente a través del ciclo de vida de OpenSpec:
+Todo el flujo de trabajo ante nuevas funcionalidades, refactorizaciones o correcciones debe canalizarse obligatoriamente a través del ciclo de vida de especificaciones:
 
-### 1. El Marco de Trabajo OpenSpec (`openspec/`)
-Las especificaciones formales ahora residen en `openspec/specs/`. Ya no se usa la antigua carpeta `specs/`.
+### 1. El Directorio de Especificaciones (`specs/`)
+Las especificaciones de comportamiento del sistema y requisitos funcionales residen de manera estructurada y plana directamente dentro del directorio **`specs/`** en la raíz del proyecto (por ejemplo, `specs/alphabet.md`, `specs/conversations.md`, etc.).
 
-### 2. Flujo de Comandos AI
-El agente principal debe coordinar los cambios invocando los comandos o skills de OpenSpec correspondientes, o instruyendo a los subagentes específicos:
-1. **Explorar y Proponer:** Antes de codificar, se crea una propuesta en `openspec/changes/<nombre-del-cambio>/` que incluye `proposal.md`, `design.md`, `tasks.md`, y actualiza los borradores de las especificaciones en la carpeta `specs/` de ese cambio. Esto se logra usando el flujo de `/opsx:propose`.
-2. **Revisar:** Se asegura de que la especificación y el `tasks.md` abarquen los estándares técnicos, pruebas a crear (`tests.html`, Playwright E2E) y modificaciones al DOM.
-3. **Aplicar Implementación:** Se delega la implementación a los subagentes de desarrollo (`@spec-developer`) o mediante `/opsx:apply`, quienes ejecutarán la lista de verificación `tasks.md` de forma rigurosa y quirúrgica.
-4. **Verificar Pruebas (`@spec-tester`):** Tras la implementación, es mandatorio que todos los tests pasen corriendo la suite completa `npm run test:e2e`.
-5. **Archivar:** Una vez implementado y testeado con éxito, se finaliza el proceso con el comando de archivo `/opsx:archive`, el cual consolida las especificaciones definitivas en `openspec/specs/` y mueve el espacio de trabajo activo a `openspec/changes/archive/`.
-
-### 3. Automatización de Agentes (Flujo Pasivo Requerido)
-El usuario **no tiene la obligación** de conocer ni tipear manualmente los comandos de OpenSpec ni los nombres de los subagentes (`@spec-developer`, `@spec-tester`).
-- Cuando el usuario indique una nueva característica o reporte un error, el agente de IA principal de la sesión **DEBE asumir la responsabilidad completa de orquestar el flujo OpenSpec de forma autónoma**.
-- La IA se encargará de desencadenar toda la ejecución en cascada: proponer el cambio, aplicarlo paso a paso, codificar los tests, ejecutarlos y archivar el feature.
+### 2. Ciclo de Vida de Desarrollo Dirigido por Especificaciones (SDD)
+Ante cualquier cambio, propuesta o corrección, se deben seguir estos pasos secuenciales:
+1. **Especificar (Specify):** Analizar el estado actual de la especificación pertinente en `specs/` (o crear una nueva si corresponde). Los requisitos deben describirse usando terminología clara y aserciones explícitas (por ejemplo, cláusulas *SHALL* / *MUST*).
+2. **Planificar (Plan):** Diseñar la solución técnica (cambios de DOM en `index.html`, estilos dinámicos en `style.css` y lógica modular en `script.js`). Las decisiones de diseño se detallan en un plan técnico.
+3. **Desglosar Tareas (Tasks):** Crear una lista de verificación atómica, secuencial y medible con pasos concretos de desarrollo y validación.
+4. **Implementar (Implement):** Modificar el código de forma quirúrgica siguiendo la lista de tareas definida. No se debe programar "al aire" sin antes haber alineado la especificación.
+5. **Validar (Validate):** Ejecutar la suite de pruebas completa running `npm run test:e2e` (Playwright) y abriendo `tests.html` en el navegador para comprobar la corrección de comportamiento. Todo cambio de código debe contar con su correspondiente test automatizado de verificación.
+6. **Consolidar:** Al finalizar con éxito, las especificaciones principales en `specs/` quedan 100% actualizadas y en perfecta sincronía con el código fuente implementado.
 
 ---
 

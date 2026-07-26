@@ -1,0 +1,261 @@
+[
+  {
+    "char": "অ",
+    "name": "An (Corta)",
+    "sound": "Sonido: o / aw",
+    "example": "Ej: অনেক (onek - mucho)",
+    "category": "vowel"
+  },
+  {
+    "char": "আ",
+    "name": "Aa (Larga)",
+    "sound": "Sonido: aa",
+    "example": "Ej: আম (aam - mango)",
+    "category": "vowel"
+  },
+  {
+    "char": "ই",
+    "name": "I (Corta)",
+    "sound": "Sonido: i",
+    "example": "Ej: ইলিশ (ilish - pescado hilsa)",
+    "category": "vowel"
+  },
+  {
+    "char": "ঈ",
+    "name": "Ii (Larga)",
+    "sound": "Sonido: i",
+    "example": "Ej: ঈদ (iid - celebración Eid)",
+    "category": "vowel"
+  },
+  {
+    "char": "উ",
+    "name": "U (Corta)",
+    "sound": "Sonido: u",
+    "example": "Ej: উট (ut - camello)",
+    "category": "vowel"
+  },
+  {
+    "char": "ঊ",
+    "name": "Uu (Larga)",
+    "sound": "Sonido: u",
+    "example": "Ej: ঊনবিংশ (unobingsho - decimonoveno)",
+    "category": "vowel"
+  },
+  {
+    "char": "ঋ",
+    "name": "Rri",
+    "sound": "Sonido: ri",
+    "example": "Ej: ঋষি (rishi - sabio)",
+    "category": "vowel"
+  },
+  {
+    "char": "এ",
+    "name": "E",
+    "sound": "Sonido: e / ae",
+    "example": "Ej: এক (ek - uno)",
+    "category": "vowel"
+  },
+  {
+    "char": "ঐ",
+    "name": "Oi",
+    "sound": "Sonido: oy",
+    "example": "Ej: ঐক্য (oikko - unidad)",
+    "category": "vowel"
+  },
+  {
+    "char": "ও",
+    "name": "O",
+    "sound": "Sonido: o",
+    "example": "Ej: ওজন (ojon - peso)",
+    "category": "vowel"
+  },
+  {
+    "char": "ঔ",
+    "name": "Ou",
+    "sound": "Sonido: ow",
+    "example": "Ej: ঔষধ (oushodh - medicina)",
+    "category": "vowel"
+  },
+  {
+    "char": "ক",
+    "name": "Ko",
+    "sound": "Sonido: k",
+    "example": "Ej: কলম (kolom - bolígrafo)",
+    "category": "consonant"
+  },
+  {
+    "char": "খ",
+    "name": "Kho",
+    "sound": "Sonido: k aspirada",
+    "example": "Ej: খাবার (khabar - comida)",
+    "category": "consonant"
+  },
+  {
+    "char": "গ",
+    "name": "Go",
+    "sound": "Sonido: g suave",
+    "example": "Ej: গান (gan - canción)",
+    "category": "consonant"
+  },
+  {
+    "char": "ঘ",
+    "name": "Gho",
+    "sound": "Sonido: g aspirada",
+    "example": "Ej: ঘর (ghor - casa)",
+    "category": "consonant"
+  },
+  {
+    "char": "ঙ",
+    "name": "Ngo",
+    "sound": "Sonido: ng nasal",
+    "example": "Ej: রঙ (rong - color)",
+    "category": "consonant"
+  },
+  {
+    "char": "চ",
+    "name": "Cho",
+    "sound": "Sonido: ch",
+    "example": "Ej: চোখ (chokh - ojo)",
+    "category": "consonant"
+  },
+  {
+    "char": "ছ",
+    "name": "Chho",
+    "sound": "Sonido: ch aspirada",
+    "example": "Ej: ছবি (chhobi - imagen)",
+    "category": "consonant"
+  },
+  {
+    "char": "জ",
+    "name": "Jo",
+    "sound": "Sonido: j / y",
+    "example": "Ej: জল (jol - agua)",
+    "category": "consonant"
+  },
+  {
+    "char": "ঝ",
+    "name": "Jho",
+    "sound": "Sonido: j aspirada",
+    "example": "Ej: ঝড় (jhor - tormenta)",
+    "category": "consonant"
+  },
+  {
+    "char": "ট",
+    "name": "To (Retrofleja)",
+    "sound": "Sonido: t (lengua arriba)",
+    "example": "Ej: টাকা (taka - moneda)",
+    "category": "consonant"
+  },
+  {
+    "char": "ঠ",
+    "name": "Tho (Ret.)",
+    "sound": "Sonido: t aspirada (lengua arriba)",
+    "example": "Ej: ঠিক (thik - correcto)",
+    "category": "consonant"
+  },
+  {
+    "char": "ড",
+    "name": "Do (Ret.)",
+    "sound": "Sonido: d (lengua arriba)",
+    "example": "Ej: ডাব (dab - coco verde)",
+    "category": "consonant"
+  },
+  {
+    "char": "ঢ",
+    "name": "Dho (Ret.)",
+    "sound": "Sonido: d aspirada",
+    "example": "Ej: ঢাকনা (dhakna - tapa)",
+    "category": "consonant"
+  },
+  {
+    "char": "ত",
+    "name": "To (Dental)",
+    "sound": "Sonido: t dental (como español)",
+    "example": "Ej: তুমি (tumi - tú)",
+    "category": "consonant"
+  },
+  {
+    "char": "থ",
+    "name": "Tho (Dental)",
+    "sound": "Sonido: th aspirada",
+    "example": "Ej: থালা (thola - plato)",
+    "category": "consonant"
+  },
+  {
+    "char": "দ",
+    "name": "Do (Dental)",
+    "sound": "Sonido: d dental (como español)",
+    "example": "Ej: देश (desh - país)",
+    "category": "consonant"
+  },
+  {
+    "char": "ধ",
+    "name": "Dho (Dental)",
+    "sound": "Sonido: d aspirada dental",
+    "example": "Ej: ধান (dhan - arrozal)",
+    "category": "consonant"
+  },
+  {
+    "char": "ন",
+    "name": "No",
+    "sound": "Sonido: n",
+    "example": "Ej: নাম (nam - nombre)",
+    "category": "consonant"
+  },
+  {
+    "char": "প",
+    "name": "Po",
+    "sound": "Sonido: p",
+    "example": "Ej: পাতা (pata - hoja)",
+    "category": "consonant"
+  },
+  {
+    "char": "ফ",
+    "name": "Pho / Fo",
+    "sound": "Sonido: ph / f",
+    "example": "Ej: ফুল (phul - flor)",
+    "category": "consonant"
+  },
+  {
+    "char": "ব",
+    "name": "Bo",
+    "sound": "Sonido: b",
+    "example": "Ej: বন্ধু (bondhu - amigo)",
+    "category": "consonant"
+  },
+  {
+    "char": "ভ",
+    "name": "Bho",
+    "sound": "Sonido: b aspirada / v",
+    "example": "Ej: ভাত (bhaat - arroz)",
+    "category": "consonant"
+  },
+  {
+    "char": "ম",
+    "name": "Mo",
+    "sound": "Sonido: m",
+    "example": "Ej: মা (ma - madre)",
+    "category": "consonant"
+  },
+  {
+    "char": "র",
+    "name": "Ro",
+    "sound": "Sonido: r suave",
+    "example": "Ej: রাত (rat - noche)",
+    "category": "consonant"
+  },
+  {
+    "char": "ল",
+    "name": "Lo",
+    "sound": "Sonido: l",
+    "example": "Ej: লাল (lal - rojo)",
+    "category": "consonant"
+  },
+  {
+    "char": "শ",
+    "name": "Sho",
+    "sound": "Sonido: sh inglesa",
+    "example": "Ej: শাপলা (shapla - lirio de agua)",
+    "category": "consonant"
+  }
+]

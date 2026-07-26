@@ -13,7 +13,14 @@
       },
       {
         "tituloPagina": "Características Clave y Fonética",
-        "contenidoHtml": "<p>El bengalí pertenece a la rama indoirania de la familia indoeuropea. Aquí tienes tres pilares de su escritura y pronunciación:</p>\n                <ul>\n                    <li><strong>Dirección:</strong> Se escribe horizontalmente de izquierda a derecha.</li>\n                    <li><strong>Sin Mayúsculas:</strong> No distingue entre letras mayúsculas y minúsculas.</li>\n                    <li><strong>Lectura Fonética:</strong> Casi todo se lee y pronuncia exactamente como se escribe.</li>\n                </ul>"
+        "contenidoHtml": "<p>El bengalí pertenece a la rama indoirania de la familia indoeuropea. Aquí tienes tres pilares de su escritura y pronunciación:</p>\n                <ul>\n                    <li><strong>Dirección:</strong> Se escribe horizontalmente de izquierda a derecha.</li>\n                    <li><strong>Sin Mayúsculas:</strong> No distingue entre letras mayúsculas y minúsculas.</li>\n                    <li><strong>Lectura Fonética:</strong> Casi todo se lee y pronuncia exactamente como se escribe.</li>\n                </ul>",
+        "enlacesGramatica": [
+          {
+            "texto": "Ver Regla de Oro (Estructura SOV)",
+            "tabId": "basica",
+            "notaCorto": "El bengalí tiene una estructura Sujeto-Objeto-Verbo. A diferencia del español, el verbo siempre va al final de la oración."
+          }
+        ]
       }
     ],
     "vocabulario": [
@@ -168,7 +175,14 @@
       },
       {
         "tituloPagina": "Nomoshkar y Despedidas",
-        "contenidoHtml": "<p>Además del Salam, existen variaciones culturales y religiosas de gran respeto:</p>\n                <ul>\n                    <li><strong>Nomoshkar:</strong> Saludo respetuoso tradicional de la población hindú.</li>\n                    <li><strong>Abar dekha hobe:</strong> Significa \"nos volveremos a ver\" y es la despedida informal más querida.</li>\n                    <li><strong>Khoda Hafez:</strong> Adiós formal de origen persa (\"Que Dios te proteja\").</li>\n                </ul>"
+        "contenidoHtml": "<p>Además del Salam, existen variaciones culturales y religiosas de gran respeto:</p>\n                <ul>\n                    <li><strong>Nomoshkar:</strong> Saludo respetuoso tradicional de la población hindú.</li>\n                    <li><strong>Abar dekha hobe:</strong> Significa \"nos volveremos a ver\" y es la despedida informal más querida.</li>\n                    <li><strong>Khoda Hafez:</strong> Adiós formal de origen persa (\"Que Dios te proteja\").</li>\n                </ul>",
+        "enlacesGramatica": [
+          {
+            "texto": "Ver los Pronombres en detalle",
+            "tabId": "basica",
+            "notaCorto": "En bengalí es vital usar los pronombres correctos según el nivel de formalidad (Ami, Tumi, Apni)."
+          }
+        ]
       }
     ],
     "vocabulario": [
@@ -644,7 +658,14 @@
     "paginasTeoria": [
       {
         "tituloPagina": "El Calendario y Descanso",
-        "contenidoHtml": "<p>Para agendar tus viajes, reuniones o paseos en Bangladesh, dominar las nociones de tiempo es fundamental.</p>\n                <p>Al ser un país de mayoría musulmana, el día oficial y sagrado de descanso nacional obligatorio es el <strong>Shokrobar</strong> (Viernes), no el domingo. Muchos comercios y oficinas estatales cierran en este día.</p>\n                <p>Revisa vocabulario temporal en la ficha de <button class=\"btn btn-sm btn-outline\" style=\"padding: 2px 8px; font-size: 0.8rem; margin: 0 4px;\" onclick=\"openQuickCheatSheets('estaciones')\">Estaciones y Tiempo 🌦️</button>.</p>"
+        "contenidoHtml": "<p>Para agendar tus viajes, reuniones o paseos en Bangladesh, dominar las nociones de tiempo es fundamental.</p>\n                <p>Al ser un país de mayoría musulmana, el día oficial y sagrado de descanso nacional obligatorio es el <strong>Shokrobar</strong> (Viernes), no el domingo. Muchos comercios y oficinas estatales cierran en este día.</p>\n                <p>Revisa vocabulario temporal en la ficha de <button class=\"btn btn-sm btn-outline\" style=\"padding: 2px 8px; font-size: 0.8rem; margin: 0 4px;\" onclick=\"openQuickCheatSheets('estaciones')\">Estaciones y Tiempo 🌦️</button>.</p>",
+        "enlacesGramatica": [
+          {
+            "texto": "Ver Tiempos Verbales Básicos",
+            "tabId": "tiempos",
+            "notaCorto": "Los tiempos verbales básicos (presente, pasado, futuro) cambian su terminación según el pronombre (ej. Ami kori vs Apni koren)."
+          }
+        ]
       },
       {
         "tituloPagina": "Nociones Temporales Clave",

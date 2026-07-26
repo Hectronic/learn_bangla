@@ -1,0 +1,242 @@
+[
+  {
+    "id": 1,
+    "block": 1,
+    "blockName": "Bloque 1: El Bazar de Dhaka (Cifras 1-10)",
+    "name": "Primer Regateo",
+    "range": "1-5",
+    "mode": "opciones",
+    "target": 3,
+    "ttsRequired": false
+  },
+  {
+    "id": 2,
+    "block": 1,
+    "blockName": "Bloque 1: El Bazar de Dhaka (Cifras 1-10)",
+    "name": "Los Números del Té",
+    "range": "1-10",
+    "mode": "opciones",
+    "target": 4,
+    "ttsRequired": false
+  },
+  {
+    "id": 3,
+    "block": 1,
+    "blockName": "Bloque 1: El Bazar de Dhaka (Cifras 1-10)",
+    "name": "Oído en el Bazar",
+    "range": "1-10",
+    "mode": "opciones",
+    "target": 4,
+    "ttsRequired": true
+  },
+  {
+    "id": 4,
+    "block": 1,
+    "blockName": "Bloque 1: El Bazar de Dhaka (Cifras 1-10)",
+    "name": "Cajero Veloz",
+    "range": "1-10",
+    "mode": "escritura",
+    "target": 3,
+    "ttsRequired": false
+  },
+  {
+    "id": 5,
+    "block": 2,
+    "blockName": "Bloque 2: Logística en la Calle (Cifras 1-20)",
+    "name": "Tarifa de Rickshaw",
+    "range": "1-15",
+    "mode": "opciones",
+    "target": 4,
+    "ttsRequired": false
+  },
+  {
+    "id": 6,
+    "block": 2,
+    "blockName": "Bloque 2: Logística en la Calle (Cifras 1-20)",
+    "name": "El Regateo del CNG",
+    "range": "1-20",
+    "mode": "opciones",
+    "target": 5,
+    "ttsRequired": false
+  },
+  {
+    "id": 7,
+    "block": 2,
+    "blockName": "Bloque 2: Logística en la Calle (Cifras 1-20)",
+    "name": "Oído Callejero",
+    "range": "1-20",
+    "mode": "opciones",
+    "target": 4,
+    "ttsRequired": true
+  },
+  {
+    "id": 8,
+    "block": 2,
+    "blockName": "Bloque 2: Logística en la Calle (Cifras 1-20)",
+    "name": "Dirección Rápida",
+    "range": "1-20",
+    "mode": "escritura",
+    "target": 4,
+    "ttsRequired": false
+  },
+  {
+    "id": 9,
+    "block": 3,
+    "blockName": "Bloque 3: Alimentos y Comer Fuera (Cifras 1-50)",
+    "name": "El Puesto de Fuchka",
+    "range": "10-30",
+    "mode": "opciones",
+    "target": 5,
+    "ttsRequired": false
+  },
+  {
+    "id": 10,
+    "block": 3,
+    "blockName": "Bloque 3: Alimentos y Comer Fuera (Cifras 1-50)",
+    "name": "Propina Justa",
+    "range": "1-50",
+    "mode": "opciones",
+    "target": 5,
+    "ttsRequired": false
+  },
+  {
+    "id": 11,
+    "block": 3,
+    "blockName": "Bloque 3: Alimentos y Comer Fuera (Cifras 1-50)",
+    "name": "Camarero Hablador",
+    "range": "1-50",
+    "mode": "opciones",
+    "target": 5,
+    "ttsRequired": true
+  },
+  {
+    "id": 12,
+    "block": 3,
+    "blockName": "Bloque 3: Alimentos y Comer Fuera (Cifras 1-50)",
+    "name": "Caja del Restaurante",
+    "range": "1-50",
+    "mode": "escritura",
+    "target": 4,
+    "ttsRequired": false
+  },
+  {
+    "id": 13,
+    "block": 4,
+    "blockName": "Bloque 4: Alquileres y Grandes Gastos (Cifras 1-100)",
+    "name": "Pago del Staff",
+    "range": "50-100",
+    "mode": "opciones",
+    "target": 5,
+    "ttsRequired": false
+  },
+  {
+    "id": 14,
+    "block": 4,
+    "blockName": "Bloque 4: Alquileres y Grandes Gastos (Cifras 1-100)",
+    "name": "Cambio de Moneda",
+    "range": "1-100",
+    "mode": "opciones",
+    "target": 5,
+    "ttsRequired": false
+  },
+  {
+    "id": 15,
+    "block": 4,
+    "blockName": "Bloque 4: Alquileres y Grandes Gastos (Cifras 1-100)",
+    "name": "Dictado de Precios",
+    "range": "1-100",
+    "mode": "opciones",
+    "target": 5,
+    "ttsRequired": true
+  },
+  {
+    "id": 16,
+    "block": 4,
+    "blockName": "Bloque 4: Alquileres y Grandes Gastos (Cifras 1-100)",
+    "name": "Factura de Luz",
+    "range": "1-100",
+    "mode": "escritura",
+    "target": 5,
+    "ttsRequired": false
+  },
+  {
+    "id": 17,
+    "block": 5,
+    "blockName": "Bloque 5: Comercio de Bangladesh (Lakh & Crore)",
+    "name": "El Gran Hajar (Miles)",
+    "range": "1,000-10,000",
+    "mode": "opciones",
+    "target": 5,
+    "ttsRequired": false
+  },
+  {
+    "id": 18,
+    "block": 5,
+    "blockName": "Bloque 5: Comercio de Bangladesh (Lakh & Crore)",
+    "name": "Introducción al Lakh",
+    "range": "10,000-1,00,000",
+    "mode": "opciones",
+    "target": 5,
+    "ttsRequired": false
+  },
+  {
+    "id": 19,
+    "block": 5,
+    "blockName": "Bloque 5: Comercio de Bangladesh (Lakh & Crore)",
+    "name": "Compras de Lujo",
+    "range": "50,000-1,00,000",
+    "mode": "opciones",
+    "target": 5,
+    "ttsRequired": true
+  },
+  {
+    "id": 20,
+    "block": 5,
+    "blockName": "Bloque 5: Comercio de Bangladesh (Lakh & Crore)",
+    "name": "Grandes Transacciones",
+    "range": "10,000-1,00,000",
+    "mode": "escritura",
+    "target": 5,
+    "ttsRequired": false
+  },
+  {
+    "id": 21,
+    "block": 6,
+    "blockName": "Bloque 6: Desafíos Extremos (Dhaka Legend)",
+    "name": "Desafío de Velocidad",
+    "range": "1-100",
+    "mode": "opciones",
+    "target": 7,
+    "ttsRequired": false
+  },
+  {
+    "id": 22,
+    "block": 6,
+    "blockName": "Bloque 6: Desafíos Extremos (Dhaka Legend)",
+    "name": "Maestro de Escritura",
+    "range": "1-1,000",
+    "mode": "escritura",
+    "target": 6,
+    "ttsRequired": false
+  },
+  {
+    "id": 23,
+    "block": 6,
+    "blockName": "Bloque 6: Desafíos Extremos (Dhaka Legend)",
+    "name": "Dictado Avanzado",
+    "range": "1,000-1,00,000",
+    "mode": "opciones",
+    "target": 6,
+    "ttsRequired": true
+  },
+  {
+    "id": 24,
+    "block": 6,
+    "blockName": "Bloque 6: Desafíos Extremos (Dhaka Legend)",
+    "name": "Leyenda de Dhaka",
+    "range": "1-10,00,000",
+    "mode": "escritura",
+    "target": 7,
+    "ttsRequired": false
+  }
+]

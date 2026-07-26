@@ -6,175 +6,13 @@
    1. DATASETS (ALFABETO, VOCABULARIO Y DIÁLOGOS)
    -------------------------------------------------------------------------- */
 
-const ALPHABET_DATA = [
-    // Vocales (11)
-    { char: "অ", name: "An (Corta)", sound: "Sonido: o / aw", example: "Ej: অনেক (onek - mucho)", category: "vowel" },
-    { char: "আ", name: "Aa (Larga)", sound: "Sonido: aa", example: "Ej: আম (aam - mango)", category: "vowel" },
-    { char: "ই", name: "I (Corta)", sound: "Sonido: i", example: "Ej: ইলিশ (ilish - pescado hilsa)", category: "vowel" },
-    { char: "ঈ", name: "Ii (Larga)", sound: "Sonido: i", example: "Ej: ঈদ (iid - celebración Eid)", category: "vowel" },
-    { char: "উ", name: "U (Corta)", sound: "Sonido: u", example: "Ej: উট (ut - camello)", category: "vowel" },
-    { char: "ঊ", name: "Uu (Larga)", sound: "Sonido: u", example: "Ej: ঊনবিংশ (unobingsho - decimonoveno)", category: "vowel" },
-    { char: "ঋ", name: "Rri", sound: "Sonido: ri", example: "Ej: ঋষি (rishi - sabio)", category: "vowel" },
-    { char: "এ", name: "E", sound: "Sonido: e / ae", example: "Ej: এক (ek - uno)", category: "vowel" },
-    { char: "ঐ", name: "Oi", sound: "Sonido: oy", example: "Ej: ঐক্য (oikko - unidad)", category: "vowel" },
-    { char: "ও", name: "O", sound: "Sonido: o", example: "Ej: ওজন (ojon - peso)", category: "vowel" },
-    { char: "ঔ", name: "Ou", sound: "Sonido: ow", example: "Ej: ঔষধ (oushodh - medicina)", category: "vowel" },
+let ALPHABET_DATA = [];
 
-    // Consonantes básicas más representativas
-    { char: "ক", name: "Ko", sound: "Sonido: k", example: "Ej: কলম (kolom - bolígrafo)", category: "consonant" },
-    { char: "খ", name: "Kho", sound: "Sonido: k aspirada", example: "Ej: খাবার (khabar - comida)", category: "consonant" },
-    { char: "গ", name: "Go", sound: "Sonido: g suave", example: "Ej: গান (gan - canción)", category: "consonant" },
-    { char: "ঘ", name: "Gho", sound: "Sonido: g aspirada", example: "Ej: ঘর (ghor - casa)", category: "consonant" },
-    { char: "ঙ", name: "Ngo", sound: "Sonido: ng nasal", example: "Ej: রঙ (rong - color)", category: "consonant" },
-    { char: "চ", name: "Cho", sound: "Sonido: ch", example: "Ej: চোখ (chokh - ojo)", category: "consonant" },
-    { char: "ছ", name: "Chho", sound: "Sonido: ch aspirada", example: "Ej: ছবি (chhobi - imagen)", category: "consonant" },
-    { char: "জ", name: "Jo", sound: "Sonido: j / y", example: "Ej: জল (jol - agua)", category: "consonant" },
-    { char: "ঝ", name: "Jho", sound: "Sonido: j aspirada", example: "Ej: ঝড় (jhor - tormenta)", category: "consonant" },
-    { char: "ট", name: "To (Retrofleja)", sound: "Sonido: t (lengua arriba)", example: "Ej: টাকা (taka - moneda)", category: "consonant" },
-    { char: "ঠ", name: "Tho (Ret.)", sound: "Sonido: t aspirada (lengua arriba)", example: "Ej: ঠিক (thik - correcto)", category: "consonant" },
-    { char: "ড", name: "Do (Ret.)", sound: "Sonido: d (lengua arriba)", example: "Ej: ডাব (dab - coco verde)", category: "consonant" },
-    { char: "ঢ", name: "Dho (Ret.)", sound: "Sonido: d aspirada", example: "Ej: ঢাকনা (dhakna - tapa)", category: "consonant" },
-    { char: "ত", name: "To (Dental)", sound: "Sonido: t dental (como español)", example: "Ej: তুমি (tumi - tú)", category: "consonant" },
-    { char: "থ", name: "Tho (Dental)", sound: "Sonido: th aspirada", example: "Ej: থালা (thola - plato)", category: "consonant" },
-    { char: "দ", name: "Do (Dental)", sound: "Sonido: d dental (como español)", example: "Ej: देश (desh - país)", category: "consonant" },
-    { char: "ধ", name: "Dho (Dental)", sound: "Sonido: d aspirada dental", example: "Ej: ধান (dhan - arrozal)", category: "consonant" },
-    { char: "ন", name: "No", sound: "Sonido: n", example: "Ej: নাম (nam - nombre)", category: "consonant" },
-    { char: "প", name: "Po", sound: "Sonido: p", example: "Ej: পাতা (pata - hoja)", category: "consonant" },
-    { char: "ফ", name: "Pho / Fo", sound: "Sonido: ph / f", example: "Ej: ফুল (phul - flor)", category: "consonant" },
-    { char: "ব", name: "Bo", sound: "Sonido: b", example: "Ej: বন্ধু (bondhu - amigo)", category: "consonant" },
-    { char: "ভ", name: "Bho", sound: "Sonido: b aspirada / v", example: "Ej: ভাত (bhaat - arroz)", category: "consonant" },
-    { char: "ম", name: "Mo", sound: "Sonido: m", example: "Ej: মা (ma - madre)", category: "consonant" },
-    { char: "র", name: "Ro", sound: "Sonido: r suave", example: "Ej: রাত (rat - noche)", category: "consonant" },
-    { char: "ল", name: "Lo", sound: "Sonido: l", example: "Ej: লাল (lal - rojo)", category: "consonant" },
-    { char: "শ", name: "Sho", sound: "Sonido: sh inglesa", example: "Ej: শাপলা (shapla - lirio de agua)", category: "consonant" }
-];
-
-const VOCAB_DATA = [
-    // Saludos y Cortesía
-    { category: "saludos", bangla: "আসসালামু আলাইকুম", pronunciation: "Assalamu Alaikum", spanish: "Hola / Saludo de paz" },
-    { category: "saludos", bangla: "নমস্কার", pronunciation: "Nomoshkar", spanish: "Hola (comunidad hindú)" },
-    { category: "saludos", bangla: "শুভ সকাল", pronunciation: "Shuvo shokal", spanish: "Buenos días" },
-    { category: "saludos", bangla: "शुभ রাত্রি", pronunciation: "Shuvo ratri", spanish: "Buenas noches" },
-    { category: "saludos", bangla: "ধন্যবাদ", pronunciation: "Dhonnobad", spanish: "Gracias" },
-    { category: "saludos", bangla: "স্বাগতম", pronunciation: "Shagotom", spanish: "Bienvenido" },
-    { category: "saludos", bangla: "বিদায়", pronunciation: "Biday", spanish: "Adiós" },
-    { category: "saludos", bangla: "কেমন আছেন?", pronunciation: "Kemon achen?", spanish: "¿Cómo está usted?" },
-    { category: "saludos", bangla: "ভালো আছি", pronunciation: "Bhalo achi", spanish: "Estoy bien" },
-
-    // Números
-    { category: "numeros", bangla: "এক", pronunciation: "Ek", spanish: "Uno (1)" },
-    { category: "numeros", bangla: "দুই", pronunciation: "Dui", spanish: "Dos (2)" },
-    { category: "numeros", bangla: "তিন", pronunciation: "Tin", spanish: "Tres (3)" },
-    { category: "numeros", bangla: "চার", pronunciation: "Char", spanish: "Cuatro (4)" },
-    { category: "numeros", bangla: "পাঁচ", pronunciation: "Pach", spanish: "Cinco (5)" },
-    { category: "numeros", bangla: "ছয়", pronunciation: "Chhoy", spanish: "Seis (6)" },
-    { category: "numeros", bangla: "সাত", pronunciation: "Shat", spanish: "Siete (7)" },
-    { category: "numeros", bangla: "আট", pronunciation: "At", spanish: "Ocho (8)" },
-    { category: "numeros", bangla: "নয়", pronunciation: "Noy", spanish: "Nueve (9)" },
-    { category: "numeros", bangla: "দশ", pronunciation: "Dosh", spanish: "Diez (10)" },
-    { category: "numeros", bangla: "একশো", pronunciation: "Eksho", spanish: "Cien (100)" },
-
-    // Zona: Súper (Supermercado)
-    { category: "supermercado", bangla: "সুপারমার্কেট", pronunciation: "Supermarket", spanish: "Supermercado" },
-    { category: "supermercado", bangla: "টলি", pronunciation: "Toli", spanish: "Carrito de compra" },
-    { category: "supermercado", bangla: "রসিদ", pronunciation: "Roshid", spanish: "Recibo / Factura" },
-    { category: "supermercado", bangla: "প্যাকেট", pronunciation: "Paket", spanish: "Paquete / Bolsa" },
-    { category: "supermercado", bangla: "ক্রেডিট কার্ড নেবেন?", pronunciation: "Credit card neben?", spanish: "¿Aceptan tarjeta de crédito?" },
-    { category: "supermercado", bangla: "তেল কোথায় পাবো?", pronunciation: "Tel kothay pabo?", spanish: "¿Dónde puedo encontrar aceite?" },
-    { category: "supermercado", bangla: "দুধের দাম কত?", pronunciation: "Dudher dam koto?", spanish: "¿Cuál es el precio de la leche?" },
-    { category: "supermercado", bangla: "সবচেয়ে ভালো চাল", pronunciation: "Shobcheye bhalo chal", spanish: "El arroz de mejor calidad" },
-    { category: "supermercado", bangla: "পানি / জল", pronunciation: "Pani / Jol", spanish: "Agua" },
-
-    // Zona: Bazar (Mercado tradicional)
-    { category: "bazar", bangla: "বাজার", pronunciation: "Bazar", spanish: "Mercado / Bazar" },
-    { category: "bazar", bangla: "তাজা মাছ", pronunciation: "Taja maachh", spanish: "Pescado fresco" },
-    { category: "bazar", bangla: "দাম বেশি", pronunciation: "Dam beshi", spanish: "Es muy caro" },
-    { category: "bazar", bangla: "কিছু কম রাখুন", pronunciation: "Kichhu kom rakhun", spanish: "Rebájame un poco (regateo)" },
-    { category: "bazar", bangla: "এক কেজি দিন", pronunciation: "Ek keji din", spanish: "Déme un kilo" },
-    { category: "bazar", bangla: "শাকসবজি", pronunciation: "Shak-shobji", spanish: "Verduras / Hortalizas" },
-    { category: "bazar", bangla: "খাঁটি মধু", pronunciation: "Khati modhu", spanish: "Miel pura" },
-
-    // Zona: En la Calle
-    { category: "calle", bangla: "রাস্তা", pronunciation: "Rasta", spanish: "Calle / Camino" },
-    { category: "calle", bangla: "পুলিশ স্টেশন কোথায়?", pronunciation: "Police station kothay?", spanish: "¿Dónde está la comisaría?" },
-    { category: "calle", bangla: "ডানে যান", pronunciation: "Dane jan", spanish: "Vaya a la derecha" },
-    { category: "calle", bangla: "বামে যান", pronunciation: "Bame jan", spanish: "Vaya a la izquierda" },
-    { category: "calle", bangla: "সোজা যান", pronunciation: "Shoja jan", spanish: "Vaya recto" },
-    { category: "calle", bangla: "আমি হারিয়ে গেছি", pronunciation: "Ami hariye gechi", spanish: "Me he perdido" },
-    { category: "calle", bangla: "সাহায্য করুন!", pronunciation: "Sahajjo korun!", spanish: "¡Ayúdeme!" },
-
-    // Zona: Taxi / Rickshaw (Transporte)
-    { category: "transporte", bangla: "ট্যাক্সি / রিকশা", pronunciation: "Taxi / Riksha", spanish: "Taxi / Rickshaw" },
-    { category: "transporte", bangla: "থামুন", pronunciation: "Thamun", spanish: "Deténgase / Pare" },
-    { category: "transporte", bangla: "এখানে নামবো", pronunciation: "Ekhane nambo", spanish: "Me bajo aquí" },
-    { category: "transporte", bangla: "তাড়াতাড়ি চলুন", pronunciation: "Taratari cholun", spanish: "Vaya rápido, por favor" },
-    { category: "transporte", bangla: "আস্তে চলুন", pronunciation: "Ashte cholun", spanish: "Vaya despacio" },
-    { category: "transporte", bangla: "মিটার অন করুন", pronunciation: "Meter on korun", spanish: "Encienda el taxímetro" },
-    { category: "transporte", bangla: "সোনারগাঁও হোটেল চলো", pronunciation: "Sonargaon Hotel cholo", spanish: "Vamos al Hotel Sonargaon" },
-    { category: "transporte", bangla: "বাকি টাকা রাখুন", pronunciation: "Baki taka rakhun", spanish: "Quédese con el cambio" },
-
-    // NUEVA Zona: En el Restaurante
-    { category: "restaurante", bangla: "মেনু কার্ড দিন", pronunciation: "Menu card din", spanish: "Déme el menú" },
-    { category: "restaurante", bangla: "খাবার", pronunciation: "Khabar", spanish: "Comida" },
-    { category: "restaurante", bangla: "ভাত", pronunciation: "Bhaat", spanish: "Arroz" },
-    { category: "restaurante", bangla: "মসলাদার", pronunciation: "Moshladar", spanish: "Picante / Condimentado" },
-    { category: "restaurante", bangla: "ঝাল ছাড়া", pronunciation: "Jhal chhara", spanish: "Sin picante" },
-    { category: "restaurante", bangla: "বিল দিন", pronunciation: "Bill din", spanish: "La cuenta, por favor" },
-    { category: "restaurante", bangla: "মাছ ভাজি", pronunciation: "Maachh bhaji", spanish: "Pescado frito" },
-    { category: "restaurante", bangla: "গরম চা", pronunciation: "Gorom cha", spanish: "Té caliente" },
-    { category: "restaurante", bangla: "আমি নিরামিষাশী", pronunciation: "Ami niramishashi", spanish: "Soy vegetariano" },
-
-    // NUEVA Zona: En el Hotel
-    { category: "hotel", bangla: "হোটেল", pronunciation: "Hotel", spanish: "Hotel" },
-    { category: "hotel", bangla: "রুম বুকিং", pronunciation: "Room booking", spanish: "Reserva de habitación" },
-    { category: "hotel", bangla: "চাবি", pronunciation: "Chabi", spanish: "Llave" },
-    { category: "hotel", bangla: "এসি কাজ করছে না", pronunciation: "AC kaj korche na", spanish: "El aire acondicionado no funciona" },
-    { category: "hotel", bangla: "গরম पानी আছে?", pronunciation: "Gorom pani ache?", spanish: "¿Hay agua caliente?" },
-    { category: "hotel", bangla: "ওয়াইফাই পাসওয়ার্ড কী?", pronunciation: "Wifi password ki?", spanish: "¿Contraseña del wifi?" },
-    { category: "hotel", bangla: "চেক আউট কখন?", pronunciation: "Check out kokhon?", spanish: "¿Cuándo es el check-out?" },
-
-    // NUEVA Zona: En el Aeropuerto
-    { category: "aeropuerto", bangla: "পাসপোর্ট", pronunciation: "Passport", spanish: "Pasaporte" },
-    { category: "aeropuerto", bangla: "ভিসা", pronunciation: "Visa", spanish: "Visado" },
-    { category: "aeropuerto", bangla: "লাগেজ / মালপত্র", pronunciation: "Lagej / Malpotro", spanish: "Equipaje / Maletas" },
-    { category: "aeropuerto", bangla: "বোর্ডিং পাস", pronunciation: "Boarding pass", spanish: "Tarjeta de embarque" },
-    { category: "aeropuerto", bangla: "উড়োজাহাজ / বিমান", pronunciation: "Urojahaj / Biman", spanish: "Avión" },
-    { category: "aeropuerto", bangla: "নিরাপত্তা তল্লাশি", pronunciation: "Nirapotta tollashi", spanish: "Control de seguridad" },
-
-    // NUEVA Zona: Emergencias y Salud
-    { category: "urgencias", bangla: "সাহায্য!", pronunciation: "Sahajjo!", spanish: "¡Ayuda! / ¡Socorro!" },
-    { category: "urgencias", bangla: "ডাক্তার", pronunciation: "Daktar", spanish: "Médico / Doctor" },
-    { category: "urgencias", bangla: "হাসপাতাল", pronunciation: "Hashpatal", spanish: "Hospital" },
-    { category: "urgencias", bangla: "ব্যথা", pronunciation: "Betha", spanish: "Dolor" },
-    { category: "urgencias", bangla: "আমার ওষুধ দরকার", pronunciation: "Amar oushodh dorkar", spanish: "Necesito medicina" },
-    { category: "urgencias", bangla: "অ্যাম্বুলেন্স ডাকুন!", pronunciation: "Ambulance dakun!", spanish: "¡Llamen a una ambulancia!" },
-    { category: "urgencias", bangla: "আমি অসুস্থ", pronunciation: "Ami oshustho", spanish: "Estoy enfermo" }
-];
+let VOCAB_DATA = [];
 
 let CONVERSATIONS_DATA = [];
 
-const TRIVIA_DATA = [
-    {
-        q: "¿Sabías por qué el 21 de febrero es el Día Internacional de la Lengua Materna?",
-        a: "En este día del año 1952, estudiantes de la Universidad de Dhaka se manifestaron y dieron sus vidas para exigir que el Bangla fuera reconocido como idioma oficial. Por este heroísmo único, la UNESCO declaró el 21 de febrero como el Día Internacional de la Lengua Materna."
-    },
-    {
-        q: "¿Qué flor es el símbolo nacional de Bangladesh?",
-        a: "La flor nacional es el Shapla (Lirio de agua blanco, শাপলা). Crece de forma silvestre en los abundantes canales, ríos y arrozales que cubren la geografía del país."
-    },
-    {
-        q: "¿Cuál es el animal nacional de Bangladesh y dónde habita?",
-        a: "Es el majestuoso Tigre de Bengala Real (Royal Bengal Tiger). Habita en los Sundarbans (Sunderbáns), el bosque de manglares ininterrumpido más grande del planeta, compartido con la India."
-    },
-    {
-        q: "¿Qué fruta es considerada la fruta nacional de Bangladesh?",
-        a: "Es el Jackfruit o Yaca (Kathal, কাঁঠাল). Es una fruta gigante, muy nutritiva, dulce y de textura fibrosa que se cultiva abundantemente en los climas tropicales del país."
-    },
-    {
-        q: "¿Qué importancia tienen los ríos en Bangladesh?",
-        a: "Bangladesh es conocida como la 'Tierra de los Ríos'. Cuenta con más de 700 ríos que fluyen por todo su territorio (como el Padma, el Meghna y el Jamuna), moldeando su cultura, gastronomía e increíbles llanuras aluviales fértiles."
-    }
-];
+let TRIVIA_DATA = [];
 
 
 /* --------------------------------------------------------------------------
@@ -218,6 +56,8 @@ function switchTab(tabId) {
     // Detener cualquier reproducción automática del simulador al cambiar de pestaña
     stopAutoplay();
     clearQuizAutoplay();
+    document.body.classList.remove('book-mode-active');
+    document.body.classList.remove('quiz-mode-active');
 
     // Actualizar secciones de contenido
     document.querySelectorAll('.tab-content').forEach(section => {
@@ -1913,18 +1753,26 @@ function playBengaliAudio(text, event, onEndedCallback) {
         currentAudio.src = "";
     }
     
-    // URL oficial de Google Translate TTS (usando client=tw-ob para acceso libre y gratuito sin tokens)
-    const url = "https://translate.google.com/translate_tts?ie=UTF-8&tl=bn&client=tw-ob&q=" + encodeURIComponent(text);
+    // Buscar el archivo local en el mapa de audios
+    const filename = AUDIO_MAP[text];
+    
+    if (!filename) {
+        console.warn(`No se encontró audio local para: "${text}". Ejecutando fallback.`);
+        if (onEndedCallback) setTimeout(onEndedCallback, 1500);
+        return;
+    }
+    
+    const url = `./audios/${filename}`;
     
     currentAudio = new Audio(url);
     if (onEndedCallback) {
         currentAudio.addEventListener('ended', onEndedCallback);
     }
     currentAudio.play().catch(err => {
-        console.warn("No se pudo reproducir el audio de Google Translate TTS (verifique su conexión a internet):", err);
+        console.warn(`No se pudo reproducir el audio local (${url}):`, err);
         // Fallback defensivo para que el autoplay no se quede bloqueado si falla el audio
         if (onEndedCallback) {
-            setTimeout(onEndedCallback, 1500);
+            setTimeout(onEndedCallback, 1500); // Simular duración mínima de la pista de audio
         }
     });
 }
@@ -1948,109 +1796,7 @@ function toggleVocabCard(cardEl, banglaText, event) {
    7.7 MÓDULO: CAMINO DE APRENDIZAJE, CUESTIONARIOS Y GIMNASIOS (Premium)
    -------------------------------------------------------------------------- */
 
-const NUMEROS_MAP = [
-    { value: 0, bangla: "০", phonetic: "shunno" },
-    { value: 1, bangla: "১", phonetic: "ek" },
-    { value: 2, bangla: "২", phonetic: "dui" },
-    { value: 3, bangla: "৩", phonetic: "tin" },
-    { value: 4, bangla: "৪", phonetic: "char" },
-    { value: 5, bangla: "৫", phonetic: "paach" },
-    { value: 6, bangla: "৬", phonetic: "chhoy" },
-    { value: 7, bangla: "৭", phonetic: "shat" },
-    { value: 8, bangla: "৮", phonetic: "at" },
-    { value: 9, bangla: "৯", phonetic: "noy" },
-    { value: 10, bangla: "১০", phonetic: "dosh" },
-    { value: 11, bangla: "১১", phonetic: "egaro" },
-    { value: 12, bangla: "১২", phonetic: "baro" },
-    { value: 13, bangla: "১৩", phonetic: "tero" },
-    { value: 14, bangla: "১৪", phonetic: "choudo" },
-    { value: 15, bangla: "১৫", phonetic: "ponero" },
-    { value: 16, bangla: "১৬", phonetic: "sholo" },
-    { value: 17, bangla: "১৭", phonetic: "shotoro" },
-    { value: 18, bangla: "১৮", phonetic: "atharo" },
-    { value: 19, bangla: "১৯", phonetic: "unish" },
-    { value: 20, bangla: "২০", phonetic: "bish" },
-    { value: 21, bangla: "২১", phonetic: "ekush" },
-    { value: 22, bangla: "২২", phonetic: "baish" },
-    { value: 23, bangla: "২৩", phonetic: "teish" },
-    { value: 24, bangla: "২৪", phonetic: "chobbish" },
-    { value: 25, bangla: "২৫", phonetic: "pochish" },
-    { value: 26, bangla: "২৬", phonetic: "chhabbish" },
-    { value: 27, bangla: "২৭", phonetic: "shatash" },
-    { value: 28, bangla: "২৮", phonetic: "atash" },
-    { value: 29, bangla: "২৯", phonetic: "unotirish" },
-    { value: 30, bangla: "৩০", phonetic: "tirish" },
-    { value: 31, bangla: "৩১", phonetic: "ektirish" },
-    { value: 32, bangla: "৩২", phonetic: "botirish" },
-    { value: 33, bangla: "৩৩", phonetic: "tetirish" },
-    { value: 34, bangla: "৩৪", phonetic: "choutirish" },
-    { value: 35, bangla: "৩৫", phonetic: "poytirish" },
-    { value: 36, bangla: "৩৬", phonetic: "chhotirish" },
-    { value: 37, bangla: "৩৭", phonetic: "shat-tirish" },
-    { value: 38, bangla: "৩৮", phonetic: "attirish" },
-    { value: 39, bangla: "৩৯", phonetic: "unochollish" },
-    { value: 40, bangla: "৪০", phonetic: "chollish" },
-    { value: 41, bangla: "৪১", phonetic: "ekchollish" },
-    { value: 42, bangla: "৪২", phonetic: "biahchollish" },
-    { value: 43, bangla: "৪৩", phonetic: "tetchollish" },
-    { value: 44, bangla: "৪৪", phonetic: "chouchollish" },
-    { value: 45, bangla: "৪৫", phonetic: "poychollish" },
-    { value: 46, bangla: "৪৬", phonetic: "chhochollish" },
-    { value: 47, bangla: "৪৭", phonetic: "shatchollish" },
-    { value: 48, bangla: "৪৮", phonetic: "atchollish" },
-    { value: 49, bangla: "৪৯", phonetic: "unoponchash" },
-    { value: 50, bangla: "৫০", phonetic: "ponchash" },
-    { value: 51, bangla: "৫১", phonetic: "ekanno" },
-    { value: 52, bangla: "৫২", phonetic: "bahanno" },
-    { value: 53, bangla: "৫৩", phonetic: "tippanno" },
-    { value: 54, bangla: "৫৪", phonetic: "chouanno" },
-    { value: 55, bangla: "৫৫", phonetic: "ponchanno" },
-    { value: 56, bangla: "৫৬", phonetic: "chhappanno" },
-    { value: 57, bangla: "৫৭", phonetic: "shatanno" },
-    { value: 58, bangla: "৫৮", phonetic: "atanno" },
-    { value: 59, bangla: "৫৯", phonetic: "unoshait" },
-    { value: 60, bangla: "৬০", phonetic: "shait" },
-    { value: 61, bangla: "৬১", phonetic: "ekshotti" },
-    { value: 62, bangla: "৬২", phonetic: "bashotti" },
-    { value: 63, bangla: "৬৩", phonetic: "teshotti" },
-    { value: 64, bangla: "৬৪", phonetic: "choushotti" },
-    { value: 65, bangla: "৬৫", phonetic: "poyshotti" },
-    { value: 66, bangla: "৬৬", phonetic: "chheshotti" },
-    { value: 67, bangla: "৬৭", phonetic: "shatshotti" },
-    { value: 68, bangla: "৬৮", phonetic: "atshotti" },
-    { value: 69, bangla: "৬৯", phonetic: "unoshottor" },
-    { value: 70, bangla: "৭০", phonetic: "shottor" },
-    { value: 71, bangla: "৭১", phonetic: "ekattor" },
-    { value: 72, bangla: "৭২", phonetic: "bahattor" },
-    { value: 73, bangla: "৭৩", phonetic: "tiattor" },
-    { value: 74, bangla: "৭৪", phonetic: "chouattor" },
-    { value: 75, bangla: "৭৫", phonetic: "pochattor" },
-    { value: 76, bangla: "৭৬", phonetic: "chhiattor" },
-    { value: 77, bangla: "৭৭", phonetic: "shatattor" },
-    { value: 78, bangla: "৭৮", phonetic: "atattor" },
-    { value: 79, bangla: "৭৯", phonetic: "unonash-shi" },
-    { value: 80, bangla: "৮০", phonetic: "ashi" },
-    { value: 81, bangla: "৮১", phonetic: "ekashi" },
-    { value: 82, bangla: "৮২", phonetic: "birashi" },
-    { value: 83, bangla: "৮৩", phonetic: "tiashi" },
-    { value: 84, bangla: "৮৪", phonetic: "chourashi" },
-    { value: 85, bangla: "৮৫", phonetic: "pochashi" },
-    { value: 86, bangla: "৮৬", phonetic: "chhiashi" },
-    { value: 87, bangla: "৮৭", phonetic: "shatashi" },
-    { value: 88, bangla: "৮৮", phonetic: "atashi" },
-    { value: 89, bangla: "৮৯", phonetic: "unonobboi" },
-    { value: 90, bangla: "৯০", phonetic: "nobboi" },
-    { value: 91, bangla: "৯১", phonetic: "ekanobboi" },
-    { value: 92, bangla: "৯২", phonetic: "biranobboi" },
-    { value: 93, bangla: "৯৩", phonetic: "tiranobboi" },
-    { value: 94, bangla: "৯৪", phonetic: "chouranobboi" },
-    { value: 95, bangla: "৯৫", phonetic: "pochanobboi" },
-    { value: 96, bangla: "৯৬", phonetic: "chheanobboi" },
-    { value: 97, bangla: "৯৭", phonetic: "shatanobboi" },
-    { value: 98, bangla: "৯৮", phonetic: "atanobboi" },
-    { value: 99, bangla: "৯৯", phonetic: "niranobboi" },
-    { value: 100, bangla: "১০০", phonetic: "eksho" }
-];
+let NUMEROS_MAP = [];
 
 let LECCIONES_DATA = [];
 
@@ -2065,43 +1811,7 @@ let userProgress = {
 };
 
 // Configuración de los 24 niveles del juego numérico
-const NUM_GAME_LEVELS = [
-    // Bloque 1: El Bazar de Dhaka (Cifras 1-10)
-    { id: 1, block: 1, blockName: "Bloque 1: El Bazar de Dhaka (Cifras 1-10)", name: "Primer Regateo", range: "1-5", mode: "opciones", target: 3, ttsRequired: false },
-    { id: 2, block: 1, blockName: "Bloque 1: El Bazar de Dhaka (Cifras 1-10)", name: "Los Números del Té", range: "1-10", mode: "opciones", target: 4, ttsRequired: false },
-    { id: 3, block: 1, blockName: "Bloque 1: El Bazar de Dhaka (Cifras 1-10)", name: "Oído en el Bazar", range: "1-10", mode: "opciones", target: 4, ttsRequired: true },
-    { id: 4, block: 1, blockName: "Bloque 1: El Bazar de Dhaka (Cifras 1-10)", name: "Cajero Veloz", range: "1-10", mode: "escritura", target: 3, ttsRequired: false },
-    
-    // Bloque 2: Logística en la Calle (Cifras 1-20)
-    { id: 5, block: 2, blockName: "Bloque 2: Logística en la Calle (Cifras 1-20)", name: "Tarifa de Rickshaw", range: "1-15", mode: "opciones", target: 4, ttsRequired: false },
-    { id: 6, block: 2, blockName: "Bloque 2: Logística en la Calle (Cifras 1-20)", name: "El Regateo del CNG", range: "1-20", mode: "opciones", target: 5, ttsRequired: false },
-    { id: 7, block: 2, blockName: "Bloque 2: Logística en la Calle (Cifras 1-20)", name: "Oído Callejero", range: "1-20", mode: "opciones", target: 4, ttsRequired: true },
-    { id: 8, block: 2, blockName: "Bloque 2: Logística en la Calle (Cifras 1-20)", name: "Dirección Rápida", range: "1-20", mode: "escritura", target: 4, ttsRequired: false },
-    
-    // Bloque 3: Alimentos y Comer Fuera (Cifras 1-50)
-    { id: 9, block: 3, blockName: "Bloque 3: Alimentos y Comer Fuera (Cifras 1-50)", name: "El Puesto de Fuchka", range: "10-30", mode: "opciones", target: 5, ttsRequired: false },
-    { id: 10, block: 3, blockName: "Bloque 3: Alimentos y Comer Fuera (Cifras 1-50)", name: "Propina Justa", range: "1-50", mode: "opciones", target: 5, ttsRequired: false },
-    { id: 11, block: 3, blockName: "Bloque 3: Alimentos y Comer Fuera (Cifras 1-50)", name: "Camarero Hablador", range: "1-50", mode: "opciones", target: 5, ttsRequired: true },
-    { id: 12, block: 3, blockName: "Bloque 3: Alimentos y Comer Fuera (Cifras 1-50)", name: "Caja del Restaurante", range: "1-50", mode: "escritura", target: 4, ttsRequired: false },
-    
-    // Bloque 4: Alquileres y Grandes Gastos (Cifras 1-100)
-    { id: 13, block: 4, blockName: "Bloque 4: Alquileres y Grandes Gastos (Cifras 1-100)", name: "Pago del Staff", range: "50-100", mode: "opciones", target: 5, ttsRequired: false },
-    { id: 14, block: 4, blockName: "Bloque 4: Alquileres y Grandes Gastos (Cifras 1-100)", name: "Cambio de Moneda", range: "1-100", mode: "opciones", target: 5, ttsRequired: false },
-    { id: 15, block: 4, blockName: "Bloque 4: Alquileres y Grandes Gastos (Cifras 1-100)", name: "Dictado de Precios", range: "1-100", mode: "opciones", target: 5, ttsRequired: true },
-    { id: 16, block: 4, blockName: "Bloque 4: Alquileres y Grandes Gastos (Cifras 1-100)", name: "Factura de Luz", range: "1-100", mode: "escritura", target: 5, ttsRequired: false },
-    
-    // Bloque 5: Comercio de Bangladesh (Grandes Cifras, Lakh & Crore)
-    { id: 17, block: 5, blockName: "Bloque 5: Comercio de Bangladesh (Lakh & Crore)", name: "El Gran Hajar (Miles)", range: "1,000-10,000", mode: "opciones", target: 5, ttsRequired: false },
-    { id: 18, block: 5, blockName: "Bloque 5: Comercio de Bangladesh (Lakh & Crore)", name: "Introducción al Lakh", range: "10,000-1,00,000", mode: "opciones", target: 5, ttsRequired: false },
-    { id: 19, block: 5, blockName: "Bloque 5: Comercio de Bangladesh (Lakh & Crore)", name: "Compras de Lujo", range: "50,000-1,00,000", mode: "opciones", target: 5, ttsRequired: true },
-    { id: 20, block: 5, blockName: "Bloque 5: Comercio de Bangladesh (Lakh & Crore)", name: "Grandes Transacciones", range: "10,000-1,00,000", mode: "escritura", target: 5, ttsRequired: false },
-    
-    // Bloque 6: Desafíos Extremos (Dhaka Legend)
-    { id: 21, block: 6, blockName: "Bloque 6: Desafíos Extremos (Dhaka Legend)", name: "Desafío de Velocidad", range: "1-100", mode: "opciones", target: 7, ttsRequired: false },
-    { id: 22, block: 6, blockName: "Bloque 6: Desafíos Extremos (Dhaka Legend)", name: "Maestro de Escritura", range: "1-1,000", mode: "escritura", target: 6, ttsRequired: false },
-    { id: 23, block: 6, blockName: "Bloque 6: Desafíos Extremos (Dhaka Legend)", name: "Dictado Avanzado", range: "1,000-1,00,000", mode: "opciones", target: 6, ttsRequired: true },
-    { id: 24, block: 6, blockName: "Bloque 6: Desafíos Extremos (Dhaka Legend)", name: "Leyenda de Dhaka", range: "1-10,00,000", mode: "escritura", target: 7, ttsRequired: false }
-];
+let NUM_GAME_LEVELS = [];
 
 let activeGymLevelConfig = null;
 
@@ -2186,6 +1896,11 @@ function saveProgress() {
     
     if (streakEl) streakEl.textContent = `${userProgress.currentStreak} días`;
     if (xpEl) xpEl.textContent = `${userProgress.scorePoints} XP`;
+    
+    // Re-renderizar gramática por si se desbloquearon nuevas unidades
+    if (typeof renderGrammarIndex === 'function') {
+        renderGrammarIndex();
+    }
     
     if (badgesEl) {
         if (userProgress.badges.length === 0) {
@@ -2353,6 +2068,8 @@ function triggerConfetti() {
 
 function showAprendizajeHub() {
     clearQuizAutoplay();
+    document.body.classList.remove('book-mode-active');
+    document.body.classList.remove('quiz-mode-active');
     document.querySelectorAll(".aprendizaje-screen").forEach(screen => screen.classList.add("hidden"));
     const hubScreen = document.getElementById("aprendizaje-hub-screen");
     if (hubScreen) hubScreen.classList.remove("hidden");
@@ -2653,6 +2370,7 @@ function startQuizFromBook(lessonId) {
 function openUnitAsBook(unitId) {
     clearQuizAutoplay();
     lastActiveBookSectionId = null;
+    document.body.classList.add('book-mode-active');
     
     // Ocultar todas las pantallas de aprendizaje
     document.querySelectorAll(".aprendizaje-screen").forEach(screen => screen.classList.add("hidden"));
@@ -3334,16 +3052,18 @@ function startLessonQuiz() {
 
 function renderQuizQuestion() {
     clearQuizAutoplay();
+    document.body.classList.add("quiz-mode-active");
     const questionContainer = document.getElementById("aprendizaje-quiz-options-container");
     questionContainer.innerHTML = "";
     
-    const explanationBox = document.getElementById("quiz-explanation-box");
-    explanationBox.classList.add("hidden");
-    
-    const actionContainer = document.getElementById("quiz-action-container");
-    if (actionContainer) {
-        actionContainer.innerHTML = "";
-        actionContainer.classList.add("hidden");
+    // Ocultar modal de explicación
+    const quizModal = document.getElementById("quiz-explanation-modal");
+    if (quizModal) {
+        quizModal.classList.add("hidden");
+    }
+    const modalActionContainer = document.getElementById("quiz-action-container-modal");
+    if (modalActionContainer) {
+        modalActionContainer.innerHTML = "";
     }
     
     let currentQuestion = null;
@@ -3414,28 +3134,48 @@ function handleQuizOptionClick(selectedIndex, clickedBtn) {
     // Desactivar todos los botones para evitar clicks repetidos
     optionButtons.forEach(btn => btn.disabled = true);
     
-    const explanationBox = document.getElementById("quiz-explanation-box");
-    const explanationText = document.getElementById("quiz-explanation-text");
+    // Obtener elementos del modal
+    const quizModal = document.getElementById("quiz-explanation-modal");
+    const explanationTextModal = document.getElementById("quiz-explanation-text-modal");
+    const modalStatusBadge = document.getElementById("quiz-modal-status-badge");
+    const modalStatusIcon = document.getElementById("quiz-modal-status-icon");
+    const modalStatusText = document.getElementById("quiz-modal-status-text");
+    const modalActionContainer = document.getElementById("quiz-action-container-modal");
     
-    explanationText.textContent = currentQuestion.explicacion;
-    explanationBox.classList.remove("hidden");
+    if (explanationTextModal) {
+        explanationTextModal.textContent = currentQuestion.explicacion;
+    }
     
-    if (selectedIndex === correctIndex) {
+    const isCorrectAnswer = (selectedIndex === correctIndex);
+    
+    if (isCorrectAnswer) {
         clickedBtn.classList.add("correct");
         quizAnswersCorrect++;
         userProgress.correctAnswers++;
         playSynthSound('success');
+        
+        if (modalStatusBadge) {
+            modalStatusBadge.className = "modal-status-badge correct";
+            if (modalStatusIcon) modalStatusIcon.textContent = "✓";
+            if (modalStatusText) modalStatusText.textContent = "¡Respuesta Correcta!";
+        }
     } else {
         clickedBtn.classList.add("incorrect");
         // Marcar la correcta en verde
         optionButtons[correctIndex].classList.add("correct");
         playSynthSound('fail');
+        
+        if (modalStatusBadge) {
+            modalStatusBadge.className = "modal-status-badge incorrect";
+            if (modalStatusIcon) modalStatusIcon.textContent = "❌";
+            if (modalStatusText) modalStatusText.textContent = "Respuesta Incorrecta";
+        }
     }
     
     // Crear el único botón de navegación (Siguiente o Ver Resultados)
     const nextBtn = document.createElement("button");
     nextBtn.className = "btn btn-primary btn-autoplay";
-    nextBtn.style.marginTop = "1.25rem";
+    nextBtn.style.marginTop = "1rem";
     nextBtn.style.width = "100%";
     
     const totalSteps = (isMilestoneExamActive || isGlobalExamActive) ? examQuestions.length : currentQuizLesson.cuestionario.length;
@@ -3454,11 +3194,13 @@ function handleQuizOptionClick(selectedIndex, clickedBtn) {
         };
     }
     
-    const actionContainer = document.getElementById("quiz-action-container");
-    if (actionContainer) {
-        actionContainer.innerHTML = "";
-        actionContainer.appendChild(nextBtn);
-        actionContainer.classList.remove("hidden");
+    if (modalActionContainer) {
+        modalActionContainer.innerHTML = "";
+        modalActionContainer.appendChild(nextBtn);
+    }
+    
+    if (quizModal) {
+        quizModal.classList.remove("hidden");
     }
 
     // Ejecutar el temporizador de autoplay para que se autocliquee en 4 segundos con animación visual
@@ -4017,7 +3759,7 @@ function showNumLevelSuccess(level) {
         levelNameEl.textContent = `Nivel ${level.id}: ${level.name}`;
     }
     
-    triggerConfetti();
+    triggerGymConfetti();
 }
 
 function closeNumLevelSuccess() {
@@ -4026,7 +3768,7 @@ function closeNumLevelSuccess() {
     renderGymLevels();
 }
 
-function triggerConfetti() {
+function triggerGymConfetti() {
     const container = document.body;
     const colors = ["#006A4E", "#F42A41", "#FFD700", "#3498db", "#9b59b6", "#e74c3c"];
     for (let i = 0; i < 50; i++) {
@@ -4355,128 +4097,7 @@ function checkLetterGymAnswer(selectedOpt, btn) {
    FICHAS DE CONSULTA RÁPIDA & BOTÓN FLOTANTE GLOBAL
    ========================================================================== */
 
-const FICHAS_DATA = [
-    {
-        id: "pronombres",
-        titulo: "Pronombres y Cortesía",
-        icono: "👤",
-        descripcion: "Los niveles de formalidad y la correspondencia de personas en el bengalí de supervivencia.",
-        filas: [
-            { id: "pronombres_0", bangla: "আমি", fonetica: "ami", espanol: "Yo" },
-            { id: "pronombres_1", bangla: "আমার", fonetica: "amar", espanol: "Mi / Mío" },
-            { id: "pronombres_2", bangla: "তুমি", fonetica: "tumi", espanol: "Tú (Informal)" },
-            { id: "pronombres_3", bangla: "তোমার", fonetica: "tomar", espanol: "Tu / Tuyo (Informal)" },
-            { id: "pronombres_4", bangla: "আপনি", fonetica: "apni", espanol: "Usted (Formal / Conductor)" },
-            { id: "pronombres_5", bangla: "আপনার", fonetica: "apnar", espanol: "Su / Suyo (Formal)" },
-            { id: "pronombres_6", bangla: "সে", fonetica: "she", espanol: "Él / Ella (Informal)" },
-            { id: "pronombres_7", bangla: "তাঁর", fonetica: "tar", espanol: "Su / De él / De ella (Informal)" },
-            { id: "pronombres_8", bangla: "তিনি", fonetica: "tini", espanol: "Él / Ella (Formal)" },
-            { id: "pronombres_9", bangla: "তার", fonetica: "tar", espanol: "Su / De él / De ella (Formal)" },
-            { id: "pronombres_10", bangla: "আমরা", fonetica: "amra", espanol: "Nosotros" },
-            { id: "pronombres_11", bangla: "আপনারা", fonetica: "apnara", espanol: "Ustedes" }
-        ]
-    },
-    {
-        id: "interrogativos",
-        titulo: "Partículas Interrogativas",
-        icono: "❓",
-        descripcion: "Las 6 Preguntas de Oro fundamentales para formular interrogaciones en cualquier situación.",
-        filas: [
-            { id: "interrogativos_0", bangla: "কি?", fonetica: "ki?", espanol: "¿Qué?" },
-            { id: "interrogativos_1", bangla: "কে?", fonetica: "ke?", espanol: "¿Quién?" },
-            { id: "interrogativos_2", bangla: "কোথায়?", fonetica: "kothay?", espanol: "¿Dónde?" },
-            { id: "interrogativos_3", bangla: "কেন?", fonetica: "keno?", espanol: "¿Por qué?" },
-            { id: "interrogativos_4", bangla: "কখন?", fonetica: "kokhon?", espanol: "¿Cuándo?" },
-            { id: "interrogativos_5", bangla: "কিভাবে?", fonetica: "kibhabe?", espanol: "¿Cómo?" }
-        ]
-    },
-    {
-        id: "verbos",
-        titulo: "Verbos de Supervivencia",
-        icono: "🏃",
-        descripcion: "Verbos indispensables para formular necesidades y peticiones básicas en Dhaka.",
-        filas: [
-            { id: "verbos_0", bangla: "লাগবে", fonetica: "lagbe", espanol: "Se necesita / Hace falta" },
-            { id: "verbos_1", bangla: "লাগবে না", fonetica: "lagbe na", espanol: "No se necesita / No hace falta" },
-            { id: "verbos_2", bangla: "চাই", fonetica: "chai", espanol: "Quiero / Deseo" },
-            { id: "verbos_3", bangla: "থাকা", fonetica: "thaka", espanol: "Estar / Haber / Permanecer" },
-            { id: "verbos_4", bangla: "যাওয়া", fonetica: "jawa", espanol: "Ir" },
-            { id: "verbos_5", bangla: "খাওয়া", fonetica: "khawa", espanol: "Comer / Beber" }
-        ]
-    },
-    {
-        id: "chofer",
-        titulo: "Comandos de Tránsito",
-        icono: "🚗",
-        descripcion: "Indicaciones rápidas y claras para guiar a conductores de Rickshaw o CNG.",
-        filas: [
-            { id: "chofer_0", bangla: "এখানে থামেন", fonetica: "ekhane thamen", espanol: "Pare aquí" },
-            { id: "chofer_1", bangla: "সোজা যান", fonetica: "shoja jan", espanol: "Vaya recto" },
-            { id: "chofer_2", bangla: "বামে যান", fonetica: "bame jan", espanol: "Vaya a la izquierda" },
-            { id: "chofer_3", bangla: "ডানে যান", fonetica: "dane jan", espanol: "Vaya a la derecha" },
-            { id: "chofer_4", bangla: "একটুখানি থামেন", fonetica: "ektukhani thamen", espanol: "Pare un momentito" }
-        ]
-    },
-    {
-        id: "numeros",
-        titulo: "Números y Comercio",
-        icono: "💵",
-        descripcion: "Vocabulario clave para preguntar precios, regatear y manejar dinero.",
-        filas: [
-            { id: "numeros_0", bangla: "কত?", fonetica: "koto?", espanol: "¿Cuánto?" },
-            { id: "numeros_1", bangla: "দাম কত?", fonetica: "dam koto?", espanol: "¿Cuánto cuesta?" },
-            { id: "numeros_2", bangla: "এক হাজার", fonetica: "ek hajar", espanol: "Mil (1.000)" },
-            { id: "numeros_3", bangla: "এক লাখ", fonetica: "ek lakh", espanol: "Cien mil (100.000)" },
-            { id: "numeros_4", bangla: "এক কোটি", fonetica: "ek kroti", espanol: "Diez millones (10.000.000)" }
-        ]
-    },
-    {
-        id: "alimentos",
-        titulo: "Alimentos Básicos",
-        icono: "🍱",
-        descripcion: "Alimentos, platos y bebidas comunes para sobrevivir en los restaurantes y bazares.",
-        filas: [
-            { id: "alimentos_0", bangla: "পানি", fonetica: "pani", espanol: "Agua" },
-            { id: "alimentos_1", bangla: "ভাত", fonetica: "bhat", espanol: "Arroz" },
-            { id: "alimentos_2", bangla: "মুরগি", fonetica: "murgi", espanol: "Pollo" },
-            { id: "alimentos_3", bangla: "রুটি", fonetica: "ruti", espanol: "Pan" },
-            { id: "alimentos_4", bangla: "চা", fonetica: "cha", espanol: "Té" },
-            { id: "alimentos_5", bangla: "দুধ", fonetica: "dudh", espanol: "Leche" },
-            { id: "alimentos_6", bangla: "মাছ", fonetica: "mach", espanol: "Pescado" },
-            { id: "alimentos_7", bangla: "সবজি", fonetica: "shobji", espanol: "Verduras" }
-        ]
-    },
-    {
-        id: "estaciones",
-        titulo: "Estaciones y Clima",
-        icono: "🌦️",
-        descripcion: "Vocabulario del clima, fenómenos meteorológicos y geografía del delta.",
-        filas: [
-            { id: "estaciones_0", bangla: "বর্ষা", fonetica: "borsha", espanol: "Monzón" },
-            { id: "estaciones_1", bangla: "গরম", fonetica: "gormo", espanol: "Calor" },
-            { id: "estaciones_2", bangla: "শীত", fonetica: "shit", espanol: "Frío" },
-            { id: "estaciones_3", bangla: "বৃষ্টি", fonetica: "bristi", espanol: "Lluvia" },
-            { id: "estaciones_4", bangla: "বাতাস", fonetica: "batash", espanol: "Viento" },
-            { id: "estaciones_5", bangla: "নদী", fonetica: "nodi", espanol: "Río" }
-        ]
-    },
-    {
-        id: "cortesia",
-        titulo: "Cortesía y Convivencia",
-        icono: "🤝",
-        descripcion: "Fórmulas de saludo, agradecimiento y amabilidad cotidiana en Bangladesh.",
-        filas: [
-            { id: "cortesia_0", bangla: "আসসালামু আলাইকুম / নমস্কার", fonetica: "assalamu alaikum / nomoshkar", espanol: "Hola (Muslim / Hindu)" },
-            { id: "cortesia_1", bangla: "खोদা হাফেজ", fonetica: "khoda hafez", espanol: "Adiós" },
-            { id: "cortesia_2", bangla: "ধন্যবাদ", fonetica: "dhonnobad", espanol: "Gracias" },
-            { id: "cortesia_3", bangla: "দয়া করে", fonetica: "doya kore", espanol: "Por favor" },
-            { id: "cortesia_4", bangla: "দুঃখিত", fonetica: "dukhito", espanol: "Lo siento" },
-            { id: "cortesia_5", bangla: "ঠিক আছে", fonetica: "thik achhe", espanol: "De acuerdo" },
-            { id: "cortesia_6", bangla: "হ্যাঁ", fonetica: "hã (ha)", espanol: "Sí" },
-            { id: "cortesia_7", bangla: "না", fonetica: "na", espanol: "No" }
-        ]
-    }
-];
+let FICHAS_DATA = [];
 
 let currentFichaTabId = "pronombres";
 
@@ -5123,22 +4744,140 @@ function startPassportCarousel() {
 
 
 /* --------------------------------------------------------------------------
+   7.11 SECCIÓN: GRAMÁTICA PROGRESIVA
+   -------------------------------------------------------------------------- */
+let GRAMMAR_UNITS_DATA = [];
+
+function initializeGrammar() {
+    renderGrammarIndex();
+}
+
+function renderGrammarIndex() {
+    const grid = document.getElementById('grammar-index');
+    if (!grid) return;
+    
+    grid.innerHTML = '';
+    const completedCount = userProgress.completedLessons.length;
+    
+    GRAMMAR_UNITS_DATA.forEach(unit => {
+        const isUnlocked = completedCount >= unit.requiredLessons;
+        const statusClass = isUnlocked ? 'unlocked' : 'locked';
+        const statusText = isUnlocked ? 'Desbloqueado' : `Requiere ${unit.requiredLessons} lección${unit.requiredLessons !== 1 ? 'es' : ''}`;
+        
+        const card = document.createElement('div');
+        card.className = `grammar-unit-card ${statusClass}`;
+        card.dataset.unit = unit.id;
+        
+        if (isUnlocked) {
+            card.onclick = () => openGrammarUnit(unit.id);
+        }
+        
+        card.innerHTML = `
+            <div class="unit-header">
+                <div class="unit-icon">${unit.icon}</div>
+                <div class="unit-info">
+                    <h3>${unit.title}</h3>
+                    <p>${unit.desc}</p>
+                </div>
+            </div>
+            <div class="unit-status">${statusText}</div>
+        `;
+        
+        grid.appendChild(card);
+    });
+}
+
+function openGrammarUnit(unitId) {
+    const unit = GRAMMAR_UNITS_DATA.find(u => u.id === unitId);
+    if (!unit) return;
+    
+    const completedCount = userProgress.completedLessons.length;
+    if (completedCount < unit.requiredLessons) return; // Prevent access to locked units
+    
+    document.getElementById('grammar-index').style.display = 'none';
+    document.getElementById('grammar-detail-view').style.display = 'block';
+    
+    // Hide all sub-tabs
+    document.querySelectorAll('.grammar-sub-tab').forEach(el => {
+        el.style.display = 'none';
+        el.classList.remove('active');
+    });
+    
+    // Show requested sub-tab
+    const targetTab = document.getElementById(`grammar-tab-${unitId}`);
+    if (targetTab) {
+        targetTab.style.display = 'block';
+        targetTab.classList.add('active');
+    }
+}
+
+function closeGrammarDetail() {
+    document.getElementById('grammar-detail-view').style.display = 'none';
+    document.getElementById('grammar-index').style.display = 'grid';
+}
+
+
+/* --------------------------------------------------------------------------
    8. BOOTSTRAP INICIAL AL CARGAR LA PÁGINA
    -------------------------------------------------------------------------- */
+let AUDIO_MAP = {};
+
 async function initApp() {
     try {
-        // 1. Cargar el contenido de los cursos desde el JSON externo
-        const [lessonsResponse, chatsResponse] = await Promise.all([
+        // 1. Cargar todo el contenido desde los JSON externos
+        const [
+            lessonsResponse,
+            chatsResponse,
+            alphabetResponse,
+            vocabResponse,
+            triviaResponse,
+            numerosResponse,
+            numLevelsResponse,
+            fichasResponse,
+            grammarUnitsResponse,
+            audioMapResponse
+        ] = await Promise.all([
             fetch('./data/course_data.json'),
-            fetch('./data/conversations_data.json')
+            fetch('./data/conversations_data.json'),
+            fetch('./data/alphabet_data.json'),
+            fetch('./data/vocab_data.json'),
+            fetch('./data/trivia_data.json'),
+            fetch('./data/numeros_map.json'),
+            fetch('./data/num_game_levels.json'),
+            fetch('./data/fichas_data.json'),
+            fetch('./data/grammar_units_data.json'),
+            fetch('./data/audio_map.json').catch(() => null)
         ]);
         
-        if (!lessonsResponse.ok || !chatsResponse.ok) {
+        if (
+            !lessonsResponse.ok ||
+            !chatsResponse.ok ||
+            !alphabetResponse.ok ||
+            !vocabResponse.ok ||
+            !triviaResponse.ok ||
+            !numerosResponse.ok ||
+            !numLevelsResponse.ok ||
+            !fichasResponse.ok ||
+            !grammarUnitsResponse.ok
+        ) {
             throw new Error('Error de red al intentar cargar datos JSON.');
         }
         
         LECCIONES_DATA = await lessonsResponse.json();
         CONVERSATIONS_DATA = await chatsResponse.json();
+        ALPHABET_DATA = await alphabetResponse.json();
+        VOCAB_DATA = await vocabResponse.json();
+        TRIVIA_DATA = await triviaResponse.json();
+        NUMEROS_MAP = await numerosResponse.json();
+        NUM_GAME_LEVELS = await numLevelsResponse.json();
+        FICHAS_DATA = await fichasResponse.json();
+        GRAMMAR_UNITS_DATA = await grammarUnitsResponse.json();
+        
+        if (audioMapResponse && audioMapResponse.ok) {
+            AUDIO_MAP = await audioMapResponse.json();
+        } else {
+            console.warn("audio_map.json no pudo ser cargado. Los audios locales podrían no funcionar.");
+        }
         console.log("Datos cargados exitosamente.");
         
         startPassportCarousel();
@@ -5149,6 +4888,7 @@ async function initApp() {
         initializeNavigation();
         setupTrivia();
         initializeConversations();
+        initializeGrammar();
         filterAlphabet('vowels');
         filterVocab('saludos');
         initializeLearningModule();

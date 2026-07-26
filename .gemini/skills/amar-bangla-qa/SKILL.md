@@ -43,3 +43,38 @@ El usuario no necesita llamar de forma explícita a `/opsx:propose`, `/opsx:appl
 - Es obligación del agente **encadenar automáticamente el ciclo SDD completo**.
 - El usuario solo describe la intención, y el agente entrega el código verificado y empaquetado.
 
+---
+
+## 📝 Guía para Dar de Alta Nuevo Material en `data/`
+
+Todo el contenido didáctico (lecciones, vocabulario, alfabeto, niveles, etc.) se encuentra centralizado de forma limpia, estructurada e independiente en archivos JSON dentro de la carpeta `data/`. Para registrar nuevo material, sigue estas directrices:
+
+### 1. Modificar o Añadir Contenido en los JSON Maestros:
+-   **Lecciones y Preguntas:** Añade lecciones en `data/course_data.json`.
+    -   *Estructura:* Cada lección tiene un `id` (`"leccion_XX"`), un número de `unidad`, `paginasTeoria` (HTML opcional con `enlacesGramatica` y un `notaCorto` para tip-boxes contextuales), una lista de `vocabulario` de lección, y un `cuestionario` (banco de preguntas de opción múltiple con su respectiva `explicacion` y propiedad `audioText` opcional si incluye audio).
+-   **Diccionario del Alfabeto:** Añade caracteres en `data/alphabet_data.json` con llaves `{ char, name, sound, example, category }`.
+-   **Diccionario de Vocabulario (Flashcards):** Añade fichas en `data/vocab_data.json` con `{ category, bangla, pronunciation, spanish }`.
+-   **Gimnasio de Números:** Añade niveles en `data/num_game_levels.json` con `{ id, block, blockName, name, range, mode, target, ttsRequired }` y el mapeo directo de caracteres en `data/numeros_map.json` para conversor dinámico.
+-   **Fichas de Consulta Rápida:** Añade términos temáticos estructurados en `data/fichas_data.json`.
+-   **Unidades de Gramática:** Registra nuevos temas y umbriles de desbloqueo en `data/grammar_units_data.json` con `{ id, title, icon, desc, requiredLessons }`.
+-   **Conversaciones (Simulador):** Registra diálogos interactivos y decisiones ramificadas en `data/conversations_data.json`.
+
+### 2. Generación Obligatoria de Audios (100% Pregenerados):
+Una vez añadido cualquier texto en bengalí en los JSON (usando propiedades como `bangla`, `char`, `bengali`, `audioText`, `digits` o `letter`), es **obligatorio y mandatorio** pregenerar y verificar sus correspondientes archivos `.mp3` locales para el modo offline-first. Para hacerlo de forma automática, ejecuta:
+```bash
+node generate_audios.cjs
+```
+Este script:
+1.  Escanea dinámicamente todos los JSON en `data/` y los patrones de texto de `script.js`.
+2.  Extrae los textos bengalíes únicos filtrando explicaciones en español y falsos positivos.
+3.  Compara con la carpeta estática `audios/` y descarga automáticamente mediante la API Google TTS únicamente las pistas faltantes.
+4.  Consolida, unifica y actualiza de manera determinista el mapa en `data/audio_map.json`.
+
+### 3. Validación y Pruebas del Nuevo Material:
+Tras registrar contenido y actualizar el mapa de audios, ejecuta de manera obligatoria la suite de validación científica:
+```bash
+npm run test:e2e
+```
+Esto asegura que el nuevo material no genere referencias nulas en el visor del DOM y que todo el flujo multimedia (autoplay de preguntas, reproducción local y transiciones) funcione al 100% de éxito.
+
+

@@ -329,9 +329,22 @@
         </section>
 
         <!-- Secciones de estudio y progreso que actúan como fixtures para pruebas de navegación -->
-        <section id="aprendizaje" class="tab-content">
+        <section id="aprendizaje" class="tab-content aprendizaje-screen">
             <div id="quiz-action-container" class="hidden"></div>
         </section>
+        
+        <section id="aprendizaje-viewer-screen" class="aprendizaje-screen hidden">
+            <h2 id="lesson-category-tag"></h2>
+            <h3 id="lesson-viewer-title"></h3>
+            <p id="lesson-viewer-subtitle"></p>
+            <div id="lesson-theory-body"></div>
+            <button id="btn-theory-prev"></button>
+            <button id="btn-theory-next"></button>
+            <span id="theory-page-indicator"></span>
+            <button id="btn-start-quiz"></button>
+            <div id="lesson-vocab-content"></div>
+        </section>
+        
         <section id="gramatica" class="tab-content"></section>
         <section id="cultura" class="tab-content"></section>
     </div>
@@ -382,7 +395,8 @@
                 }
             }
             
-            runTests();
+            // Dar tiempo a initApp() de script.js para que termine de inicializar eventos
+            setTimeout(runTests, 500);
         });
 
         // --------------------------------------------------------------------------
@@ -1043,6 +1057,27 @@
                 localStorage.removeItem("userProgress");
             }
             initializeProgress(); // recargar original
+        });
+
+        test("Lecciones: openLesson inyecta correctamente la lista de vocabulario consolidada", () => {
+            // Setup
+            document.querySelectorAll(".aprendizaje-screen").forEach(screen => screen.classList.add("hidden"));
+            document.getElementById("aprendizaje-viewer-screen").classList.remove("hidden");
+            
+            // Simular carga de lección 0
+            openLesson("leccion_00");
+            
+            const vocabContainer = document.getElementById("lesson-vocab-content");
+            assert.ok(vocabContainer !== null, "El contenedor de vocabulario (#lesson-vocab-content) debe existir en la vista de la lección");
+            
+            const cards = vocabContainer.querySelectorAll(".lesson-vocab-card-wrapper");
+            assert.ok(cards.length > 0, "Debe renderizarse al menos una tarjeta de vocabulario si la lección posee datos");
+            
+            const firstCard = cards[0];
+            assert.ok(firstCard.querySelector(".vocab-word-bangla"), "La palabra debe contener su ortografía en bengalí");
+            assert.ok(firstCard.querySelector(".vocab-word-phonetic"), "La palabra debe contener su fonética");
+            assert.ok(firstCard.querySelector(".lesson-vocab-card-back"), "La tarjeta debe contener la traducción al español en su dorso");
+            assert.ok(firstCard.querySelector(".audio-btn"), "Debe proveer un botón de audio interactivo");
         });
 
         test("Conversor Numérico Dinámico (Dígitos bengalíes y fonética)", () => {

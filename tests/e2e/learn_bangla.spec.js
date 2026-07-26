@@ -413,7 +413,20 @@ test.describe('Amar Bangla SPA - End-to-End Suite 🇧🇩', () => {
     await expect(page.locator('#lesson-viewer-title')).toContainText('Lección 00: Introducción al Bengalí');
     await expect(page.locator('#btn-start-quiz')).toBeVisible();
 
-    // 8. Hacer clic en "Volver al mapa" para retornar al Hub
+    // 8. Verificar la existencia y renderizado de la sección de Vocabulario dedicada
+    const vocabContainer = page.locator('#lesson-vocab-content');
+    await expect(vocabContainer).toBeVisible();
+    
+    // Verificar que existen tarjetas de vocabulario inyectadas
+    const firstVocabCard = vocabContainer.locator('.lesson-vocab-card-wrapper').first();
+    await expect(firstVocabCard).toBeVisible();
+    
+    // Verificar los componentes clave de la tarjeta
+    await expect(firstVocabCard.locator('.vocab-word-bangla')).not.toBeEmpty();
+    await expect(firstVocabCard.locator('.vocab-word-phonetic')).not.toBeEmpty();
+    await expect(firstVocabCard.locator('.audio-btn')).toBeVisible();
+
+    // 9. Hacer clic en "Volver al mapa" para retornar al Hub
     await page.locator('#aprendizaje-viewer-screen button', { hasText: 'Volver al Mapa' }).click();
     await expect(hubScreen).toBeVisible();
   });
@@ -529,13 +542,66 @@ test.describe('Amar Bangla SPA - End-to-End Suite 🇧🇩', () => {
     await expect(globalExamNode).toHaveClass(/blocked/);
   });
 
-  test('15. Unit Tests: Verificación científica de pruebas locales (tests.html)', async ({ page }) => {
+  test('15. Gramática Progresiva: Unidades bloqueadas y navegación interna', async ({ page, isMobile }) => {
+    await page.goto('/');
+
+    if (isMobile) {
+      await page.click('.nav-toggle');
+    }
+
+    // Ir a gramática
+    await page.click('button.dropdown-trigger:has-text("Estudio")');
+    await page.click('a[data-tab="gramatica"]');
+    
+    // Al principio, el usuario no tiene lecciones, por lo que la unidad 2 (Tiempos) debe estar bloqueada
+    const tiemposCard = page.locator('.grammar-unit-card[data-unit="tiempos"]');
+    await expect(tiemposCard).toHaveClass(/locked/);
+    
+    // Forzar completado de lección en localStorage
+    await page.evaluate(() => {
+        let progress = JSON.parse(localStorage.getItem('userProgress')) || { completedLessons: [] };
+        progress.completedLessons.push('leccion_00'); // Desbloquea tiempos verbales
+        localStorage.setItem('userProgress', JSON.stringify(progress));
+        window.location.reload();
+    });
+    
+    if (isMobile) {
+      await page.click('.nav-toggle');
+    }
+
+    // Ir a gramática de nuevo
+    await page.click('button.dropdown-trigger:has-text("Estudio")');
+    await page.click('a[data-tab="gramatica"]');
+
+    // Ahora la unidad "tiempos" debe estar desbloqueada
+    await expect(tiemposCard).toHaveClass(/unlocked/);
+
+    // Entrar a la unidad
+    await tiemposCard.click();
+    
+    // Verificar que estamos en la vista de detalle
+    await expect(page.locator('#grammar-detail-view')).toBeVisible();
+    await expect(page.locator('#grammar-index')).not.toBeVisible();
+    
+    // Volver
+    await page.click('.btn-back-grammar');
+    await expect(page.locator('#grammar-detail-view')).not.toBeVisible();
+    await expect(page.locator('#grammar-index')).toBeVisible();
+  });
+
+  test('16. Unit Tests: Verificación científica de pruebas locales (tests.html)', async ({ page }) => {
     // 1. Navegar al entorno autocontenido de pruebas unitarias
     await page.goto('/tests.html');
 
     // 2. Esperar a que se cargue la página y se ejecuten los tests
     const summaryBox = page.locator('#summary');
     await expect(summaryBox).toBeVisible();
+    await page.waitForTimeout(1000); // Give time for async tests to complete
+
+    const errors = await page.locator('.error-log').allInnerTexts();
+    if (errors.length > 0) {
+        console.error("ERRORES EN tests.html:", errors);
+    }
 
     // 3. Confirmar que el resumen reporte éxito absoluto y cero fallas
     await expect(page.locator('#summary-text')).toContainText('¡Todas las pruebas pasaron con éxito!');

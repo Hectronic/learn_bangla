@@ -1,0 +1,507 @@
+[
+  {
+    "value": 0,
+    "bangla": "০",
+    "phonetic": "shunno"
+  },
+  {
+    "value": 1,
+    "bangla": "১",
+    "phonetic": "ek"
+  },
+  {
+    "value": 2,
+    "bangla": "২",
+    "phonetic": "dui"
+  },
+  {
+    "value": 3,
+    "bangla": "৩",
+    "phonetic": "tin"
+  },
+  {
+    "value": 4,
+    "bangla": "৪",
+    "phonetic": "char"
+  },
+  {
+    "value": 5,
+    "bangla": "৫",
+    "phonetic": "paach"
+  },
+  {
+    "value": 6,
+    "bangla": "৬",
+    "phonetic": "chhoy"
+  },
+  {
+    "value": 7,
+    "bangla": "৭",
+    "phonetic": "shat"
+  },
+  {
+    "value": 8,
+    "bangla": "৮",
+    "phonetic": "at"
+  },
+  {
+    "value": 9,
+    "bangla": "৯",
+    "phonetic": "noy"
+  },
+  {
+    "value": 10,
+    "bangla": "১০",
+    "phonetic": "dosh"
+  },
+  {
+    "value": 11,
+    "bangla": "১১",
+    "phonetic": "egaro"
+  },
+  {
+    "value": 12,
+    "bangla": "১২",
+    "phonetic": "baro"
+  },
+  {
+    "value": 13,
+    "bangla": "১৩",
+    "phonetic": "tero"
+  },
+  {
+    "value": 14,
+    "bangla": "১৪",
+    "phonetic": "choudo"
+  },
+  {
+    "value": 15,
+    "bangla": "১৫",
+    "phonetic": "ponero"
+  },
+  {
+    "value": 16,
+    "bangla": "১৬",
+    "phonetic": "sholo"
+  },
+  {
+    "value": 17,
+    "bangla": "১৭",
+    "phonetic": "shotoro"
+  },
+  {
+    "value": 18,
+    "bangla": "১৮",
+    "phonetic": "atharo"
+  },
+  {
+    "value": 19,
+    "bangla": "১৯",
+    "phonetic": "unish"
+  },
+  {
+    "value": 20,
+    "bangla": "২০",
+    "phonetic": "bish"
+  },
+  {
+    "value": 21,
+    "bangla": "২১",
+    "phonetic": "ekush"
+  },
+  {
+    "value": 22,
+    "bangla": "২২",
+    "phonetic": "baish"
+  },
+  {
+    "value": 23,
+    "bangla": "২৩",
+    "phonetic": "teish"
+  },
+  {
+    "value": 24,
+    "bangla": "২৪",
+    "phonetic": "chobbish"
+  },
+  {
+    "value": 25,
+    "bangla": "২৫",
+    "phonetic": "pochish"
+  },
+  {
+    "value": 26,
+    "bangla": "২৬",
+    "phonetic": "chhabbish"
+  },
+  {
+    "value": 27,
+    "bangla": "২৭",
+    "phonetic": "shatash"
+  },
+  {
+    "value": 28,
+    "bangla": "২৮",
+    "phonetic": "atash"
+  },
+  {
+    "value": 29,
+    "bangla": "২৯",
+    "phonetic": "unotirish"
+  },
+  {
+    "value": 30,
+    "bangla": "৩০",
+    "phonetic": "tirish"
+  },
+  {
+    "value": 31,
+    "bangla": "৩১",
+    "phonetic": "ektirish"
+  },
+  {
+    "value": 32,
+    "bangla": "৩২",
+    "phonetic": "botirish"
+  },
+  {
+    "value": 33,
+    "bangla": "৩৩",
+    "phonetic": "tetirish"
+  },
+  {
+    "value": 34,
+    "bangla": "৩৪",
+    "phonetic": "choutirish"
+  },
+  {
+    "value": 35,
+    "bangla": "৩৫",
+    "phonetic": "poytirish"
+  },
+  {
+    "value": 36,
+    "bangla": "৩৬",
+    "phonetic": "chhotirish"
+  },
+  {
+    "value": 37,
+    "bangla": "৩৭",
+    "phonetic": "shat-tirish"
+  },
+  {
+    "value": 38,
+    "bangla": "৩৮",
+    "phonetic": "attirish"
+  },
+  {
+    "value": 39,
+    "bangla": "৩৯",
+    "phonetic": "unochollish"
+  },
+  {
+    "value": 40,
+    "bangla": "৪০",
+    "phonetic": "chollish"
+  },
+  {
+    "value": 41,
+    "bangla": "৪১",
+    "phonetic": "ekchollish"
+  },
+  {
+    "value": 42,
+    "bangla": "৪২",
+    "phonetic": "biahchollish"
+  },
+  {
+    "value": 43,
+    "bangla": "৪৩",
+    "phonetic": "tetchollish"
+  },
+  {
+    "value": 44,
+    "bangla": "৪৪",
+    "phonetic": "chouchollish"
+  },
+  {
+    "value": 45,
+    "bangla": "৪৫",
+    "phonetic": "poychollish"
+  },
+  {
+    "value": 46,
+    "bangla": "৪৬",
+    "phonetic": "chhochollish"
+  },
+  {
+    "value": 47,
+    "bangla": "৪৭",
+    "phonetic": "shatchollish"
+  },
+  {
+    "value": 48,
+    "bangla": "৪৮",
+    "phonetic": "atchollish"
+  },
+  {
+    "value": 49,
+    "bangla": "৪৯",
+    "phonetic": "unoponchash"
+  },
+  {
+    "value": 50,
+    "bangla": "৫০",
+    "phonetic": "ponchash"
+  },
+  {
+    "value": 51,
+    "bangla": "৫১",
+    "phonetic": "ekanno"
+  },
+  {
+    "value": 52,
+    "bangla": "৫২",
+    "phonetic": "bahanno"
+  },
+  {
+    "value": 53,
+    "bangla": "৫৩",
+    "phonetic": "tippanno"
+  },
+  {
+    "value": 54,
+    "bangla": "৫৪",
+    "phonetic": "chouanno"
+  },
+  {
+    "value": 55,
+    "bangla": "৫৫",
+    "phonetic": "ponchanno"
+  },
+  {
+    "value": 56,
+    "bangla": "৫৬",
+    "phonetic": "chhappanno"
+  },
+  {
+    "value": 57,
+    "bangla": "৫৭",
+    "phonetic": "shatanno"
+  },
+  {
+    "value": 58,
+    "bangla": "৫৮",
+    "phonetic": "atanno"
+  },
+  {
+    "value": 59,
+    "bangla": "৫৯",
+    "phonetic": "unoshait"
+  },
+  {
+    "value": 60,
+    "bangla": "৬০",
+    "phonetic": "shait"
+  },
+  {
+    "value": 61,
+    "bangla": "৬১",
+    "phonetic": "ekshotti"
+  },
+  {
+    "value": 62,
+    "bangla": "৬২",
+    "phonetic": "bashotti"
+  },
+  {
+    "value": 63,
+    "bangla": "৬৩",
+    "phonetic": "teshotti"
+  },
+  {
+    "value": 64,
+    "bangla": "৬৪",
+    "phonetic": "choushotti"
+  },
+  {
+    "value": 65,
+    "bangla": "৬৫",
+    "phonetic": "poyshotti"
+  },
+  {
+    "value": 66,
+    "bangla": "৬৬",
+    "phonetic": "chheshotti"
+  },
+  {
+    "value": 67,
+    "bangla": "৬৭",
+    "phonetic": "shatshotti"
+  },
+  {
+    "value": 68,
+    "bangla": "৬৮",
+    "phonetic": "atshotti"
+  },
+  {
+    "value": 69,
+    "bangla": "৬৯",
+    "phonetic": "unoshottor"
+  },
+  {
+    "value": 70,
+    "bangla": "৭০",
+    "phonetic": "shottor"
+  },
+  {
+    "value": 71,
+    "bangla": "৭১",
+    "phonetic": "ekattor"
+  },
+  {
+    "value": 72,
+    "bangla": "৭২",
+    "phonetic": "bahattor"
+  },
+  {
+    "value": 73,
+    "bangla": "৭৩",
+    "phonetic": "tiattor"
+  },
+  {
+    "value": 74,
+    "bangla": "৭৪",
+    "phonetic": "chouattor"
+  },
+  {
+    "value": 75,
+    "bangla": "৭৫",
+    "phonetic": "pochattor"
+  },
+  {
+    "value": 76,
+    "bangla": "৭৬",
+    "phonetic": "chhiattor"
+  },
+  {
+    "value": 77,
+    "bangla": "৭৭",
+    "phonetic": "shatattor"
+  },
+  {
+    "value": 78,
+    "bangla": "৭৮",
+    "phonetic": "atattor"
+  },
+  {
+    "value": 79,
+    "bangla": "৭৯",
+    "phonetic": "unonash-shi"
+  },
+  {
+    "value": 80,
+    "bangla": "৮০",
+    "phonetic": "ashi"
+  },
+  {
+    "value": 81,
+    "bangla": "৮১",
+    "phonetic": "ekashi"
+  },
+  {
+    "value": 82,
+    "bangla": "৮২",
+    "phonetic": "birashi"
+  },
+  {
+    "value": 83,
+    "bangla": "৮৩",
+    "phonetic": "tiashi"
+  },
+  {
+    "value": 84,
+    "bangla": "৮৪",
+    "phonetic": "chourashi"
+  },
+  {
+    "value": 85,
+    "bangla": "৮৫",
+    "phonetic": "pochashi"
+  },
+  {
+    "value": 86,
+    "bangla": "৮৬",
+    "phonetic": "chhiashi"
+  },
+  {
+    "value": 87,
+    "bangla": "৮৭",
+    "phonetic": "shatashi"
+  },
+  {
+    "value": 88,
+    "bangla": "৮৮",
+    "phonetic": "atashi"
+  },
+  {
+    "value": 89,
+    "bangla": "৮৯",
+    "phonetic": "unonobboi"
+  },
+  {
+    "value": 90,
+    "bangla": "৯০",
+    "phonetic": "nobboi"
+  },
+  {
+    "value": 91,
+    "bangla": "৯১",
+    "phonetic": "ekanobboi"
+  },
+  {
+    "value": 92,
+    "bangla": "৯২",
+    "phonetic": "biranobboi"
+  },
+  {
+    "value": 93,
+    "bangla": "৯৩",
+    "phonetic": "tiranobboi"
+  },
+  {
+    "value": 94,
+    "bangla": "৯৪",
+    "phonetic": "chouranobboi"
+  },
+  {
+    "value": 95,
+    "bangla": "৯৫",
+    "phonetic": "pochanobboi"
+  },
+  {
+    "value": 96,
+    "bangla": "৯৬",
+    "phonetic": "chheanobboi"
+  },
+  {
+    "value": 97,
+    "bangla": "৯৭",
+    "phonetic": "shatanobboi"
+  },
+  {
+    "value": 98,
+    "bangla": "৯৮",
+    "phonetic": "atanobboi"
+  },
+  {
+    "value": 99,
+    "bangla": "৯৯",
+    "phonetic": "niranobboi"
+  },
+  {
+    "value": 100,
+    "bangla": "১০০",
+    "phonetic": "eksho"
+  }
+]

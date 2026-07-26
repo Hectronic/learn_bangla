@@ -1,0 +1,482 @@
+[
+  {
+    "category": "saludos",
+    "bangla": "আসসালামু আলাইকুম",
+    "pronunciation": "Assalamu Alaikum",
+    "spanish": "Hola / Saludo de paz"
+  },
+  {
+    "category": "saludos",
+    "bangla": "নমস্কার",
+    "pronunciation": "Nomoshkar",
+    "spanish": "Hola (comunidad hindú)"
+  },
+  {
+    "category": "saludos",
+    "bangla": "শুভ সকাল",
+    "pronunciation": "Shuvo shokal",
+    "spanish": "Buenos días"
+  },
+  {
+    "category": "saludos",
+    "bangla": "शुभ রাত্রি",
+    "pronunciation": "Shuvo ratri",
+    "spanish": "Buenas noches"
+  },
+  {
+    "category": "saludos",
+    "bangla": "ধন্যবাদ",
+    "pronunciation": "Dhonnobad",
+    "spanish": "Gracias"
+  },
+  {
+    "category": "saludos",
+    "bangla": "স্বাগতম",
+    "pronunciation": "Shagotom",
+    "spanish": "Bienvenido"
+  },
+  {
+    "category": "saludos",
+    "bangla": "বিদায়",
+    "pronunciation": "Biday",
+    "spanish": "Adiós"
+  },
+  {
+    "category": "saludos",
+    "bangla": "কেমন আছেন?",
+    "pronunciation": "Kemon achen?",
+    "spanish": "¿Cómo está usted?"
+  },
+  {
+    "category": "saludos",
+    "bangla": "ভালো আছি",
+    "pronunciation": "Bhalo achi",
+    "spanish": "Estoy bien"
+  },
+  {
+    "category": "numeros",
+    "bangla": "এক",
+    "pronunciation": "Ek",
+    "spanish": "Uno (1)"
+  },
+  {
+    "category": "numeros",
+    "bangla": "দুই",
+    "pronunciation": "Dui",
+    "spanish": "Dos (2)"
+  },
+  {
+    "category": "numeros",
+    "bangla": "তিন",
+    "pronunciation": "Tin",
+    "spanish": "Tres (3)"
+  },
+  {
+    "category": "numeros",
+    "bangla": "চার",
+    "pronunciation": "Char",
+    "spanish": "Cuatro (4)"
+  },
+  {
+    "category": "numeros",
+    "bangla": "পাঁচ",
+    "pronunciation": "Pach",
+    "spanish": "Cinco (5)"
+  },
+  {
+    "category": "numeros",
+    "bangla": "ছয়",
+    "pronunciation": "Chhoy",
+    "spanish": "Seis (6)"
+  },
+  {
+    "category": "numeros",
+    "bangla": "সাত",
+    "pronunciation": "Shat",
+    "spanish": "Siete (7)"
+  },
+  {
+    "category": "numeros",
+    "bangla": "আট",
+    "pronunciation": "At",
+    "spanish": "Ocho (8)"
+  },
+  {
+    "category": "numeros",
+    "bangla": "নয়",
+    "pronunciation": "Noy",
+    "spanish": "Nueve (9)"
+  },
+  {
+    "category": "numeros",
+    "bangla": "দশ",
+    "pronunciation": "Dosh",
+    "spanish": "Diez (10)"
+  },
+  {
+    "category": "numeros",
+    "bangla": "একশো",
+    "pronunciation": "Eksho",
+    "spanish": "Cien (100)"
+  },
+  {
+    "category": "supermercado",
+    "bangla": "সুপারমার্কেট",
+    "pronunciation": "Supermarket",
+    "spanish": "Supermercado"
+  },
+  {
+    "category": "supermercado",
+    "bangla": "টলি",
+    "pronunciation": "Toli",
+    "spanish": "Carrito de compra"
+  },
+  {
+    "category": "supermercado",
+    "bangla": "রসিদ",
+    "pronunciation": "Roshid",
+    "spanish": "Recibo / Factura"
+  },
+  {
+    "category": "supermercado",
+    "bangla": "প্যাকেট",
+    "pronunciation": "Paket",
+    "spanish": "Paquete / Bolsa"
+  },
+  {
+    "category": "supermercado",
+    "bangla": "ক্রেডিট কার্ড নেবেন?",
+    "pronunciation": "Credit card neben?",
+    "spanish": "¿Aceptan tarjeta de crédito?"
+  },
+  {
+    "category": "supermercado",
+    "bangla": "তেল কোথায় পাবো?",
+    "pronunciation": "Tel kothay pabo?",
+    "spanish": "¿Dónde puedo encontrar aceite?"
+  },
+  {
+    "category": "supermercado",
+    "bangla": "দুধের দাম কত?",
+    "pronunciation": "Dudher dam koto?",
+    "spanish": "¿Cuál es el precio de la leche?"
+  },
+  {
+    "category": "supermercado",
+    "bangla": "সবচেয়ে ভালো চাল",
+    "pronunciation": "Shobcheye bhalo chal",
+    "spanish": "El arroz de mejor calidad"
+  },
+  {
+    "category": "supermercado",
+    "bangla": "পানি / জল",
+    "pronunciation": "Pani / Jol",
+    "spanish": "Agua"
+  },
+  {
+    "category": "bazar",
+    "bangla": "বাজার",
+    "pronunciation": "Bazar",
+    "spanish": "Mercado / Bazar"
+  },
+  {
+    "category": "bazar",
+    "bangla": "তাজা মাছ",
+    "pronunciation": "Taja maachh",
+    "spanish": "Pescado fresco"
+  },
+  {
+    "category": "bazar",
+    "bangla": "দাম বেশি",
+    "pronunciation": "Dam beshi",
+    "spanish": "Es muy caro"
+  },
+  {
+    "category": "bazar",
+    "bangla": "কিছু কম রাখুন",
+    "pronunciation": "Kichhu kom rakhun",
+    "spanish": "Rebájame un poco (regateo)"
+  },
+  {
+    "category": "bazar",
+    "bangla": "এক কেজি দিন",
+    "pronunciation": "Ek keji din",
+    "spanish": "Déme un kilo"
+  },
+  {
+    "category": "bazar",
+    "bangla": "শাকসবজি",
+    "pronunciation": "Shak-shobji",
+    "spanish": "Verduras / Hortalizas"
+  },
+  {
+    "category": "bazar",
+    "bangla": "খাঁটি মধু",
+    "pronunciation": "Khati modhu",
+    "spanish": "Miel pura"
+  },
+  {
+    "category": "calle",
+    "bangla": "রাস্তা",
+    "pronunciation": "Rasta",
+    "spanish": "Calle / Camino"
+  },
+  {
+    "category": "calle",
+    "bangla": "পুলিশ স্টেশন কোথায়?",
+    "pronunciation": "Police station kothay?",
+    "spanish": "¿Dónde está la comisaría?"
+  },
+  {
+    "category": "calle",
+    "bangla": "ডানে যান",
+    "pronunciation": "Dane jan",
+    "spanish": "Vaya a la derecha"
+  },
+  {
+    "category": "calle",
+    "bangla": "বামে যান",
+    "pronunciation": "Bame jan",
+    "spanish": "Vaya a la izquierda"
+  },
+  {
+    "category": "calle",
+    "bangla": "সোজা যান",
+    "pronunciation": "Shoja jan",
+    "spanish": "Vaya recto"
+  },
+  {
+    "category": "calle",
+    "bangla": "আমি হারিয়ে গেছি",
+    "pronunciation": "Ami hariye gechi",
+    "spanish": "Me he perdido"
+  },
+  {
+    "category": "calle",
+    "bangla": "সাহায্য করুন!",
+    "pronunciation": "Sahajjo korun!",
+    "spanish": "¡Ayúdeme!"
+  },
+  {
+    "category": "transporte",
+    "bangla": "ট্যাক্সি / রিকশা",
+    "pronunciation": "Taxi / Riksha",
+    "spanish": "Taxi / Rickshaw"
+  },
+  {
+    "category": "transporte",
+    "bangla": "থামুন",
+    "pronunciation": "Thamun",
+    "spanish": "Deténgase / Pare"
+  },
+  {
+    "category": "transporte",
+    "bangla": "এখানে নামবো",
+    "pronunciation": "Ekhane nambo",
+    "spanish": "Me bajo aquí"
+  },
+  {
+    "category": "transporte",
+    "bangla": "তাড়াতাড়ি চলুন",
+    "pronunciation": "Taratari cholun",
+    "spanish": "Vaya rápido, por favor"
+  },
+  {
+    "category": "transporte",
+    "bangla": "আস্তে চলুন",
+    "pronunciation": "Ashte cholun",
+    "spanish": "Vaya despacio"
+  },
+  {
+    "category": "transporte",
+    "bangla": "মিটার অন করুন",
+    "pronunciation": "Meter on korun",
+    "spanish": "Encienda el taxímetro"
+  },
+  {
+    "category": "transporte",
+    "bangla": "সোনারগাঁও হোটেল চলো",
+    "pronunciation": "Sonargaon Hotel cholo",
+    "spanish": "Vamos al Hotel Sonargaon"
+  },
+  {
+    "category": "transporte",
+    "bangla": "বাকি টাকা রাখুন",
+    "pronunciation": "Baki taka rakhun",
+    "spanish": "Quédese con el cambio"
+  },
+  {
+    "category": "restaurante",
+    "bangla": "মেনু কার্ড দিন",
+    "pronunciation": "Menu card din",
+    "spanish": "Déme el menú"
+  },
+  {
+    "category": "restaurante",
+    "bangla": "খাবার",
+    "pronunciation": "Khabar",
+    "spanish": "Comida"
+  },
+  {
+    "category": "restaurante",
+    "bangla": "ভাত",
+    "pronunciation": "Bhaat",
+    "spanish": "Arroz"
+  },
+  {
+    "category": "restaurante",
+    "bangla": "মসলাদার",
+    "pronunciation": "Moshladar",
+    "spanish": "Picante / Condimentado"
+  },
+  {
+    "category": "restaurante",
+    "bangla": "ঝাল ছাড়া",
+    "pronunciation": "Jhal chhara",
+    "spanish": "Sin picante"
+  },
+  {
+    "category": "restaurante",
+    "bangla": "বিল দিন",
+    "pronunciation": "Bill din",
+    "spanish": "La cuenta, por favor"
+  },
+  {
+    "category": "restaurante",
+    "bangla": "মাছ ভাজি",
+    "pronunciation": "Maachh bhaji",
+    "spanish": "Pescado frito"
+  },
+  {
+    "category": "restaurante",
+    "bangla": "গরম চা",
+    "pronunciation": "Gorom cha",
+    "spanish": "Té caliente"
+  },
+  {
+    "category": "restaurante",
+    "bangla": "আমি নিরামিষাশী",
+    "pronunciation": "Ami niramishashi",
+    "spanish": "Soy vegetariano"
+  },
+  {
+    "category": "hotel",
+    "bangla": "হোটেল",
+    "pronunciation": "Hotel",
+    "spanish": "Hotel"
+  },
+  {
+    "category": "hotel",
+    "bangla": "রুম বুকিং",
+    "pronunciation": "Room booking",
+    "spanish": "Reserva de habitación"
+  },
+  {
+    "category": "hotel",
+    "bangla": "চাবি",
+    "pronunciation": "Chabi",
+    "spanish": "Llave"
+  },
+  {
+    "category": "hotel",
+    "bangla": "এসি কাজ করছে না",
+    "pronunciation": "AC kaj korche na",
+    "spanish": "El aire acondicionado no funciona"
+  },
+  {
+    "category": "hotel",
+    "bangla": "গরম पानी আছে?",
+    "pronunciation": "Gorom pani ache?",
+    "spanish": "¿Hay agua caliente?"
+  },
+  {
+    "category": "hotel",
+    "bangla": "ওয়াইফাই পাসওয়ার্ড কী?",
+    "pronunciation": "Wifi password ki?",
+    "spanish": "¿Contraseña del wifi?"
+  },
+  {
+    "category": "hotel",
+    "bangla": "চেক আউট কখন?",
+    "pronunciation": "Check out kokhon?",
+    "spanish": "¿Cuándo es el check-out?"
+  },
+  {
+    "category": "aeropuerto",
+    "bangla": "পাসপোর্ট",
+    "pronunciation": "Passport",
+    "spanish": "Pasaporte"
+  },
+  {
+    "category": "aeropuerto",
+    "bangla": "ভিসা",
+    "pronunciation": "Visa",
+    "spanish": "Visado"
+  },
+  {
+    "category": "aeropuerto",
+    "bangla": "লাগেজ / মালপত্র",
+    "pronunciation": "Lagej / Malpotro",
+    "spanish": "Equipaje / Maletas"
+  },
+  {
+    "category": "aeropuerto",
+    "bangla": "বোর্ডিং পাস",
+    "pronunciation": "Boarding pass",
+    "spanish": "Tarjeta de embarque"
+  },
+  {
+    "category": "aeropuerto",
+    "bangla": "উড়োজাহাজ / বিমান",
+    "pronunciation": "Urojahaj / Biman",
+    "spanish": "Avión"
+  },
+  {
+    "category": "aeropuerto",
+    "bangla": "নিরাপত্তা তল্লাশি",
+    "pronunciation": "Nirapotta tollashi",
+    "spanish": "Control de seguridad"
+  },
+  {
+    "category": "urgencias",
+    "bangla": "সাহায্য!",
+    "pronunciation": "Sahajjo!",
+    "spanish": "¡Ayuda! / ¡Socorro!"
+  },
+  {
+    "category": "urgencias",
+    "bangla": "ডাক্তার",
+    "pronunciation": "Daktar",
+    "spanish": "Médico / Doctor"
+  },
+  {
+    "category": "urgencias",
+    "bangla": "হাসপাতাল",
+    "pronunciation": "Hashpatal",
+    "spanish": "Hospital"
+  },
+  {
+    "category": "urgencias",
+    "bangla": "ব্যথা",
+    "pronunciation": "Betha",
+    "spanish": "Dolor"
+  },
+  {
+    "category": "urgencias",
+    "bangla": "আমার ওষুধ দরকার",
+    "pronunciation": "Amar oushodh dorkar",
+    "spanish": "Necesito medicina"
+  },
+  {
+    "category": "urgencias",
+    "bangla": "অ্যাম্বুলেন্স ডাকুন!",
+    "pronunciation": "Ambulance dakun!",
+    "spanish": "¡Llamen a una ambulancia!"
+  },
+  {
+    "category": "urgencias",
+    "bangla": "আমি অসুস্থ",
+    "pronunciation": "Ami oshustho",
+    "spanish": "Estoy enfermo"
+  }
+]

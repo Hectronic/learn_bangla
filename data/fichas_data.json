@@ -1,0 +1,402 @@
+[
+  {
+    "id": "pronombres",
+    "titulo": "Pronombres y Cortesía",
+    "icono": "👤",
+    "descripcion": "Los niveles de formalidad y la correspondencia de personas en el bengalí de supervivencia.",
+    "filas": [
+      {
+        "id": "pronombres_0",
+        "bangla": "আমি",
+        "fonetica": "ami",
+        "espanol": "Yo"
+      },
+      {
+        "id": "pronombres_1",
+        "bangla": "আমার",
+        "fonetica": "amar",
+        "espanol": "Mi / Mío"
+      },
+      {
+        "id": "pronombres_2",
+        "bangla": "তুমি",
+        "fonetica": "tumi",
+        "espanol": "Tú (Informal)"
+      },
+      {
+        "id": "pronombres_3",
+        "bangla": "তোমার",
+        "fonetica": "tomar",
+        "espanol": "Tu / Tuyo (Informal)"
+      },
+      {
+        "id": "pronombres_4",
+        "bangla": "আপনি",
+        "fonetica": "apni",
+        "espanol": "Usted (Formal / Conductor)"
+      },
+      {
+        "id": "pronombres_5",
+        "bangla": "আপনার",
+        "fonetica": "apnar",
+        "espanol": "Su / Suyo (Formal)"
+      },
+      {
+        "id": "pronombres_6",
+        "bangla": "সে",
+        "fonetica": "she",
+        "espanol": "Él / Ella (Informal)"
+      },
+      {
+        "id": "pronombres_7",
+        "bangla": "তাঁর",
+        "fonetica": "tar",
+        "espanol": "Su / De él / De ella (Informal)"
+      },
+      {
+        "id": "pronombres_8",
+        "bangla": "তিনি",
+        "fonetica": "tini",
+        "espanol": "Él / Ella (Formal)"
+      },
+      {
+        "id": "pronombres_9",
+        "bangla": "তার",
+        "fonetica": "tar",
+        "espanol": "Su / De él / De ella (Formal)"
+      },
+      {
+        "id": "pronombres_10",
+        "bangla": "আমরা",
+        "fonetica": "amra",
+        "espanol": "Nosotros"
+      },
+      {
+        "id": "pronombres_11",
+        "bangla": "আপনারা",
+        "fonetica": "apnara",
+        "espanol": "Ustedes"
+      }
+    ]
+  },
+  {
+    "id": "interrogativos",
+    "titulo": "Partículas Interrogativas",
+    "icono": "❓",
+    "descripcion": "Las 6 Preguntas de Oro fundamentales para formular interrogaciones en cualquier situación.",
+    "filas": [
+      {
+        "id": "interrogativos_0",
+        "bangla": "কি?",
+        "fonetica": "ki?",
+        "espanol": "¿Qué?"
+      },
+      {
+        "id": "interrogativos_1",
+        "bangla": "কে?",
+        "fonetica": "ke?",
+        "espanol": "¿Quién?"
+      },
+      {
+        "id": "interrogativos_2",
+        "bangla": "কোথায়?",
+        "fonetica": "kothay?",
+        "espanol": "¿Dónde?"
+      },
+      {
+        "id": "interrogativos_3",
+        "bangla": "কেন?",
+        "fonetica": "keno?",
+        "espanol": "¿Por qué?"
+      },
+      {
+        "id": "interrogativos_4",
+        "bangla": "কখন?",
+        "fonetica": "kokhon?",
+        "espanol": "¿Cuándo?"
+      },
+      {
+        "id": "interrogativos_5",
+        "bangla": "কিভাবে?",
+        "fonetica": "kibhabe?",
+        "espanol": "¿Cómo?"
+      }
+    ]
+  },
+  {
+    "id": "verbos",
+    "titulo": "Verbos de Supervivencia",
+    "icono": "🏃",
+    "descripcion": "Verbos indispensables para formular necesidades y peticiones básicas en Dhaka.",
+    "filas": [
+      {
+        "id": "verbos_0",
+        "bangla": "লাগবে",
+        "fonetica": "lagbe",
+        "espanol": "Se necesita / Hace falta"
+      },
+      {
+        "id": "verbos_1",
+        "bangla": "লাগবে না",
+        "fonetica": "lagbe na",
+        "espanol": "No se necesita / No hace falta"
+      },
+      {
+        "id": "verbos_2",
+        "bangla": "চাই",
+        "fonetica": "chai",
+        "espanol": "Quiero / Deseo"
+      },
+      {
+        "id": "verbos_3",
+        "bangla": "থাকা",
+        "fonetica": "thaka",
+        "espanol": "Estar / Haber / Permanecer"
+      },
+      {
+        "id": "verbos_4",
+        "bangla": "যাওয়া",
+        "fonetica": "jawa",
+        "espanol": "Ir"
+      },
+      {
+        "id": "verbos_5",
+        "bangla": "খাওয়া",
+        "fonetica": "khawa",
+        "espanol": "Comer / Beber"
+      }
+    ]
+  },
+  {
+    "id": "chofer",
+    "titulo": "Comandos de Tránsito",
+    "icono": "🚗",
+    "descripcion": "Indicaciones rápidas y claras para guiar a conductores de Rickshaw o CNG.",
+    "filas": [
+      {
+        "id": "chofer_0",
+        "bangla": "এখানে থামেন",
+        "fonetica": "ekhane thamen",
+        "espanol": "Pare aquí"
+      },
+      {
+        "id": "chofer_1",
+        "bangla": "সোজা যান",
+        "fonetica": "shoja jan",
+        "espanol": "Vaya recto"
+      },
+      {
+        "id": "chofer_2",
+        "bangla": "বামে যান",
+        "fonetica": "bame jan",
+        "espanol": "Vaya a la izquierda"
+      },
+      {
+        "id": "chofer_3",
+        "bangla": "ডানে যান",
+        "fonetica": "dane jan",
+        "espanol": "Vaya a la derecha"
+      },
+      {
+        "id": "chofer_4",
+        "bangla": "একটুখানি থামেন",
+        "fonetica": "ektukhani thamen",
+        "espanol": "Pare un momentito"
+      }
+    ]
+  },
+  {
+    "id": "numeros",
+    "titulo": "Números y Comercio",
+    "icono": "💵",
+    "descripcion": "Vocabulario clave para preguntar precios, regatear y manejar dinero.",
+    "filas": [
+      {
+        "id": "numeros_0",
+        "bangla": "কত?",
+        "fonetica": "koto?",
+        "espanol": "¿Cuánto?"
+      },
+      {
+        "id": "numeros_1",
+        "bangla": "দাম কত?",
+        "fonetica": "dam koto?",
+        "espanol": "¿Cuánto cuesta?"
+      },
+      {
+        "id": "numeros_2",
+        "bangla": "এক হাজার",
+        "fonetica": "ek hajar",
+        "espanol": "Mil (1.000)"
+      },
+      {
+        "id": "numeros_3",
+        "bangla": "এক লাখ",
+        "fonetica": "ek lakh",
+        "espanol": "Cien mil (100.000)"
+      },
+      {
+        "id": "numeros_4",
+        "bangla": "এক কোটি",
+        "fonetica": "ek kroti",
+        "espanol": "Diez millones (10.000.000)"
+      }
+    ]
+  },
+  {
+    "id": "alimentos",
+    "titulo": "Alimentos Básicos",
+    "icono": "🍱",
+    "descripcion": "Alimentos, platos y bebidas comunes para sobrevivir en los restaurantes y bazares.",
+    "filas": [
+      {
+        "id": "alimentos_0",
+        "bangla": "পানি",
+        "fonetica": "pani",
+        "espanol": "Agua"
+      },
+      {
+        "id": "alimentos_1",
+        "bangla": "ভাত",
+        "fonetica": "bhat",
+        "espanol": "Arroz"
+      },
+      {
+        "id": "alimentos_2",
+        "bangla": "মুরগি",
+        "fonetica": "murgi",
+        "espanol": "Pollo"
+      },
+      {
+        "id": "alimentos_3",
+        "bangla": "রুটি",
+        "fonetica": "ruti",
+        "espanol": "Pan"
+      },
+      {
+        "id": "alimentos_4",
+        "bangla": "চা",
+        "fonetica": "cha",
+        "espanol": "Té"
+      },
+      {
+        "id": "alimentos_5",
+        "bangla": "দুধ",
+        "fonetica": "dudh",
+        "espanol": "Leche"
+      },
+      {
+        "id": "alimentos_6",
+        "bangla": "মাছ",
+        "fonetica": "mach",
+        "espanol": "Pescado"
+      },
+      {
+        "id": "alimentos_7",
+        "bangla": "সবজি",
+        "fonetica": "shobji",
+        "espanol": "Verduras"
+      }
+    ]
+  },
+  {
+    "id": "estaciones",
+    "titulo": "Estaciones y Clima",
+    "icono": "🌦️",
+    "descripcion": "Vocabulario del clima, fenómenos meteorológicos y geografía del delta.",
+    "filas": [
+      {
+        "id": "estaciones_0",
+        "bangla": "বর্ষা",
+        "fonetica": "borsha",
+        "espanol": "Monzón"
+      },
+      {
+        "id": "estaciones_1",
+        "bangla": "গরম",
+        "fonetica": "gormo",
+        "espanol": "Calor"
+      },
+      {
+        "id": "estaciones_2",
+        "bangla": "শীত",
+        "fonetica": "shit",
+        "espanol": "Frío"
+      },
+      {
+        "id": "estaciones_3",
+        "bangla": "বৃষ্টি",
+        "fonetica": "bristi",
+        "espanol": "Lluvia"
+      },
+      {
+        "id": "estaciones_4",
+        "bangla": "বাতাস",
+        "fonetica": "batash",
+        "espanol": "Viento"
+      },
+      {
+        "id": "estaciones_5",
+        "bangla": "নদী",
+        "fonetica": "nodi",
+        "espanol": "Río"
+      }
+    ]
+  },
+  {
+    "id": "cortesia",
+    "titulo": "Cortesía y Convivencia",
+    "icono": "🤝",
+    "descripcion": "Fórmulas de saludo, agradecimiento y amabilidad cotidiana en Bangladesh.",
+    "filas": [
+      {
+        "id": "cortesia_0",
+        "bangla": "আসসালামু আলাইকুম / নমস্কার",
+        "fonetica": "assalamu alaikum / nomoshkar",
+        "espanol": "Hola (Muslim / Hindu)"
+      },
+      {
+        "id": "cortesia_1",
+        "bangla": "खोদা হাফেজ",
+        "fonetica": "khoda hafez",
+        "espanol": "Adiós"
+      },
+      {
+        "id": "cortesia_2",
+        "bangla": "ধন্যবাদ",
+        "fonetica": "dhonnobad",
+        "espanol": "Gracias"
+      },
+      {
+        "id": "cortesia_3",
+        "bangla": "দয়া করে",
+        "fonetica": "doya kore",
+        "espanol": "Por favor"
+      },
+      {
+        "id": "cortesia_4",
+        "bangla": "দুঃখিত",
+        "fonetica": "dukhito",
+        "espanol": "Lo siento"
+      },
+      {
+        "id": "cortesia_5",
+        "bangla": "ঠিক আছে",
+        "fonetica": "thik achhe",
+        "espanol": "De acuerdo"
+      },
+      {
+        "id": "cortesia_6",
+        "bangla": "হ্যাঁ",
+        "fonetica": "hã (ha)",
+        "espanol": "Sí"
+      },
+      {
+        "id": "cortesia_7",
+        "bangla": "না",
+        "fonetica": "na",
+        "espanol": "No"
+      }
+    ]
+  }
+]

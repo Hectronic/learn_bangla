@@ -1,0 +1,30 @@
+[
+  {
+    "id": "basica",
+    "title": "Conceptos Básicos",
+    "icon": "🧩",
+    "desc": "Estructura SOV, Pronombres y Negación Básica.",
+    "requiredLessons": 0
+  },
+  {
+    "id": "tiempos",
+    "title": "Tiempos Verbales",
+    "icon": "⏳",
+    "desc": "Conjugaciones básicas y Presente Continuo.",
+    "requiredLessons": 1
+  },
+  {
+    "id": "posposiciones",
+    "title": "Posposiciones",
+    "icon": "📍",
+    "desc": "Locativo, Genitivo y cómo indicar lugares o posesión.",
+    "requiredLessons": 2
+  },
+  {
+    "id": "clasificadores",
+    "title": "Clasificadores",
+    "icon": "🔢",
+    "desc": "Los medidores -Ta, -Ti, -Jon para objetos y personas.",
+    "requiredLessons": 3
+  }
+]
